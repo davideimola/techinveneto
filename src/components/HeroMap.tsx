@@ -306,14 +306,18 @@ export function HeroMap(props: Props) {
         c.halo.scale.setScalar(3.2 * pulse);
       });
 
-      // Look at the chosen province, from closer; the whole region otherwise.
+      // Look at the chosen province, from closer; the whole region otherwise. Looking a little
+      // south of it puts the region high on screen, clear of the headline below it on a wide
+      // screen; on a phone the header is over the top of the map instead, so the region sits
+      // lower.
+      const south = innerWidth < 960 ? 3.5 : 9;
       let tx = 0;
-      let tz = 9;
+      let tz = south;
       let dist = camera.aspect < 1 ? 92 : 62;
       if (city && provinces.has(city)) {
         const c = centroid(city);
         tx = c.x;
-        tz = -c.y + 7;
+        tz = -c.y + south - 2;
         dist = camera.aspect < 1 ? 64 : 50;
       }
       cam.tx = k(cam.tx, tx, 0.05);
