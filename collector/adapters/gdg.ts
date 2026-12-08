@@ -1,4 +1,6 @@
-// The `gdg` Adapter: a chapter on gdg.community.dev, through its public API (ADR-0002).
+// The `gdg` Adapter: a chapter on gdg.community.dev, through its public API (ADR-0002). The
+// same platform, with the same API, also runs other networks under their own host, such as
+// Startup Grind on www.startupgrind.com, so the Source names the host.
 //
 // The chapter's list gives ids and dates; each Event in the window is then read in detail,
 // because only the detail has the venue (with its city), the public link and the Meetup or
@@ -9,7 +11,14 @@ import type { RawEvent } from "../model.ts";
 import { htmlToText } from "../text.ts";
 import type { Window } from "./window.ts";
 
-const API = "https://gdg.community.dev/api";
+/** The hosts known to run the platform. */
+export const GDG_HOSTS = ["gdg.community.dev", "www.startupgrind.com"] as const;
+
+export interface Chapter {
+  host: (typeof GDG_HOSTS)[number];
+  chapter: number;
+}
+
 const FILTERS = "include_cohosted_events=true&visible_on_parent_chapter_only=true";
 
 interface SlimEvent {
@@ -43,10 +52,11 @@ export interface GdgEvent {
 export type FetchJson = (url: string) => Promise<unknown>;
 
 export async function readGdg(
-  chapter: number,
+  { host, chapter }: Chapter,
   window: Window,
   get: FetchJson
 ): Promise<RawEvent[]> {
+  const API = `https://${host}/api`;
   const ids = new Set<number>();
   // Upcoming Events, all of them, then completed ones back to the start of the window, so a
   // past Event is not mistaken for one the chapter stopped listing.

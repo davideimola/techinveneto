@@ -3,5 +3,8 @@ city: vicenza
 description: Chapter vicentino di Startup Grind, con talk per founder e startup.
 link: https://www.startupgrind.com/vicenza/
 topics: [startup]
-# No Source yet: its Events are on startupgrind.com, the GDG platform under another host,
-# which the gdg Adapter does not read.
+sources:
+  - id: community
+    adapter: gdg
+    host: www.startupgrind.com
+    chapter: 1187

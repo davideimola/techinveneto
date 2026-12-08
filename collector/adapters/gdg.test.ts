@@ -21,12 +21,14 @@ function fakeApi() {
   return { asked, get };
 }
 
+const GDG_VICENZA = { host: "gdg.community.dev", chapter: 1560 } as const;
+
 const window = { from: new Date("2026-11-08T00:00:00Z"), to: new Date("2027-06-01T00:00:00Z") };
 
 describe("the gdg Adapter", () => {
   it("reads upcoming Events and the completed ones still inside the window", async () => {
     const api = fakeApi();
-    const events = await readGdg(1560, window, api.get);
+    const events = await readGdg(GDG_VICENZA, window, api.get);
     expect(events.map((e) => e.title)).toEqual([
       "Self-Hosting Open LLMs in Production: What the Tutorials Don't Tell You",
       "Christmas Party",
@@ -37,7 +39,7 @@ describe("the gdg Adapter", () => {
   });
 
   it("takes the City from the venue and keeps every public link", async () => {
-    const [, party] = await readGdg(1560, window, fakeApi().get);
+    const [, party] = await readGdg(GDG_VICENZA, window, fakeApi().get);
     expect(party).toMatchObject({
       externalId: "137448",
       city: "vicenza",
@@ -55,5 +57,29 @@ describe("the gdg Adapter", () => {
     const online = gdgToRaw({ ...party, is_virtual_event: true, status: "Canceled" });
     expect(online.city).toBe("online");
     expect(online.cancelled).toBe(true);
+  });
+
+  it("reads a chapter on another host of the same platform, such as Startup Grind", async () => {
+    // Real answers from startupgrind.com for Startup Grind Veneto (chapter 149), recorded on
+    // 2026-12-08 and trimmed the same way.
+    const asked: string[] = [];
+    const get = async (url: string) => {
+      asked.push(url);
+      if (url.includes("status=Live")) return fixture("startup-grind-veneto-live.json");
+      if (url.includes("status=Completed")) return fixture("startup-grind-veneto-completed.json");
+      const id = /\/api\/event\/(\d+)\//.exec(url)?.[1];
+      if (id) return fixture(`startup-grind-veneto-event-${id}.json`);
+      throw new Error(`unexpected ${url}`);
+    };
+    const events = await readGdg({ host: "www.startupgrind.com", chapter: 149 }, window, get);
+    expect(asked.every((u) => u.startsWith("https://www.startupgrind.com/api/"))).toBe(true);
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({
+      externalId: "32101",
+      title: "Cybersecurity e Google Gemini",
+      city: "treviso",
+      place: "Nubeee Srl, Via Luigi Galvani 6/A, Spresiano",
+    });
+    expect(events[0].links).toContain("https://www.startupgrind.com/e/mpxx6e/");
   });
 });

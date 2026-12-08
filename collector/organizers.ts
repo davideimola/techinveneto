@@ -4,6 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
+import { GDG_HOSTS } from "./adapters/gdg.ts";
 import { isCity, resolveCity } from "./cities.ts";
 import { TOPICS } from "./model.ts";
 
@@ -23,8 +24,13 @@ const common = {
 
 const Source = z.discriminatedUnion("adapter", [
   z.strictObject({ ...common, adapter: z.literal("ical"), url: z.url() }),
-  /** A chapter on gdg.community.dev, by its numeric id. */
-  z.strictObject({ ...common, adapter: z.literal("gdg"), chapter: z.number().int().positive() }),
+  /** A chapter on gdg.community.dev, or on another host of the same platform, by its numeric id. */
+  z.strictObject({
+    ...common,
+    adapter: z.literal("gdg"),
+    host: z.enum(GDG_HOSTS).default("gdg.community.dev"),
+    chapter: z.number().int().positive(),
+  }),
 ]);
 
 const Organizer = z.strictObject({
