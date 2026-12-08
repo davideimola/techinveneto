@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { REPO } from "@/lib/site";
 import { Mark } from "./Mark";
 
 /** The header, over the night map: the mark lit on the page's City, and the way to propose. */
@@ -22,8 +23,6 @@ export function Header({ city, over = "map" }: { city?: string; over?: "map" | "
     </header>
   );
 }
-
-const REPO = "https://github.com/davideimola/techinveneto";
 
 /**
  * Who runs the site, on its own and in plain sight, then that it belongs to no community it

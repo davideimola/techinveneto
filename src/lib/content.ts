@@ -114,18 +114,19 @@ export async function getCityCounts(): Promise<Record<string, number>> {
 }
 
 /**
- * The communities of a City page: every Organizer whose home it is, with its next Event, or,
- * when it has none, its last one.
+ * The communities of a City page: every Organizer whose home it is, with its next Event and its
+ * last one, since the next may be over by the time the page is read.
  */
 export async function getCommunities(city: CitySlug) {
   const organizers = (await getOrganizers()).filter((o) => o.city === city);
   const { events } = await load();
   const agenda = await getAgenda();
   return organizers
-    .map((o) => {
-      const next = agenda.find((e) => e.organizer === o.slug);
-      return { organizer: o, next, last: next ? undefined : lastEvent(o.slug, events, Date.now()) };
-    })
+    .map((o) => ({
+      organizer: o,
+      next: agenda.find((e) => e.organizer === o.slug),
+      last: lastEvent(o.slug, events, Date.now()),
+    }))
     .sort((a, b) => a.organizer.name.localeCompare(b.organizer.name, "it"));
 }
 

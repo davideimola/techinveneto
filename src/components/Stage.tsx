@@ -197,7 +197,7 @@ export function Stage({
           <span className="agenda-city">
             <CityPicker city={city} counts={counts} />
           </span>
-          {offered.length > 1 && (
+          {offered.length > 1 && !cityEmpty && (
             <fieldset className="topic-filter">
               <legend className="sr-only">Filtra per tema</legend>
               {offered.map(([t, label]) => {
@@ -227,7 +227,8 @@ export function Stage({
             communityCount={communityCount}
             communities={communities}
             others={others}
-            now={now ?? Date.now()}
+            // Until the browser knows the time, as the server did: nothing is over yet.
+            now={now ?? 0}
           />
         )}
         <div ref={daysRef}>
@@ -235,7 +236,7 @@ export function Stage({
             <p className="empty">
               {topics.length > 0 ? (
                 <>
-                  Nessun evento in programma per questi temi.{" "}
+                  Nessun evento per questi temi.{" "}
                   <button type="button" className="link" onClick={() => setTopics([])}>
                     Tutti i temi
                   </button>

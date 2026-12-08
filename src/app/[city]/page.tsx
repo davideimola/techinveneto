@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
+import { CommunityDate } from "@/components/CommunityDate";
 import { Stage } from "@/components/Stage";
 import { CAPITAL_NAMES, CAPITALS } from "@/lib/cities";
 import { getAgenda, getCityCounts, getCommunities, getElsewhere } from "@/lib/content";
-import { formatDayNumber, formatMonth } from "@/lib/format";
 import { REPO } from "@/lib/site";
 
 // One page per provincial capital, and nothing else under `/` (ADR-0007).
@@ -68,22 +67,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                       )}
                     </h3>
                     <p>{organizer.description}</p>
-                    {next && (
-                      <p>
-                        Prossimo evento:{" "}
-                        <Link href={`/eventi/${next.id}`}>
-                          {next.title}, {formatDayNumber(next.start)} {formatMonth(next.start)}
-                        </Link>
-                      </p>
-                    )}
-                    {last && (
-                      <p>
-                        Ultimo evento:{" "}
-                        <Link href={`/eventi/${last.id}`}>
-                          {last.title}, {formatDayNumber(last.start)} {formatMonth(last.start)}
-                        </Link>
-                      </p>
-                    )}
+                    <CommunityDate
+                      next={next && { ...pick(next), cancelled: next.cancelled }}
+                      last={last && pick(last)}
+                    />
                   </li>
                 ))}
               </ul>
@@ -95,4 +82,19 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </Stage>
     </div>
   );
+}
+
+/** What a community's date needs, and nothing more, since it goes to the browser. */
+function pick({
+  id,
+  title,
+  start,
+  end,
+}: {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+}) {
+  return { id, title, start, end };
 }
