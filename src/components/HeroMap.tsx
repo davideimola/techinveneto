@@ -198,6 +198,14 @@ export function HeroMap(props: Props) {
       canvas.setPointerCapture(e.pointerId);
     };
     const onMove = (e: PointerEvent) => {
+      // On a phone the map is neither dragged nor leaned: a tap only picks a province, so the
+      // map never competes with scrolling the page.
+      if (innerWidth < 960) {
+        if (drag && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6) {
+          drag.moved = true;
+        }
+        return;
+      }
       const r = canvas.getBoundingClientRect();
       mx = (e.clientX - r.left) / r.width - 0.5;
       my = (e.clientY - r.top) / r.height - 0.5;

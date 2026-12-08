@@ -66,15 +66,34 @@ The site dares here, on purpose. The hero is a **3D map of Veneto** (three.js):
 
 1. **The mosaic assembles**: on load the seven provinces fly in and lock into place.
 2. **The map is alive**: every Event of the week is a column of light rising from its City.
-   The map turns when dragged and leans with the pointer.
+   On a wide screen the map turns when dragged and leans with the pointer; on a phone it does
+   neither, and a tap only picks a province, so the map never competes with scrolling.
 3. **The week lights up**: the map stays put while the agenda scrolls, and the columns of the
-   day being read rise and glow. Hovering an Event pulses its column.
+   day being read rise and glow. Hovering an Event pulses its column. On a phone the map no
+   longer follows the agenda (see *On a phone*): the next day with Events stays lit.
 4. **Choosing a City** flies the camera to its province, which lights up while the others go
    dark, like the mark. The City is chosen by clicking the province or with a select styled to
    the brand (ADR-0007).
 
 Everything works without motion: with `prefers-reduced-motion` the map appears assembled and
 changes without travelling.
+
+## On a phone
+
+Below 960px, tablets in portrait included, there is one narrow layout for the home and the City
+pages:
+
+- The map sits on top, tall (58% of the screen), and leaves with the scroll. It does not stay
+  on screen while the agenda is read: the visitor comes for the agenda, and the map is the
+  first thing seen, not a frame around the reading.
+- The headline, the lede and the credit open the agenda, on calce, never over the map.
+- City and Topics share one bar that sticks at the top of the agenda; the City picker opens
+  downwards. Tapping a province on the map is the other way to choose a City.
+- The header leaves with the map. The drawer is a sheet from the bottom.
+
+Three layouts were tried on real phones (issue #3, branch `prototype/phone-layout`): the map
+shrinking to a strip that keeps following the agenda, this one, and the 2D map in its place.
+This one won.
 
 ## Social images
 
@@ -106,5 +125,3 @@ way.
 ## Still open
 
 - **Tone of voice**: plain Italian, second person, short sentences. To confirm.
-- **Mobile**: how the map and the agenda share a phone screen, and how much of the motion
-  survives there.
