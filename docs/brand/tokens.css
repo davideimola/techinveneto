@@ -1,0 +1,82 @@
+/*
+ * Tech in Veneto: design tokens. The only file that names a colour, a font or a size.
+ * Pages spend these variables and never write a literal (ADR-0006, docs/brand/README.md).
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap");
+
+:root {
+  /* Grounds. Calce for reading, notte for the map. */
+  --calce: #eef0ec;
+  --calce-deep: #e1e5df;
+  --inchiostro: #1d2a31;
+  --inchiostro-soft: #56636a;
+  --filo: #c9cfc8;
+  --notte: #141e24;
+  --notte-deep: #1d2b33;
+  --notte-text: #e6eae5;
+  --notte-soft: #9fb0b8;
+
+  /*
+   * Cities: one colour per provincial capital, from its crest or its teams (README).
+   * A city colour always means its City and is never decoration.
+   * -fill is for areas (map, mark, swatches); -text is the shade that reads as text,
+   * at least 4.5:1 on its ground.
+   */
+  --verona-fill: #e2a823;  --verona-text: #886412;  --verona-text-dark: #e2a823;
+  --vicenza-fill: #c4332d; --vicenza-text: #c4332d; --vicenza-text-dark: #d95f5a;
+  --padova-fill: #2f7d52;  --padova-text: #2e7950;  --padova-text-dark: #399763;
+  --venezia-fill: #e2661f; --venezia-text: #b04e17; --venezia-text-dark: #e2661f;
+  --treviso-fill: #4a9fd6; --treviso-text: #2571a2; --treviso-text-dark: #4a9fd6;
+  --belluno-fill: #24519e; --belluno-text: #24519e; --belluno-text-dark: #5585d8;
+  --rovigo-fill: #d4588c;  --rovigo-text: #c2326e;  --rovigo-text-dark: #d55c8f;
+
+  /*
+   * The page's city. A City page sets these to its own colours;
+   * all of Veneto uses the ink, because no city speaks for the region.
+   */
+  --city-fill: var(--inchiostro);
+  --city-text: var(--inchiostro);
+
+  /* Roles on the light ground. */
+  --bg: var(--calce);
+  --surface: var(--calce-deep);
+  --text: var(--inchiostro);
+  --text-muted: var(--inchiostro-soft);
+  --rule: var(--filo);
+  --action: var(--city-text);
+  --action-text: #ffffff;
+  --focus: var(--verona-fill);
+
+  /* Type: Archivo only. Its width axis is the second voice. */
+  --font: "Archivo", system-ui, sans-serif;
+  --wide: 125;    /* dates, the City, the wordmark */
+  --normal: 100;  /* everything read */
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: 2.5rem;
+  --step-4: clamp(2.1rem, 5.4vw, 4.6rem);
+  --leading: 1.5;
+  --leading-tight: 1.02;
+
+  /* Space and shape. Radius only on what you press. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --radius-press: 6px;
+  --measure: 72ch;
+}
+
+/* City pages: <body data-city="verona"> and the rest follows. */
+[data-city="verona"]  { --city-fill: var(--verona-fill);  --city-text: var(--verona-text); }
+[data-city="vicenza"] { --city-fill: var(--vicenza-fill); --city-text: var(--vicenza-text); }
+[data-city="padova"]  { --city-fill: var(--padova-fill);  --city-text: var(--padova-text); }
+[data-city="venezia"] { --city-fill: var(--venezia-fill); --city-text: var(--venezia-text); }
+[data-city="treviso"] { --city-fill: var(--treviso-fill); --city-text: var(--treviso-text); }
+[data-city="belluno"] { --city-fill: var(--belluno-fill); --city-text: var(--belluno-text); }
+[data-city="rovigo"]  { --city-fill: var(--rovigo-fill);  --city-text: var(--rovigo-text); }
