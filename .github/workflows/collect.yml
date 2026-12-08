@@ -36,10 +36,12 @@ jobs:
       - name: Collect
         env:
           DOUBTS_FILE: doubts.md
+          BROKEN_FILE: broken.json
         run: pnpm collect | tee collect.log
       - name: Commit what changed
         run: |
-          git add content/events
+          # The failing Sources change only when one starts failing or answers again.
+          git add content/events failing-sources.json
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
@@ -66,3 +68,24 @@ jobs:
           elif [ -n "$open" ]; then
             gh issue close "$open" --comment "Nessuna coppia da decidere: tutte risolte in corrections.yaml."
           fi
+      # One issue per Source that has been failing for a day, closed when it answers again
+      # (ADR-0002). The title is how a run finds the issue an earlier one opened.
+      - name: Tell the Moderator about broken Sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f broken.json ] || exit 0
+          gh label create fonte-rotta --color D93F0B --description "Una fonte che non risponde da un giorno" 2>/dev/null || true
+          open=$(gh issue list --label fonte-rotta --state open --limit 200 --json number,title)
+          jq -c '.[]' broken.json | while read -r issue; do
+            title=$(jq -r .title <<<"$issue")
+            if ! jq -e --arg t "$title" 'any(.[]; .title == $t)' <<<"$open" >/dev/null; then
+              jq -r .body <<<"$issue" > issue.md
+              gh issue create --title "$title" --label fonte-rotta --body-file issue.md
+            fi
+          done
+          jq -r '.[] | "\(.number)\t\(.title)"' <<<"$open" | while IFS=$'\t' read -r number title; do
+            if ! jq -e --arg t "$title" 'any(.[]; .title == $t)' broken.json >/dev/null; then
+              gh issue close "$number" --comment "La fonte risponde di nuovo, o non è più tra quelle lette dal Collector."
+            fi
+          done

@@ -35,6 +35,8 @@ writes Calendars.
 - An Event: a Markdown file in `content/events/`, written by the Collector or by hand, never
   renamed once written.
 - A hand decision about an Event: `corrections.yaml` (ADR-0008).
+- Which Sources are failing, and since when: `failing-sources.json`, written by the Collector
+  only, never by hand.
 
 ### Where an Adapter goes
 

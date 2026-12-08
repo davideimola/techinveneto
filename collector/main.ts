@@ -3,11 +3,12 @@
 // `pnpm collect --only <organizer>` reads one Organizer's Sources, as a pull request that
 // adds or changes it does.
 
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { readSource } from "./adapters/index.ts";
 import type { Window } from "./adapters/window.ts";
 import { collect, type SourceResult, sourceName } from "./collect.ts";
 import { loadCorrections } from "./corrections.ts";
+import { broken, brokenIssue, type Failing, track } from "./health.ts";
 import { loadOrganizers } from "./organizers.ts";
 import { readEvents, writeEvent } from "./store.ts";
 
@@ -15,6 +16,7 @@ const DAY = 24 * 60 * 60 * 1000;
 const ORGANIZERS = "organizers";
 const EVENTS = "content/events";
 const CORRECTIONS = "corrections.yaml";
+const FAILING = "failing-sources.json";
 
 const only = argValue("--only");
 const now = Date.now();
@@ -72,6 +74,28 @@ function doubtsBody(doubts: [string, string][]): string {
     ...doubts.map(([a, b]) => `- ${link(a)} e ${link(b)}`),
     "",
   ].join("\n");
+}
+
+// Only a run that read every Source knows which ones are failing. The Action opens an issue for
+// each broken Source and closes the ones whose Source answers again.
+if (!only) {
+  const failing = await loadFailing(FAILING);
+  const next = track(failing, results, new Date(now));
+  if (JSON.stringify(next) !== JSON.stringify(failing)) {
+    await writeFile(FAILING, `${JSON.stringify(next, null, 2)}\n`);
+  }
+  const issues = broken(next, results, new Date(now)).map(brokenIssue);
+  for (const i of issues) console.log(`! ${i.title}`);
+  if (process.env.BROKEN_FILE) await writeFile(process.env.BROKEN_FILE, JSON.stringify(issues));
+}
+
+async function loadFailing(path: string): Promise<Failing> {
+  try {
+    return JSON.parse(await readFile(path, "utf8"));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return {};
+    throw err;
+  }
 }
 
 // A pull request must not merge a Source that cannot be read; the schedule keeps going and
