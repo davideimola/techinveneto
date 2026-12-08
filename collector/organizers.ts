@@ -1,0 +1,68 @@
+// Organizer files in `organizers/`, read and checked (ADR-0002).
+
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { parse } from "yaml";
+import { z } from "zod";
+import { isCity } from "./cities.ts";
+import { TOPICS } from "./model.ts";
+
+const Rule = z.strictObject({
+  /** A case-insensitive regular expression on the Event's title. */
+  title: z.string(),
+  /** The slug of the Organizer the matching Events belong to. */
+  organizer: z.string(),
+});
+
+const Source = z.discriminatedUnion("adapter", [
+  z.strictObject({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    adapter: z.literal("ical"),
+    url: z.url(),
+    /** This Source carries other Organizers' Events too (ADR-0008). */
+    republishes: z.boolean().default(false),
+    rules: z.array(Rule).default([]),
+  }),
+]);
+
+const Organizer = z.strictObject({
+  name: z.string(),
+  city: z.string().refine(isCity, "not a known City"),
+  description: z.string(),
+  link: z.url().optional(),
+  topics: z.array(z.enum(TOPICS)).min(1),
+  sources: z.array(Source).default([]),
+});
+
+export type SourceConfig = z.infer<typeof Source>;
+export type Organizer = z.infer<typeof Organizer> & { slug: string };
+
+export function parseOrganizer(slug: string, text: string): Organizer {
+  const result = Organizer.safeParse(parse(text));
+  if (!result.success) {
+    throw new Error(`organizers/${slug}.yaml: ${z.prettifyError(result.error)}`);
+  }
+  return { ...result.data, slug };
+}
+
+export async function loadOrganizers(dir: string): Promise<Organizer[]> {
+  const files = (await readdir(dir)).filter((f) => f.endsWith(".yaml")).sort();
+  const organizers = await Promise.all(
+    files.map(async (f) =>
+      parseOrganizer(f.replace(/\.yaml$/, ""), await readFile(join(dir, f), "utf8"))
+    )
+  );
+  const slugs = new Set(organizers.map((o) => o.slug));
+  for (const o of organizers) {
+    for (const s of o.sources) {
+      for (const r of s.rules) {
+        if (!slugs.has(r.organizer)) {
+          throw new Error(
+            `organizers/${o.slug}.yaml: rule points at unknown Organizer "${r.organizer}"`
+          );
+        }
+      }
+    }
+  }
+  return organizers;
+}

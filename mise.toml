@@ -1,0 +1,5 @@
+# Toolchain, managed by mise (https://mise.jdx.dev). Node 22 runs the Collector's TypeScript
+# directly, with no build step.
+[tools]
+node = "22"
+pnpm = "10.32.1"

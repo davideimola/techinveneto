@@ -1,0 +1,41 @@
+# The Collector (ADR-0002): every 30 minutes, read every Source and commit the Events that
+# changed. Vercel rebuilds the site on the push.
+name: Collect events
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Two runs must never write at once; a late one waits for the one before.
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Collect
+        run: pnpm collect | tee collect.log
+      - name: Commit what changed
+        run: |
+          git add content/events
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "techinveneto-collector"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "chore: collect events" -m "$(cat collect.log)"
+          git push

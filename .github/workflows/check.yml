@@ -1,0 +1,40 @@
+# Every pull request: lint, types and tests, and every Organizer it adds or changes is
+# collected on its own, so a Source that cannot be read is seen before it is merged (ADR-0002).
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "content/events/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Collect the Organizers this pull request touches
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'organizers/*.yaml')
+          for file in $changed; do
+            slug=$(basename "$file" .yaml)
+            echo "::group::$slug"
+            pnpm collect --only "$slug"
+            echo "::endgroup::"
+          done

@@ -1,0 +1,14 @@
+name: Scaligera FabLab
+city: verona
+description: Associazione no profit di divulgazione STEM, con serate aperte, Repair Café e workshop alla 311 Verona.
+link: https://www.scaligerafablab.it
+topics: [maker]
+sources:
+  - id: calendario
+    adapter: ical
+    url: https://calendar.google.com/calendar/ical/apsveronafablab%40gmail.com/public/basic.ics
+    # The FabLab's calendar also carries other communities' Events (ADR-0008).
+    republishes: true
+    rules:
+      - title: "^coderdojo"
+        organizer: coderdojo-verona
