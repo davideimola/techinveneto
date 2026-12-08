@@ -24,5 +24,14 @@ events:
     title: Workshop - Postgres - Programmazione
   2027-03-18-workshp-patente-per-drone:
     title: Workshop - Patente per Drone
+  # Meetup's feeds carry no place, so these took their Organizer's home City.
+  2026-12-09-pydata-global-2026:
+    city: online
+  2026-12-11-ho-premuto-delete-e-adesso-capire-le-remote-actions-di:
+    city: online
+  # At H-FARM in Roncade, a municipality the list of Cities does not have yet; Treviso is its
+  # province.
+  2026-11-17-cursor-meetup-hosted-by-club-ai-h-farm:
+    city: treviso
 same: []
 different: []

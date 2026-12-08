@@ -1,0 +1,9 @@
+name: ILS Vicenza
+city: vicenza
+description: Sezione locale di Italian Linux Society, che organizza il Linux Day a Vicenza.
+link: https://vicenza.ils.org/
+topics: [dev]
+sources:
+  - id: eventi
+    adapter: ical
+    url: https://vicenza.ils.org/events.ics

@@ -1,0 +1,10 @@
+name: Verona WordPress Meetup
+city: verona
+description: Incontri della comunità WordPress di Verona, da cui è nato il WordCamp Verona.
+link: https://www.meetup.com/Verona-WordPress-Meetup/
+topics: [dev]
+sources:
+  - id: meetup
+    adapter: ical
+    # Meetup's group feed lists only upcoming Events, with no place.
+    url: https://www.meetup.com/Verona-WordPress-Meetup/events/ical/

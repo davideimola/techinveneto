@@ -1,0 +1,9 @@
+name: SpaceXSI Padova
+city: padova
+description: Meetup, build night e hackathon su strumenti di sviluppo con l'AI, a Padova.
+link: https://luma.com/spacexai-padua
+topics: [dev, dati]
+sources:
+  - id: luma
+    adapter: ical
+    url: https://api.lu.ma/ics/get?entity=calendar&id=cal-aNz6kg5w9jOJDWV

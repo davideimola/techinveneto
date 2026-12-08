@@ -1,0 +1,11 @@
+name: PyData Venice
+city: venezia
+description: Meetup su dati, machine learning e AI con Python, a Mestre.
+link: https://www.meetup.com/PyData-Venice/
+topics: [dati, dev]
+sources:
+  - id: meetup
+    adapter: ical
+    # Meetup's group feed lists only upcoming Events, with no place: an online one needs a
+    # Correction.
+    url: https://www.meetup.com/PyData-Venice/events/ical/
