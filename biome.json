@@ -5,6 +5,7 @@
     "includes": [
       "collector/**",
       "src/**",
+      "scripts/**",
       "*.ts",
       "*.json",
       "!node_modules",
