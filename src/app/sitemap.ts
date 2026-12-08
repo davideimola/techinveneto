@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: `${SITE}/calendario`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${SITE}/segnala`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${SITE}/come-funziona`, changeFrequency: "monthly", priority: 0.4 },
     ...events.map((e) => ({
       url: `${SITE}/eventi/${e.id}`,
       changeFrequency: "daily" as const,

@@ -44,7 +44,10 @@ export function Footer() {
       <nav aria-label="Altro su Tech in Veneto">
         <ul className="foot-links">
           <li>
-            <a href={`${REPO}#add-your-community`}>Aggiungi la tua community</a>
+            <Link href="/come-funziona">Come funziona</Link>
+          </li>
+          <li>
+            <Link href="/come-funziona#aggiungi">Aggiungi la tua community</Link>
           </li>
           <li>
             <a href={REPO}>Codice e dati su GitHub</a>
