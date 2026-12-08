@@ -197,7 +197,16 @@ export function HeroMap(props: Props) {
       drag = { x: e.clientX, y: e.clientY, yaw: yawTo, moved: false };
       canvas.setPointerCapture(e.pointerId);
     };
+    // PROTOTYPE (issue #3): on a phone the map has no drag and no pointer tilt; a tap only picks
+    // a province, so the map never competes with scrolling the page.
+    const phone = () => innerWidth < 960;
     const onMove = (e: PointerEvent) => {
+      if (phone()) {
+        if (drag && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6) {
+          drag.moved = true;
+        }
+        return;
+      }
       const r = canvas.getBoundingClientRect();
       mx = (e.clientX - r.left) / r.width - 0.5;
       my = (e.clientY - r.top) / r.height - 0.5;
@@ -307,7 +316,22 @@ export function HeroMap(props: Props) {
         tx = c.x;
         tz = -c.y + 7;
         dist = camera.aspect < 1 ? 64 : 50;
+      } else if (phone() && currentDay) {
+        // PROTOTYPE: on a phone the camera goes on its own to the Cities of the day being read.
+        const cities = [
+          ...new Set(events.filter((e) => e.day === currentDay).map((e) => e.city)),
+        ].filter((c) => provinces.has(c));
+        if (cities.length > 0) {
+          const c = new THREE.Vector2();
+          for (const slug of cities) c.add(centroid(slug));
+          c.divideScalar(cities.length);
+          tx = c.x * 0.7;
+          tz = -c.y * 0.7 + 7;
+          dist = camera.aspect < 1 ? 80 : 56;
+        }
       }
+      // PROTOTYPE: a short, wide strip shows the region from closer, or it is a sliver.
+      if (phone() && camera.aspect > 1.6) dist *= 0.78;
       cam.tx = k(cam.tx, tx, 0.05);
       cam.tz = k(cam.tz, tz, 0.05);
       cam.dist = k(cam.dist, dist, 0.05);

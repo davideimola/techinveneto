@@ -8,6 +8,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { CAPITAL_NAMES } from "@/lib/cities";
 import type { EventView } from "@/lib/content";
 import {
   capitalize,
@@ -20,7 +21,10 @@ import {
 } from "@/lib/format";
 import { collapseSeries, type SeriesEntry, type SeriesInfo } from "@/lib/series";
 import { CityPicker } from "./CityPicker";
+import { PrototypeSwitcher, useVariant } from "./PrototypeSwitcher";
 import { StaticMap } from "./StaticMap";
+// PROTOTYPE (issue #3): the three phone layouts, below 960px only.
+import "./prototype-phone.css";
 
 // three.js is the heaviest thing on the page: it loads after the agenda, and until it has drawn
 // its first frame (or for good, without WebGL) the 2D map stands in.
@@ -65,13 +69,65 @@ export function Stage({ events, city, counts, children }: Props) {
   const [hoverId, setHoverId] = useState<string | undefined>();
   const daysRef = useRef<HTMLDivElement>(null);
 
+  // PROTOTYPE (issue #3): which phone layout, and whether this is a phone at all.
+  const variant = useVariant();
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = matchMedia("(max-width: 959px)");
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  // PROTOTYPE, "strip": the map is fixed on top and shrinks from its full height to a strip as
+  // the page scrolls; the agenda starts where the full map ends, so nothing jumps. The full
+  // height is taken once per width, so the phone's address bar coming and going moves nothing.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !narrow || variant !== "strip") return;
+    let full = 0;
+    let width = 0;
+    const measure = () => {
+      if (innerWidth === width) return;
+      width = innerWidth;
+      full = Math.round(innerHeight * 0.58);
+      stage.style.setProperty("--map-full", `${full}px`);
+      onScroll();
+    };
+    const onScroll = () => {
+      const strip = Math.round(innerHeight * 0.22);
+      const h = Math.max(strip, full - scrollY);
+      stage.style.setProperty("--map-h", `${h}px`);
+      stage.dataset.shrunk = h <= strip ? "true" : "false";
+    };
+    measure();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", measure);
+    return () => {
+      removeEventListener("scroll", onScroll);
+      removeEventListener("resize", measure);
+      stage.style.removeProperty("--map-full");
+      stage.style.removeProperty("--map-h");
+    };
+  }, [narrow, variant]);
+
   // The day being read is the last one whose heading has passed the reading line.
   useEffect(() => {
     const root = daysRef.current;
     if (!root) return;
     const onScroll = () => {
-      // Just under the header on a wide screen; just under the sticky map on a phone.
-      const line = innerWidth >= 960 ? 180 : innerHeight * 0.62 + 80;
+      // Just under the header on a wide screen; on a phone, just under the map strip and the
+      // City and Topics bar (PROTOTYPE).
+      const line =
+        innerWidth >= 960
+          ? 180
+          : (mapRef.current?.getBoundingClientRect().bottom ?? 0) +
+            (barRef.current?.offsetHeight ?? 0) +
+            24;
       let best: string | undefined;
       for (const s of root.querySelectorAll<HTMLElement>("[data-day]")) {
         if (!best || s.getBoundingClientRect().top < line) best = s.dataset.day;
@@ -106,16 +162,19 @@ export function Stage({ events, city, counts, children }: Props) {
   }, [mapEvents]);
   const [map3d, setMap3d] = useState<"loading" | "ready" | "failed">("loading");
   const mapCity = openEvent && openEvent.city !== "online" ? openEvent.city : city;
+  // PROTOTYPE: on a phone, "scroll" and "2d" stop following the agenda: the next day stays lit.
+  const follows = !narrow || variant === "strip";
+  const flat = narrow && variant === "2d";
 
   return (
-    <div className="stage">
-      <section className="map" aria-label="Mappa degli eventi">
-        {map3d !== "ready" && <StaticMap city={mapCity} counts={monthCounts} />}
-        {map3d !== "failed" && (
+    <div className="stage" ref={stageRef} data-v={variant}>
+      <section className="map" ref={mapRef} aria-label="Mappa degli eventi">
+        {(flat || map3d !== "ready") && <StaticMap city={mapCity} counts={monthCounts} />}
+        {!flat && map3d !== "failed" && (
           <HeroMap
             events={mapEvents}
             city={mapCity}
-            currentDay={currentDay}
+            currentDay={follows ? currentDay : days[0]?.day}
             hoverId={openId ?? hoverId}
             onPickCity={go}
             onReady={() => setMap3d("ready")}
@@ -147,29 +206,46 @@ export function Stage({ events, city, counts, children }: Props) {
       </section>
 
       <main className="agenda">
-        {offered.length > 1 && (
-          <fieldset className="topic-filter">
-            <legend className="sr-only">Filtra per tema</legend>
-            {offered.map(([t, label]) => {
-              const on = topics.includes(t);
-              return (
-                <button
-                  key={t}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setTopics(on ? topics.filter((x) => x !== t) : [...topics, t])}
-                >
-                  {label}
+        {/* PROTOTYPE: on a phone the headline leaves the map for the top of the agenda. */}
+        <div className="phone-title">
+          <h1>Eventi tech {city ? `a ${CAPITAL_NAMES[city]}` : "in tutto il Veneto"}</h1>
+          <p className="lede">
+            Meetup, serate maker, talk e hackathon, dai calendari delle community.
+          </p>
+          <p className="credit">
+            Curato da <a href="https://davideimola.dev">Davide Imola</a>, indipendente dalle
+            community che elenca.
+          </p>
+        </div>
+        {/* PROTOTYPE: City and Topics in one bar that sticks at the top of the agenda. */}
+        <div className="phone-bar" ref={barRef}>
+          <span className="phone-only">
+            <CityPicker city={city} counts={counts} />
+          </span>
+          {offered.length > 1 && (
+            <fieldset className="topic-filter">
+              <legend className="sr-only">Filtra per tema</legend>
+              {offered.map(([t, label]) => {
+                const on = topics.includes(t);
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setTopics(on ? topics.filter((x) => x !== t) : [...topics, t])}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+              {topics.length > 0 && (
+                <button type="button" className="topic-clear" onClick={() => setTopics([])}>
+                  Tutti i temi
                 </button>
-              );
-            })}
-            {topics.length > 0 && (
-              <button type="button" className="topic-clear" onClick={() => setTopics([])}>
-                Tutti i temi
-              </button>
-            )}
-          </fieldset>
-        )}
+              )}
+            </fieldset>
+          )}
+        </div>
         <div ref={daysRef}>
           {days.length === 0 && (
             <p className="empty">
@@ -224,6 +300,7 @@ export function Stage({ events, city, counts, children }: Props) {
         </div>
         {children}
       </main>
+      <PrototypeSwitcher />
     </div>
   );
 }

@@ -1,0 +1,167 @@
+/*
+ * PROTOTYPE (issue #3, branch prototype/phone-layout): throwaway, never merged.
+ * Three phone layouts of the Stage, picked with ?v=strip|scroll|2d. Below 960px only; the wide
+ * layout is untouched. Every value comes from the brand's tokens.
+ *
+ * Common to all three (settled in the issue): the headline leaves the map for the top of the
+ * agenda, City and Topics share a bar that sticks at the top of the agenda with the picker
+ * opening downwards, and the header scrolls away with the page.
+ */
+
+.phone-title,
+.phone-only {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .bar-map {
+    position: absolute;
+  }
+
+  /* The map keeps only the day being read, and only where it still follows the agenda. */
+  .map .title > :not(.day-chip) {
+    display: none;
+  }
+  .map .title {
+    bottom: 14px;
+  }
+  .map .day-chip {
+    margin: 0;
+  }
+  .map .static-map {
+    width: min(70%, 44svh);
+    top: 54%;
+  }
+
+  .phone-title,
+  .phone-only {
+    display: block;
+  }
+  .phone-title {
+    padding: var(--space-2) 0 var(--space-3);
+  }
+  .phone-title h1 {
+    font-size: var(--step-3);
+  }
+  .phone-title .lede {
+    color: var(--text-muted);
+  }
+  .phone-title .credit {
+    color: var(--text-muted);
+  }
+  .phone-title .credit a {
+    color: var(--text);
+  }
+
+  .phone-bar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0 -20px var(--space-3);
+    padding: 10px 20px;
+    background: var(--bg);
+    box-shadow: 0 1px 0 var(--rule);
+  }
+  .phone-bar .city-button {
+    font-size: var(--step-1);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .phone-bar .city-panel {
+    top: calc(100% + 12px);
+    bottom: auto;
+    color: var(--notte-text);
+  }
+  .phone-bar .topic-filter {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .phone-bar .topic-filter button {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* ---------- strip: the map shrinks to a strip and keeps following the agenda ---------- */
+
+  .stage[data-v="strip"] .map {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--map-h, 58svh);
+    z-index: 3;
+  }
+  .stage[data-v="strip"] .agenda {
+    margin-top: var(--map-full, 58svh);
+  }
+  .stage[data-v="strip"] .phone-bar {
+    top: var(--map-h, 0);
+  }
+  .stage[data-v="strip"][data-shrunk="true"] .map-replay {
+    display: none;
+  }
+
+  /* ---------- scroll: the map sits on top, tall, and leaves with the scroll ---------- */
+
+  .stage[data-v="scroll"] .map {
+    position: relative;
+    height: 58svh;
+  }
+
+  /* ---------- 2d: the flat map in place of the 3D one, leaving with the scroll ---------- */
+
+  .stage[data-v="2d"] .map {
+    position: relative;
+    height: 46svh;
+  }
+  .stage[data-v="2d"] .map .static-map {
+    width: min(78%, 38svh);
+  }
+
+  .stage[data-v="scroll"] .day-chip,
+  .stage[data-v="2d"] .day-chip {
+    display: none;
+  }
+}
+
+/* ---------- the switcher, which is not part of any design ---------- */
+
+.proto-switch {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--notte);
+  color: var(--notte-text);
+  border: 2px solid var(--verona-fill);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--notte) 45%, transparent);
+}
+.proto-switch button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--notte-deep);
+  color: inherit;
+  font: inherit;
+  font-size: var(--step-1);
+  cursor: pointer;
+}
+.proto-switch span {
+  padding: 0 8px;
+  white-space: nowrap;
+}
