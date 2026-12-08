@@ -46,6 +46,8 @@ export interface StoredEvent {
   topics: Topic[];
   status: EventStatus;
   sources: SourceRef[];
+  /** Set on a copy merged into another Event: the id of the one that stays (ADR-0008). */
+  duplicateOf?: string;
   description: string;
 }
 

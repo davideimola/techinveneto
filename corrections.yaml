@@ -1,0 +1,17 @@
+# Hand decisions about Events, applied after every Source on every run, so a Source never
+# overwrites them (ADR-0008). Ids are the names of the files in content/events/.
+#
+# events:
+#   2027-02-04-talk-postgress-introduzione:
+#     title: "Talk - Postgres: introduzione"   # also city, organizer, topics, place, url
+#     hidden: true                             # never show it, whatever its Sources say
+#
+# same:        # pairs that are one gathering, however unlike they look
+#   - [2026-12-11-christmas-party, 2026-12-11-gdg-vicenza-christmas-party]
+#
+# different:   # pairs that are not, however alike they look
+#   - [2026-12-11-christmas-party, 2026-12-11-party-di-natale]
+
+events: {}
+same: []
+different: []

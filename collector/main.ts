@@ -3,15 +3,18 @@
 // `pnpm collect --only <organizer>` reads one Organizer's Sources, as a pull request that
 // adds or changes it does.
 
+import { writeFile } from "node:fs/promises";
 import { readSource } from "./adapters/index.ts";
 import type { Window } from "./adapters/window.ts";
 import { collect, type SourceResult, sourceName } from "./collect.ts";
+import { loadCorrections } from "./corrections.ts";
 import { loadOrganizers } from "./organizers.ts";
 import { readEvents, writeEvent } from "./store.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
 const ORGANIZERS = "organizers";
 const EVENTS = "content/events";
+const CORRECTIONS = "corrections.yaml";
 
 const only = argValue("--only");
 const now = Date.now();
@@ -37,7 +40,8 @@ const results: SourceResult[] = await Promise.all(
 );
 
 const existing = await readEvents(EVENTS);
-const outcome = collect(results, organizers, existing, window);
+const corrections = await loadCorrections(CORRECTIONS);
+const outcome = collect(results, organizers, existing, window, corrections);
 for (const e of outcome.changed) await writeEvent(EVENTS, e);
 
 for (const r of results) {
@@ -45,8 +49,26 @@ for (const r of results) {
   console.log("error" in r ? `✗ ${name}: ${r.error}` : `✓ ${name}: ${r.events.length} events`);
 }
 console.log(
-  `${outcome.created} created, ${outcome.updated} updated, ${outcome.hidden} hidden, ${existing.length} already stored`
+  `${outcome.created} created, ${outcome.updated} updated, ${outcome.hidden} hidden, ${outcome.merged} merged, ${existing.length} already stored`
 );
+for (const [a, b] of outcome.doubts) console.log(`? ${a} and ${b} might be the same Event`);
+
+// The Action turns this into the *Possibili doppioni* issue (ADR-0008).
+if (process.env.DOUBTS_FILE) await writeFile(process.env.DOUBTS_FILE, doubtsBody(outcome.doubts));
+
+function doubtsBody(doubts: [string, string][]): string {
+  if (doubts.length === 0) return "";
+  const link = (id: string) =>
+    `[\`${id}\`](https://github.com/davideimola/techinveneto/blob/main/content/events/${id.slice(0, 4)}/${id}.md)`;
+  return [
+    "Il Collector ha trovato coppie di eventi che potrebbero essere lo stesso evento.",
+    "Per ognuna, aggiungi la coppia a `same` o a `different` in `corrections.yaml`.",
+    "Questa issue si aggiorna da sola a ogni esecuzione.",
+    "",
+    ...doubts.map(([a, b]) => `- ${link(a)} e ${link(b)}`),
+    "",
+  ].join("\n");
+}
 
 // A pull request must not merge a Source that cannot be read; the schedule keeps going and
 // leaves a failed Source's Events as they were.

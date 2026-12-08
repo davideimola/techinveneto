@@ -26,6 +26,7 @@ export function serializeEvent(e: StoredEvent): string {
       externalId: s.externalId,
       recurrenceId: s.recurrenceId,
     })),
+    duplicateOf: e.duplicateOf,
   };
   const yaml = stringify(dropUndefined(front), { lineWidth: 0 });
   const body = e.description.trim();

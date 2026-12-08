@@ -1,11 +1,14 @@
-// The Collector's core, with no IO: what the Sources said, plus the Events already stored,
-// gives the Events to write (ADR-0002, ADR-0003).
+// The Collector's core, with no IO: what the Sources said, plus the Events already stored and
+// the corrections, gives the Events to write (ADR-0002, ADR-0003, ADR-0008).
 //
-// Duplicates across Sources (ADR-0008) and corrections.yaml come next; today every Event has
-// exactly one Source.
+// Each stored Event is a group of Source entries. A run attaches every entry it reads to its
+// group, merges groups that are the same gathering, describes each group from its best entry,
+// and applies corrections last.
 
 import type { Window } from "./adapters/window.ts";
 import { cityFromPlace } from "./cities.ts";
+import { applyCorrection, type Corrections, listed, NO_CORRECTIONS } from "./corrections.ts";
+import { type Comparable, compare, linksIn } from "./duplicates.ts";
 import type { RawEvent, SourceRef, StoredEvent } from "./model.ts";
 import { sourceKey } from "./model.ts";
 import type { Organizer, SourceConfig } from "./organizers.ts";
@@ -22,90 +25,282 @@ export interface Outcome {
   created: number;
   updated: number;
   hidden: number;
+  merged: number;
+  /** Pairs of Event ids that might be the same gathering, for the Moderator. */
+  doubts: [string, string][];
 }
 
 export function sourceName(organizer: Organizer, source: SourceConfig): string {
   return `${organizer.slug}/${source.id}`;
 }
 
+/** One entry read this run, with everything the comparison and the description need. */
+interface Entry {
+  ref: SourceRef;
+  key: string;
+  raw: RawEvent;
+  /** The Organizer the Event belongs to, after the Source's rules. */
+  organizer: Organizer;
+  /** The Organizer the Source belongs to. */
+  owner: Organizer;
+  republishes: boolean;
+  comparable: Comparable;
+}
+
+interface Group {
+  existing?: StoredEvent;
+  refs: SourceRef[];
+  entries: Entry[];
+  /** Set when this group turned out to be a copy of another. */
+  into?: Group;
+  id?: string;
+}
+
 export function collect(
   results: SourceResult[],
   organizers: Organizer[],
   existing: StoredEvent[],
-  window: Window
+  window: Window,
+  corrections: Corrections = NO_CORRECTIONS
 ): Outcome {
   const bySlug = new Map(organizers.map((o) => [o.slug, o]));
-  const byKey = new Map<string, StoredEvent>();
-  for (const e of existing) for (const ref of e.sources) byKey.set(sourceKey(ref), e);
   const ids = new Set(existing.map((e) => e.id));
+  const outcome: Outcome = {
+    changed: [],
+    created: 0,
+    updated: 0,
+    hidden: 0,
+    merged: 0,
+    doubts: [],
+  };
 
-  const seen = new Set<string>();
+  // Every stored Event is a group; a copy merged earlier stays out of it.
+  const groups: Group[] = [];
+  const byKey = new Map<string, Group>();
+  for (const e of existing) {
+    const group: Group = { existing: e, refs: [...e.sources], entries: [], id: e.id };
+    groups.push(group);
+    if (e.duplicateOf) continue;
+    for (const ref of e.sources) byKey.set(sourceKey(ref), group);
+  }
+
+  // Attach what each Source said to its group, or start a new one.
   const readOk = new Set<string>();
-  const outcome: Outcome = { changed: [], created: 0, updated: 0, hidden: 0 };
-  const touched = new Map<string, StoredEvent>();
-
+  const seen = new Set<string>();
+  const republishing = new Set<string>();
   for (const result of results) {
     const name = sourceName(result.organizer, result.source);
+    if (result.source.republishes) republishing.add(name);
     if ("error" in result) continue;
     readOk.add(name);
-
     for (const raw of result.events) {
-      const ref: SourceRef = {
-        source: name,
-        externalId: raw.externalId,
-        recurrenceId: raw.recurrenceId,
-      };
-      const key = sourceKey(ref);
-      seen.add(key);
-
-      const organizer = organizerOf(raw, result.organizer, result.source, bySlug);
-      const fields = {
-        title: raw.title,
-        start: romeIso(raw.start),
-        end: romeIso(raw.end),
-        city: raw.city ?? cityFromPlace(raw.place) ?? organizer.city,
-        place: raw.place,
-        url: raw.url,
-        organizer: organizer.slug,
-        topics: organizer.topics,
-        status: raw.cancelled ? ("cancelled" as const) : ("listed" as const),
-        description: raw.description ?? "",
-      };
-
-      const before = byKey.get(key);
-      if (!before) {
-        const id = newId(fields.start, raw.title, ids);
-        ids.add(id);
-        const created: StoredEvent = { id, ...fields, sources: [ref] };
-        byKey.set(key, created);
-        touched.set(id, created);
-        outcome.created++;
-        continue;
+      const entry = toEntry(raw, name, result.organizer, result.source, bySlug);
+      seen.add(entry.key);
+      let group = byKey.get(entry.key);
+      if (!group) {
+        group = { refs: [entry.ref], entries: [] };
+        groups.push(group);
+        byKey.set(entry.key, group);
       }
-      const after: StoredEvent = { ...before, ...fields };
-      if (!same(before, after)) {
-        touched.set(after.id, after);
-        byKey.set(key, after);
-        outcome.updated++;
-      }
+      group.entries.push(entry);
     }
   }
 
-  // A Collector never deletes: what a Source stopped listing becomes Hidden, but only when every
-  // Source that carried it was read this run, and only inside the window it was asked about.
-  for (const e of existing) {
-    const current = touched.get(e.id) ?? e;
-    if (current.status === "hidden") continue;
-    if (e.sources.some((ref) => seen.has(sourceKey(ref)))) continue;
-    if (!e.sources.every((ref) => readOk.has(ref.source))) continue;
-    const start = new Date(e.start);
-    if (start < window.from || start >= window.to) continue;
-    touched.set(e.id, { ...current, status: "hidden" });
-    outcome.hidden++;
+  mergeDuplicates(groups, corrections, outcome);
+
+  // Describe every live group, and hide what its Sources stopped listing.
+  for (const group of groups) {
+    if (group.into) continue;
+    const before = group.existing;
+    let after: StoredEvent | undefined;
+    if (group.entries.length > 0) {
+      after = describe(group, readOk, seen, republishing);
+      if (!group.id) {
+        group.id = newId(after.start, after.title, ids);
+        ids.add(group.id);
+      }
+      after.id = group.id;
+    } else if (before && vanished(before, readOk, window)) {
+      after = { ...before, status: "hidden" };
+    } else {
+      after = before;
+    }
+    if (!after) continue;
+    after = applyCorrection(after, corrections);
+    record(before, after, outcome);
   }
 
-  outcome.changed = [...touched.values()].sort((a, b) => a.id.localeCompare(b.id));
+  // A copy merged into another Event is kept, hidden, pointing at the one that stays.
+  for (const group of groups) {
+    if (!group.into || !group.existing) continue;
+    const target = root(group).id;
+    const before = group.existing;
+    const after: StoredEvent = { ...before, status: "hidden", duplicateOf: target };
+    record(before, after, outcome);
+  }
+
+  outcome.doubts = outcome.doubts.filter(
+    ([a, b]) => !listed(corrections.same, a, b) && !listed(corrections.different, a, b)
+  );
+  outcome.changed.sort((a, b) => a.id.localeCompare(b.id));
   return outcome;
+
+  function mergeDuplicates(all: Group[], c: Corrections, o: Outcome): void {
+    const live = all.filter((g) => !g.existing?.duplicateOf);
+    for (let i = 0; i < live.length; i++) {
+      for (let j = i + 1; j < live.length; j++) {
+        const a = root(live[i]);
+        const b = root(live[j]);
+        if (a === b) continue;
+        if (a.id && b.id && listed(c.different, a.id, b.id)) continue;
+        if (a.id && b.id && listed(c.same, a.id, b.id)) {
+          merge(a, b, o);
+          continue;
+        }
+        const verdict = groupVerdict(a, b);
+        if (verdict === "same") merge(a, b, o);
+        else if (verdict === "doubt" && a.id && b.id) o.doubts.push([a.id, b.id]);
+      }
+    }
+    // Doubts about a group that did not have an id yet are asked on the next run, when it does.
+  }
+}
+
+/** Compares two groups by the entries read this run; entries from one Source never match. */
+function groupVerdict(a: Group, b: Group): "same" | "doubt" | "different" {
+  let doubt = false;
+  for (const x of a.entries) {
+    for (const y of b.entries) {
+      if (x.ref.source === y.ref.source) continue;
+      const v = compare(x.comparable, y.comparable);
+      if (v === "same") return "same";
+      if (v === "doubt") doubt = true;
+    }
+  }
+  return doubt ? "doubt" : "different";
+}
+
+/**
+ * Merges two groups. The one that stays keeps a stored id when it can: a stored Event's file is
+ * never renamed, and the other becomes a hidden copy pointing at it.
+ */
+function merge(a: Group, b: Group, o: Outcome): void {
+  let keep = a;
+  let drop = b;
+  if (!a.id && b.id) [keep, drop] = [b, a];
+  else if (a.id && b.id && rank(best(b)) < rank(best(a))) [keep, drop] = [b, a];
+  drop.into = keep;
+  keep.refs.push(...drop.refs.filter((r) => !keep.refs.some((k) => sourceKey(k) === sourceKey(r))));
+  keep.entries.push(...drop.entries);
+  drop.entries = [];
+  o.merged++;
+}
+
+function root(g: Group): Group {
+  let r = g;
+  while (r.into) r = r.into;
+  return r;
+}
+
+/**
+ * The entry that describes the Event: the Organizer's own Source first, then any other Source
+ * that does not republish others, then a republishing one; between equals, the earlier
+ * (ADR-0008).
+ */
+function best(g: Group): Entry | undefined {
+  const order = new Map(g.refs.map((r, i) => [sourceKey(r), i]));
+  return [...g.entries].sort(
+    (x, y) => rank(x) - rank(y) || (order.get(x.key) ?? 0) - (order.get(y.key) ?? 0)
+  )[0];
+}
+
+function rank(e: Entry | undefined): number {
+  if (!e) return 3;
+  // A republishing Source loses even when it claims the Event as its own: without a rule, the
+  // FabLab's copy of a GDG talk still looks like the FabLab's.
+  if (e.republishes) return 2;
+  return e.owner.slug === e.organizer.slug ? 0 : 1;
+}
+
+function describe(
+  group: Group,
+  readOk: Set<string>,
+  seen: Set<string>,
+  republishing: Set<string>
+): StoredEvent {
+  const winner = best(group) as Entry;
+  const raw = winner.raw;
+  // The original decides the state: when a Source that does not republish others stopped
+  // listing the Event and only a republished copy is left, it is Hidden.
+  const originalGone =
+    winner.republishes &&
+    group.refs.some(
+      (r) => !republishing.has(r.source) && readOk.has(r.source) && !seen.has(sourceKey(r))
+    );
+  const status = originalGone ? "hidden" : raw.cancelled ? "cancelled" : "listed";
+  return {
+    id: group.id ?? "",
+    title: raw.title,
+    start: romeIso(raw.start),
+    end: romeIso(raw.end),
+    city: winner.comparable.city,
+    place: raw.place,
+    url: raw.url,
+    organizer: winner.organizer.slug,
+    topics: winner.organizer.topics,
+    status,
+    sources: [winner.ref, ...group.refs.filter((r) => sourceKey(r) !== winner.key)],
+    description: raw.description ?? "",
+  };
+}
+
+/**
+ * A Collector never deletes: what a Source stopped listing becomes Hidden, but only when every
+ * Source that carried it was read this run, and only inside the window it was asked about.
+ */
+function vanished(e: StoredEvent, readOk: Set<string>, window: Window): boolean {
+  if (e.status === "hidden") return false;
+  if (!e.sources.every((ref) => readOk.has(ref.source))) return false;
+  const start = new Date(e.start);
+  return start >= window.from && start < window.to;
+}
+
+function record(before: StoredEvent | undefined, after: StoredEvent, o: Outcome): void {
+  if (before && JSON.stringify(before) === JSON.stringify(after)) return;
+  o.changed.push(after);
+  if (!before) o.created++;
+  else if (after.status === "hidden" && before.status !== "hidden") o.hidden++;
+  else o.updated++;
+}
+
+function toEntry(
+  raw: RawEvent,
+  name: string,
+  owner: Organizer,
+  source: SourceConfig,
+  bySlug: Map<string, Organizer>
+): Entry {
+  const ref: SourceRef = {
+    source: name,
+    externalId: raw.externalId,
+    recurrenceId: raw.recurrenceId,
+  };
+  const organizer = organizerOf(raw, owner, source, bySlug);
+  const start = romeIso(raw.start);
+  return {
+    ref,
+    key: sourceKey(ref),
+    raw,
+    organizer,
+    owner,
+    republishes: source.republishes,
+    comparable: {
+      title: raw.title,
+      start,
+      city: raw.city ?? cityFromPlace(raw.place) ?? organizer.city,
+      links: [...(raw.links ?? []), ...(raw.url ? [raw.url] : []), ...linksIn(raw.description)],
+    },
+  };
 }
 
 function organizerOf(
@@ -129,8 +324,4 @@ function newId(start: string, title: string, taken: Set<string>): string {
   let id = base;
   for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
   return id;
-}
-
-function same(a: StoredEvent, b: StoredEvent): boolean {
-  return JSON.stringify(a) === JSON.stringify(b);
 }

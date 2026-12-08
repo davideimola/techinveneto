@@ -26,6 +26,11 @@ copy there is. A rule in the republishing Organizer's file gives it its real Org
 FabLab's *Coderdojo* sessions belong to CoderDojo Verona), and when that Organizer gets a Source
 of its own, the two merge and the original wins.
 
+An Event's file is never renamed, so when a copy was stored before its original arrived, the
+copy's file is the one that stays, described from then on by the original. When two stored
+Events turn out to be one, the other file stays too, Hidden, with `duplicateOf` naming the one
+that is shown.
+
 When titles are only somewhat similar, the collector does not guess: it opens or updates one
 issue, *Possibili doppioni*, with each pair. The Moderator's answer, same or different, goes in
 `corrections.yaml` and holds from then on.

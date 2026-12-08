@@ -6,9 +6,16 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+  # A new Organizer or a correction shows up at once, not at the next half hour.
+  push:
+    branches: [main]
+    paths:
+      - "organizers/**"
+      - "corrections.yaml"
 
 permissions:
   contents: write
+  issues: write
 
 # Two runs must never write at once; a late one waits for the one before.
 concurrency:
@@ -27,6 +34,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Collect
+        env:
+          DOUBTS_FILE: doubts.md
         run: pnpm collect | tee collect.log
       - name: Commit what changed
         run: |
@@ -39,3 +48,21 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "chore: collect events" -m "$(cat collect.log)"
           git push
+      # One open issue lists the pairs that might be the same Event, rewritten on every run and
+      # closed when none is left (ADR-0008).
+      - name: Ask the Moderator about possible duplicates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Possibili doppioni"
+          open=$(gh issue list --label doppioni --state open --json number --jq '.[0].number // empty')
+          if [ -s doubts.md ]; then
+            gh label create doppioni --color FBCA04 --description "Coppie di eventi da decidere" 2>/dev/null || true
+            if [ -n "$open" ]; then
+              gh issue edit "$open" --body-file doubts.md
+            else
+              gh issue create --title "$title" --label doppioni --body-file doubts.md
+            fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Nessuna coppia da decidere: tutte risolte in corrections.yaml."
+          fi
