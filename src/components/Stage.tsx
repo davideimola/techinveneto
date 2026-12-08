@@ -10,6 +10,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { EventView } from "@/lib/content";
 import {
+  capitalize,
   formatDayNumber,
   formatMonth,
   formatTime,
@@ -17,7 +18,7 @@ import {
   relativeDay,
   romeDay,
 } from "@/lib/format";
-import { collapseSeries, type SeriesInfo } from "@/lib/series";
+import { collapseSeries, type SeriesEntry, type SeriesInfo } from "@/lib/series";
 import { CityPicker } from "./CityPicker";
 import { StaticMap } from "./StaticMap";
 
@@ -237,11 +238,11 @@ const TOPICS: [string, string][] = [
   ["sicurezza", "Sicurezza"],
 ];
 
-type Entry = EventView & { series?: SeriesInfo };
+type Entry = SeriesEntry<EventView>;
 
 /** `Ogni 2° e 4° giovedì`, or, for dates with no rhythm, how many more there are. */
 function seriesLine({ rhythm, more }: SeriesInfo): string {
-  if (rhythm) return `${rhythm.charAt(0).toUpperCase()}${rhythm.slice(1)}`;
+  if (rhythm) return capitalize(rhythm);
   return `Anche in altre ${more} date`;
 }
 
@@ -257,7 +258,7 @@ function groupByMonth(days: { day: string; events: Entry[] }[]) {
 /** `2026-12` → `Dicembre 2026`. */
 function monthTitle(month: string): string {
   const name = formatMonth(`${month}-15T12:00:00Z`);
-  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${month.slice(0, 4)}`;
+  return `${capitalize(name)} ${month.slice(0, 4)}`;
 }
 
 function groupByDay(events: Entry[]) {

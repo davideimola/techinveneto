@@ -2,8 +2,8 @@ import Link from "next/link";
 import { CalendarIcon } from "@/components/Chrome";
 import { Description } from "@/components/Description";
 import { getAgenda, getEvent, getOrganizers, toView } from "@/lib/content";
-import { formatFullDate, formatTime } from "@/lib/format";
-import { otherDates, rhythm } from "@/lib/series";
+import { capitalize, formatFullDate, formatTime } from "@/lib/format";
+import { seriesOf } from "@/lib/series";
 
 /**
  * One Event's facts, the same on its own page and in the drawer that opens over the agenda.
@@ -15,9 +15,8 @@ export async function EventDetails({ id, headingId }: { id: string; headingId?: 
   const organizers = await getOrganizers();
   const e = toView(stored, organizers);
   const organizer = organizers.find((o) => o.slug === e.organizer);
-  // The other dates of its Series, still to come when the site was built.
-  const others = otherDates(e, await getAgenda());
-  const every = others.length > 0 ? rhythm([e, ...others].map((d) => d.start)) : undefined;
+  // Its Series, as it stood when the site was built.
+  const series = seriesOf(e, await getAgenda());
 
   return (
     <article className="event-details" data-city={e.city}>
@@ -32,13 +31,13 @@ export async function EventDetails({ id, headingId }: { id: string; headingId?: 
         <dd>
           {formatFullDate(e.start)}, {formatTime(e.start)} - {formatTime(e.end)}
         </dd>
-        {others.length > 0 && (
+        {series && (
           <>
             <dt>Altre date</dt>
             <dd>
-              {every && `${every.charAt(0).toUpperCase()}${every.slice(1)}`}
+              {series.rhythm && capitalize(series.rhythm)}
               <ul className="other-dates">
-                {others.map((o) => (
+                {series.others.map((o) => (
                   <li key={o.id}>
                     <Link href={`/eventi/${o.id}`}>
                       {formatFullDate(o.start)}, {formatTime(o.start)}

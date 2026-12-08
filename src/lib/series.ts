@@ -4,7 +4,7 @@
 import { formatWeekday, romeDay } from "./format.ts";
 
 /** What grouping needs to know about an Event. */
-export interface Dated {
+export interface SeriesCandidate {
   id: string;
   title: string;
   organizer: string;
@@ -12,6 +12,9 @@ export interface Dated {
   end: string;
   cancelled: boolean;
 }
+
+/** An agenda entry: an Event, standing for its whole Series when it has one. */
+export type SeriesEntry<T> = T & { series?: SeriesInfo };
 
 export interface SeriesInfo {
   /** How many other dates of the Series are still to come. */
@@ -46,8 +49,15 @@ export function rhythm(starts: string[]): string | undefined {
     const labels = dates.map(label);
     const weeks = [...new Set(labels)];
     if (weeks.includes(5)) continue;
-    // A week seen once is a weekly Series that skipped a date, not a monthly one.
-    if (weeks.some((w) => labels.filter((l) => l === w).length < 2)) continue;
+    // A weekly Series that skipped a date fits some weeks of a month too. A monthly one shows
+    // every one of its weeks within a single month, and spans more than one.
+    const months = new Map<string, Week[]>();
+    dates.forEach((d, i) => {
+      const month = d.toISOString().slice(0, 7);
+      months.set(month, [...(months.get(month) ?? []), labels[i]]);
+    });
+    if (months.size < 2) continue;
+    if (![...months.values()].some((m) => weeks.every((w) => m.includes(w)))) continue;
     const expected = weekdaysBetween(dates[0], dates[dates.length - 1], weekday).filter((d) =>
       weeks.includes(label(d))
     );
@@ -74,25 +84,29 @@ function weekdaysBetween(from: Date, to: Date, weekday: number): Date[] {
 
 /** `primo`, or `2° e 4°`; feminine for Sunday, the one feminine weekday. */
 function ordinals(weeks: Week[], weekday: number): string {
-  const f = weekday === 0;
-  const sorted = [...weeks].sort((a, b) => (a === "last" ? 5 : a) - (b === "last" ? 5 : b));
-  if (sorted.length === 1) {
-    const w = sorted[0];
-    const words = f
-      ? ["prima", "seconda", "terza", "quarta"]
-      : ["primo", "secondo", "terzo", "quarto"];
-    return w === "last" ? (f ? "ultima" : "ultimo") : words[w - 1];
-  }
-  const parts = sorted.map((w) =>
-    w === "last" ? (f ? "ultima" : "ultimo") : `${w}${f ? "ª" : "°"}`
-  );
+  const feminine = weekday === 0;
+  const sorted = [...weeks].sort((a, b) => order(a) - order(b));
+  const word = (w: Week, alone: boolean) => {
+    if (w === "last") return feminine ? "ultima" : "ultimo";
+    if (!alone) return `${w}${feminine ? "ª" : "°"}`;
+    return (feminine ? FEMININE : MASCULINE)[w - 1];
+  };
+  if (sorted.length === 1) return word(sorted[0], true);
+  const parts = sorted.map((w) => word(w, false));
   return `${parts.slice(0, -1).join(", ")} e ${parts[parts.length - 1]}`;
+}
+
+const MASCULINE = ["primo", "secondo", "terzo", "quarto"];
+const FEMININE = ["prima", "seconda", "terza", "quarta"];
+
+function order(w: Week): number {
+  return w === "last" ? 5 : w;
 }
 
 const MIN_DATES = 3;
 
 /** Same Organizer, same title once case, accents and punctuation are set aside. */
-function seriesKey(e: Dated): string {
+function seriesKey(e: SeriesCandidate): string {
   const title = e.title
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
@@ -103,7 +117,7 @@ function seriesKey(e: Dated): string {
 }
 
 /** The Series among `events`, by key, each with its dates in order. */
-function groupSeries<T extends Dated>(events: T[]): Map<string, T[]> {
+function groupSeries<T extends SeriesCandidate>(events: T[]): Map<string, T[]> {
   const groups = new Map<string, T[]>();
   for (const e of events) {
     if (e.cancelled) continue;
@@ -121,23 +135,33 @@ function groupSeries<T extends Dated>(events: T[]): Map<string, T[]> {
  * The agenda's entries: every Event still to come, with each Series reduced to its next date.
  * A Cancelled date leaves its Series and stays on its own.
  */
-export function collapseSeries<T extends Dated>(events: T[]): (T & { series?: SeriesInfo })[] {
+export function collapseSeries<T extends SeriesCandidate>(events: T[]): SeriesEntry<T>[] {
   const groups = groupSeries(events);
-  const out: (T & { series?: SeriesInfo })[] = [];
+  const out: SeriesEntry<T>[] = [];
   for (const e of events) {
     const dates = e.cancelled ? undefined : groups.get(seriesKey(e));
     if (!dates) out.push(e);
     else if (dates[0] === e) {
-      const series = { more: dates.length - 1, rhythm: rhythm(dates.map((d) => d.start)) };
-      out.push({ ...e, series });
+      out.push({ ...e, series: { more: dates.length - 1, rhythm: rhythmOf(dates) } });
     }
   }
   return out;
 }
 
-/** The other dates still to come of the Series `event` is in, among `events`; none outside one. */
-export function otherDates<T extends Dated>(event: Dated, events: T[]): T[] {
-  if (event.cancelled) return [];
-  const dates = groupSeries(events).get(seriesKey(event)) ?? [];
-  return dates.filter((e) => e.id !== event.id);
+/**
+ * The Series `event` is in, among the Events still to come: its other dates, in order, and its
+ * rhythm. Nothing for an Event in none, a Cancelled date, or a date already over.
+ */
+export function seriesOf<T extends SeriesCandidate>(
+  event: SeriesCandidate,
+  events: T[]
+): { others: T[]; rhythm?: string } | undefined {
+  if (event.cancelled) return undefined;
+  const dates = groupSeries(events).get(seriesKey(event));
+  if (!dates?.some((e) => e.id === event.id)) return undefined;
+  return { others: dates.filter((e) => e.id !== event.id), rhythm: rhythmOf(dates) };
+}
+
+function rhythmOf(dates: SeriesCandidate[]): string | undefined {
+  return rhythm(dates.map((d) => d.start));
 }
