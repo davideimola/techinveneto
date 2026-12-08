@@ -131,6 +131,10 @@ a {
   box-shadow: inset 0 0 0 2px var(--text);
 }
 @media (max-width: 959px) {
+  /* On a phone the header leaves with the map, so the sticky bar has the top to itself. */
+  .bar-map {
+    position: absolute;
+  }
   .bar-map .button.quiet {
     background: transparent;
     color: var(--notte-text);
@@ -149,10 +153,10 @@ a {
   }
 }
 
+/* On a phone the map sits on top, tall, and leaves with the scroll. */
 .map {
-  position: sticky;
-  top: 0;
-  height: 62vh;
+  position: relative;
+  height: 58svh;
   background: radial-gradient(120% 90% at 50% 30%, var(--notte-deep) 0%, var(--notte) 70%);
   color: var(--notte-text);
   overflow: hidden;
@@ -160,6 +164,8 @@ a {
 }
 @media (min-width: 960px) {
   .map {
+    position: sticky;
+    top: 0;
     height: 100vh;
   }
 }
@@ -169,22 +175,27 @@ a {
   width: 100%;
   height: 100%;
   display: block;
-  cursor: grab;
   touch-action: pan-y;
 }
-.map-canvas:active {
-  cursor: grabbing;
+@media (min-width: 960px) {
+  .map-canvas {
+    cursor: grab;
+  }
+  .map-canvas:active {
+    cursor: grabbing;
+  }
 }
 .static-map {
   position: absolute;
   left: 50%;
-  top: 46%;
-  width: min(70%, 62vh);
+  top: 54%;
+  width: min(70%, 44svh);
   transform: translate(-50%, -50%);
 }
 @media (min-width: 960px) {
   .static-map {
     top: 40%;
+    width: min(70%, 62vh);
   }
 }
 .static-map .province {
@@ -241,7 +252,9 @@ a {
   }
 }
 
+/* On a phone the headline is at the top of the agenda instead (.agenda-head). */
 .title {
+  display: none;
   position: absolute;
   left: 20px;
   right: 20px;
@@ -250,6 +263,7 @@ a {
 }
 @media (min-width: 960px) {
   .title {
+    display: block;
     left: 40px;
     bottom: 44px;
   }
@@ -395,6 +409,26 @@ h1 {
 
 /* ---------- agenda ---------- */
 
+/* On a phone the headline opens the agenda, on calce. */
+.agenda-head {
+  padding: var(--space-2) 0 var(--space-3);
+}
+.agenda-head h1 {
+  font-size: var(--step-3);
+}
+.agenda-head .lede,
+.agenda-head .credit {
+  color: var(--text-muted);
+}
+.agenda-head .credit a {
+  color: var(--text);
+}
+@media (min-width: 960px) {
+  .agenda-head,
+  .agenda-city {
+    display: none;
+  }
+}
 .agenda {
   position: relative;
   z-index: 2;
@@ -404,6 +438,44 @@ h1 {
 @media (min-width: 960px) {
   .agenda {
     padding: 96px 40px 40vh;
+  }
+}
+/* On a phone, City and Topics in one bar that sticks at the top while the agenda scrolls. */
+@media (max-width: 959px) {
+  .agenda-bar {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0 -20px var(--space-3);
+    padding: 10px 20px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  .agenda-bar .city-button {
+    font-size: var(--step-1);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  /* The picker opens downwards, into the agenda. */
+  .agenda-bar .city-panel {
+    top: calc(100% + 12px);
+    bottom: auto;
+    color: var(--notte-text);
+  }
+  .agenda-bar .topic-filter {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .agenda-bar .topic-filter button {
+    flex: none;
+    white-space: nowrap;
   }
 }
 .topic-filter {

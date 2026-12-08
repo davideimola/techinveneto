@@ -3,11 +3,16 @@
 // The map and the agenda, which talk to each other: scrolling the agenda lights the day being
 // read on the map, hovering an Event pulses its column, and choosing a City on either opens its
 // page (ADR-0007, docs/brand/README.md).
+//
+// On a phone (below 960px) the map sits on top and leaves with the scroll, so it no longer
+// follows the agenda; the headline moves to the top of the agenda, and City and Topics share a
+// bar that sticks there.
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { CAPITAL_NAMES } from "@/lib/cities";
 import type { EventView } from "@/lib/content";
 import {
   capitalize,
@@ -70,8 +75,10 @@ export function Stage({ events, city, counts, children }: Props) {
     const root = daysRef.current;
     if (!root) return;
     const onScroll = () => {
-      // Just under the header on a wide screen; just under the sticky map on a phone.
-      const line = innerWidth >= 960 ? 180 : innerHeight * 0.62 + 80;
+      // On a phone the map has left the screen by the time the agenda is read.
+      if (innerWidth < 960) return setCurrentDay(undefined);
+      // Just under the header.
+      const line = 180;
       let best: string | undefined;
       for (const s of root.querySelectorAll<HTMLElement>("[data-day]")) {
         if (!best || s.getBoundingClientRect().top < line) best = s.dataset.day;
@@ -115,7 +122,8 @@ export function Stage({ events, city, counts, children }: Props) {
           <HeroMap
             events={mapEvents}
             city={mapCity}
-            currentDay={currentDay}
+            // Without a day being read, the next one stays lit.
+            currentDay={currentDay ?? days[0]?.day}
             hoverId={openId ?? hoverId}
             onPickCity={go}
             onReady={() => setMap3d("ready")}
@@ -147,29 +155,47 @@ export function Stage({ events, city, counts, children }: Props) {
       </section>
 
       <main className="agenda">
-        {offered.length > 1 && (
-          <fieldset className="topic-filter">
-            <legend className="sr-only">Filtra per tema</legend>
-            {offered.map(([t, label]) => {
-              const on = topics.includes(t);
-              return (
-                <button
-                  key={t}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setTopics(on ? topics.filter((x) => x !== t) : [...topics, t])}
-                >
-                  {label}
+        {/* On a phone the headline is here, so it never sits over the map (CSS hides the
+            other one, and this one on a wide screen). */}
+        <div className="agenda-head">
+          <h1>Eventi tech {city ? `a ${CAPITAL_NAMES[city]}` : "in tutto il Veneto"}</h1>
+          <p className="lede">
+            Meetup, serate maker, talk e hackathon, dai calendari delle community. Tocca una
+            provincia sulla mappa per vederne gli eventi.
+          </p>
+          <p className="credit">
+            Curato da <a href="https://davideimola.dev">Davide Imola</a>, indipendente dalle
+            community che elenca.
+          </p>
+        </div>
+        <div className="agenda-bar">
+          <span className="agenda-city">
+            <CityPicker city={city} counts={counts} />
+          </span>
+          {offered.length > 1 && (
+            <fieldset className="topic-filter">
+              <legend className="sr-only">Filtra per tema</legend>
+              {offered.map(([t, label]) => {
+                const on = topics.includes(t);
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setTopics(on ? topics.filter((x) => x !== t) : [...topics, t])}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+              {topics.length > 0 && (
+                <button type="button" className="topic-clear" onClick={() => setTopics([])}>
+                  Tutti i temi
                 </button>
-              );
-            })}
-            {topics.length > 0 && (
-              <button type="button" className="topic-clear" onClick={() => setTopics([])}>
-                Tutti i temi
-              </button>
-            )}
-          </fieldset>
-        )}
+              )}
+            </fieldset>
+          )}
+        </div>
         <div ref={daysRef}>
           {days.length === 0 && (
             <p className="empty">
