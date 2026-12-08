@@ -9,6 +9,9 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
+/** The em dash, spelled out so this file does not contain one. */
+const EM_DASH = String.fromCharCode(0x2014);
+
 const CONVENTIONAL =
   /^(feat|fix|chore|docs|refactor|test|ci|build|perf|style|revert)(\([\w-]+\))?!?: [a-z0-9`]/;
 
@@ -17,7 +20,7 @@ export function messageProblems(subjects: string[]): string[] {
     const out: string[] = [];
     if (!CONVENTIONAL.test(s))
       out.push(`"${s}": not a Conventional Commit with a lowercase subject`);
-    if (s.includes("—")) out.push(`"${s}": has an em dash`);
+    if (s.includes(EM_DASH)) out.push(`"${s}": has an em dash`);
     return out;
   });
 }

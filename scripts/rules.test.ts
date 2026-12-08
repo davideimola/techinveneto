@@ -8,7 +8,9 @@ describe("the house rules", () => {
     );
     expect(messageProblems(["Read a venue"])).toHaveLength(1);
     expect(messageProblems(["feat: Read a venue"])).toHaveLength(1);
-    expect(messageProblems(["fix: keep the rhythm — always"])).toHaveLength(1);
+    expect(
+      messageProblems([`fix: keep the rhythm ${String.fromCharCode(0x2014)} always`])
+    ).toHaveLength(1);
   });
 
   it("refuses a renamed Event and a hand-edited failing-sources.json", () => {

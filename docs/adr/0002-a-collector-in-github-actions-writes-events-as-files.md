@@ -2,18 +2,10 @@
 
 Every **Organizer** is a file, `organizers/<slug>.yaml`: its name, home City, Topics, link,
 description, and the **Sources** the collector reads for it. Each Source names its **Adapter**,
-the code that knows how to read that kind of place:
-
-- `ical`: a public iCal feed (*Scaligera FabLab's Google Calendar*).
-- `gdg`: the public API of gdg.community.dev, by chapter id (*GDG Vicenza* is 1560). It gives the
-  venue with its city and coordinates, the event's public link, and its Meetup or Eventbrite
-  links when it has them. The same platform runs Startup Grind on www.startupgrind.com, so a
-  Source may name that host instead.
-- `meetup`: a group on meetup.com, by the slug in its address. Its iCal feed lists the Events
-  but gives no place, so each Event's public page is read for its schema.org JSON-LD, which says
-  whether it is online and where its venue is. No API: Meetup's needs OAuth.
-- More when an Organizer needs one (Eventbrite), each checked before it is written. Luma's
-  calendars are read by `ical`.
+the code that knows how to read that kind of place. There is **one Adapter per kind of Source**,
+never one per Organizer, and each is written against the platform's real responses, one of
+them kept as its test fixture. The kinds that exist are the variants of the `Source` schema in
+`collector/organizers.ts`, each with its file in `collector/adapters/`.
 
 A scheduled **GitHub Action runs the collector every 30 minutes**, and on demand. For each
 Source it reads the Events, expands recurrences up to **six months ahead** (an exception replaces
