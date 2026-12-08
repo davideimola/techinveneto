@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   },
   description:
     "Meetup, serate maker, talk e hackathon in Veneto, dai calendari delle community. Filtra per città e aggiungili al tuo calendario.",
+  openGraph: { siteName: "Tech in Veneto", locale: "it_IT", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

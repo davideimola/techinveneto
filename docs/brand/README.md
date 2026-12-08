@@ -76,6 +76,15 @@ The site dares here, on purpose. The hero is a **3D map of Veneto** (three.js):
 Everything works without motion: with `prefers-reduced-motion` the map appears assembled and
 changes without travelling.
 
+## Social images
+
+Every page has its own og:image, drawn at build (`src/app/**/opengraph-image.tsx`, helpers in
+`src/lib/og/`): the night ground, the wordmark, and the mark. The home shows the whole mosaic and
+*Gli eventi tech del Veneto*; a City page lights its province and names the City in its colour;
+an Event shows its date, City and Organizer, with its province lit. The images read their colours
+from `tokens.css` at build, and use static Archivo instances because Satori cannot read the
+variable font.
+
 ## Grounds
 
 The map is always **night** (`--notte`); everything read is on **calce**. The contrast separates
@@ -96,7 +105,6 @@ way.
 
 ## Still open
 
-- **Social image**: probably the map with the City lit.
 - **Tone of voice**: plain Italian, second person, short sentences. To confirm.
 - **Mobile**: how the map and the agenda share a phone screen, and how much of the motion
   survives there.

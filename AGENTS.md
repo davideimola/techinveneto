@@ -51,6 +51,7 @@ In the brand's token file and nowhere else (`docs/brand/tokens.css`, imported by
 `src/app/globals.css`). A page spends tokens and names no literal value; the 3D map reads the
 same variables from the document at run time. The only literals elsewhere are the ones outside
 the cascade: the favicon (`src/app/icon.svg`) and the theme colour in `src/app/layout.tsx`.
+The social images read `tokens.css` at build (`src/lib/og/image.tsx`).
 
 ### Where a page goes
 
