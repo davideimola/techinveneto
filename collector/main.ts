@@ -20,7 +20,11 @@ const only = argValue("--only");
 const now = Date.now();
 // Thirty days back keeps recent Events from being hidden the day after; six months ahead is how
 // far recurrences are expanded.
-const window: Window = { from: new Date(now - 30 * DAY), to: new Date(now + 183 * DAY) };
+const window: Window = {
+  from: new Date(now - 30 * DAY),
+  to: new Date(now + 183 * DAY),
+  now: new Date(now),
+};
 
 const organizers = await loadOrganizers(ORGANIZERS);
 const selected = organizers.filter((o) => !only || o.slug === only);

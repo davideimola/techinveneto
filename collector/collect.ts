@@ -285,10 +285,14 @@ function describe(
 
 /**
  * A Collector never deletes: what a Source stopped listing becomes Hidden, but only when every
- * Source that carried it was read this run, and only inside the window it was asked about.
+ * Source that carried it was read this run, only inside the window it was asked about, and only
+ * while it has not happened yet.
  */
 function vanished(e: StoredEvent, readOk: Set<string>, window: Window): boolean {
   if (e.status === "hidden") return false;
+  // Many feeds (Meetup's among them) list only upcoming Events: one that has ended drops out of
+  // the feed without being cancelled, and its page must keep working.
+  if (Date.parse(e.end) < (window.now ?? new Date()).getTime()) return false;
   if (!e.sources.every((ref) => readOk.has(ref.source))) return false;
   const start = new Date(e.start);
   return start >= window.from && start < window.to;

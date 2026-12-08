@@ -33,7 +33,11 @@ topics: [dev]
 );
 const organizers: Organizer[] = [fablab, coderdojo];
 const source = fablab.sources[0];
-const window = { from: new Date("2026-12-01T00:00:00Z"), to: new Date("2027-06-01T00:00:00Z") };
+const window = {
+  from: new Date("2026-12-01T00:00:00Z"),
+  to: new Date("2027-06-01T00:00:00Z"),
+  now: new Date("2026-12-08T12:00:00Z"),
+};
 
 const raw = (over: Partial<RawEvent> = {}): RawEvent => ({
   externalId: "talk@google",
@@ -90,6 +94,17 @@ describe("the Collector", () => {
     expect(gone.stored[0].status).toBe("hidden");
     const back = run(gone.stored, ok([raw()]));
     expect(back.stored[0].status).toBe("listed");
+  });
+
+  it("keeps an Event that has already happened when its Source stops listing it", () => {
+    const past = raw({
+      start: new Date("2026-12-03T19:00:00Z"),
+      end: new Date("2026-12-03T21:00:00Z"),
+    });
+    const first = run([], ok([past]));
+    const after = run(first.stored, ok([]));
+    expect(after.outcome.hidden).toBe(0);
+    expect(after.stored[0].status).toBe("listed");
   });
 
   it("leaves a failed Source's Events exactly as they were", () => {

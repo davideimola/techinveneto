@@ -33,7 +33,11 @@ sources:
 `
 );
 const organizers: Organizer[] = [fablab, gdg];
-const window = { from: new Date("2026-12-01T00:00:00Z"), to: new Date("2027-06-01T00:00:00Z") };
+const window = {
+  from: new Date("2026-12-01T00:00:00Z"),
+  to: new Date("2027-06-01T00:00:00Z"),
+  now: new Date("2026-12-08T12:00:00Z"),
+};
 
 const PARTY_URL =
   "https://gdg.community.dev/events/details/google-gdg-vicenza-presents-christmas-party/";
