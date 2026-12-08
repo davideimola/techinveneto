@@ -1,0 +1,36 @@
+{
+  "links": {
+    "next": "https://www.startupgrind.com/api/event_slim/for_chapter/149/?include_cohosted_events=true&order=-start_date&page=2&page_size=20&status=Completed&visible_on_parent_chapter_only=true",
+    "previous": null
+  },
+  "pagination": {
+    "previous_page": null,
+    "current_page": 1,
+    "next_page": 2,
+    "page_size": 500
+  },
+  "count": 102,
+  "results": [
+    {
+      "id": 32101,
+      "title": "Cybersecurity e Google Gemini",
+      "start_date": "2026-11-26T18:30:00Z",
+      "end_date": "2026-11-26T20:00:00Z",
+      "url": null
+    },
+    {
+      "id": 31819,
+      "title": "Dove le Idee prendono forma: Hackaton",
+      "start_date": "2026-10-24T06:30:00Z",
+      "end_date": "2026-10-24T10:30:00Z",
+      "url": null
+    },
+    {
+      "id": 31765,
+      "title": "Venture Client: the evidence and structure of successful models",
+      "start_date": "2026-10-09T16:15:44Z",
+      "end_date": "2026-10-09T18:30:00Z",
+      "url": null
+    }
+  ]
+}

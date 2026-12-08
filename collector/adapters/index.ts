@@ -13,6 +13,6 @@ export async function readSource(source: SourceConfig, window: Window): Promise<
     case "ical":
       return parseIcal(await fetchIcal(source.url), window);
     case "gdg":
-      return readGdg(source.chapter, window, fetchJson);
+      return readGdg(source, window, fetchJson);
   }
 }

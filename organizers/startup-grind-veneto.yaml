@@ -3,5 +3,8 @@ city: treviso
 description: Chapter veneto di Startup Grind, con talk e incontri tra founder a Treviso e Padova.
 link: https://www.startupgrind.com/veneto/
 topics: [startup]
-# No Source yet: its Events are on startupgrind.com, the GDG platform under another host,
-# which the gdg Adapter does not read.
+sources:
+  - id: community
+    adapter: gdg
+    host: www.startupgrind.com
+    chapter: 149

@@ -14,6 +14,8 @@ status: listed
 sources:
   - source: gdg-treviso/community
     externalId: "135479"
+  - source: startup-grind-veneto/community
+    externalId: "32101"
 ---
 
 Come nasce un attacco informatico? Quale ruolo può svolgere l'intelligenza artificiale? E come possiamo riconoscere i segnali di una compromissione prima che produca conseguenze significative? GDG Treviso presenta un incontro dedicato alla Cybersecurity, nel quale esploreremo il ciclo di vita di un attacco informatico, dall'individuazione delle vulnerabilità fino alle tecniche di prevenzione, rilevamento e difesa.
