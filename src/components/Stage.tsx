@@ -10,6 +10,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { EventView } from "@/lib/content";
 import {
+  capitalize,
   formatDayNumber,
   formatMonth,
   formatTime,
@@ -17,6 +18,7 @@ import {
   relativeDay,
   romeDay,
 } from "@/lib/format";
+import { collapseSeries, type SeriesEntry, type SeriesInfo } from "@/lib/series";
 import { CityPicker } from "./CityPicker";
 import { StaticMap } from "./StaticMap";
 
@@ -53,7 +55,9 @@ export function Stage({ events, city, counts, children }: Props) {
       ),
     [events, now, topics]
   );
-  const days = useMemo(() => groupByDay(upcoming), [upcoming]);
+  // A Series is one entry, at its next date: the agenda and the map show it once.
+  const entries = useMemo(() => collapseSeries(upcoming), [upcoming]);
+  const days = useMemo(() => groupByDay(entries), [entries]);
   const months = useMemo(() => groupByMonth(days), [days]);
   const today = romeDay(new Date(now ?? Date.now()));
 
@@ -90,11 +94,11 @@ export function Stage({ events, city, counts, children }: Props) {
   // The map shows the next month; further out, a column a week would wind into a spiral.
   const mapEvents = useMemo(() => {
     const until = (now ?? Date.now()) + 31 * 24 * 60 * 60 * 1000;
-    return upcoming
+    return entries
       .filter((e) => Date.parse(e.start) < until)
       .map((e) => ({ id: e.id, city: e.city, day: romeDay(e.start) }));
-  }, [upcoming, now]);
-  const lit = upcoming.filter((e) => romeDay(e.start) === currentDay).length;
+  }, [entries, now]);
+  const lit = entries.filter((e) => romeDay(e.start) === currentDay).length;
   const monthCounts = useMemo(() => {
     const out: Record<string, number> = {};
     for (const e of mapEvents) out[e.city] = (out[e.city] ?? 0) + 1;
@@ -198,6 +202,7 @@ export function Stage({ events, city, counts, children }: Props) {
                             <Link href={`/eventi/${e.id}`}>{e.title}</Link>
                             {e.cancelled && <span className="flag">Annullato</span>}
                           </h4>
+                          {e.series && <p className="rhythm">{seriesLine(e.series)}</p>}
                           <p className="who">
                             <strong>{e.organizerName}</strong>,{" "}
                             <span className="pin" aria-hidden="true" />
@@ -233,7 +238,15 @@ const TOPICS: [string, string][] = [
   ["sicurezza", "Sicurezza"],
 ];
 
-function groupByMonth(days: { day: string; events: EventView[] }[]) {
+type Entry = SeriesEntry<EventView>;
+
+/** `Ogni 2° e 4° giovedì`, or, for dates with no rhythm, how many more there are. */
+function seriesLine({ rhythm, more }: SeriesInfo): string {
+  if (rhythm) return capitalize(rhythm);
+  return `Anche in altre ${more} date`;
+}
+
+function groupByMonth(days: { day: string; events: Entry[] }[]) {
   const map = new Map<string, typeof days>();
   for (const d of days) {
     const month = d.day.slice(0, 7);
@@ -245,11 +258,11 @@ function groupByMonth(days: { day: string; events: EventView[] }[]) {
 /** `2026-12` → `Dicembre 2026`. */
 function monthTitle(month: string): string {
   const name = formatMonth(`${month}-15T12:00:00Z`);
-  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${month.slice(0, 4)}`;
+  return `${capitalize(name)} ${month.slice(0, 4)}`;
 }
 
-function groupByDay(events: EventView[]) {
-  const map = new Map<string, EventView[]>();
+function groupByDay(events: Entry[]) {
+  const map = new Map<string, Entry[]>();
   for (const e of events) {
     const day = romeDay(e.start);
     map.set(day, [...(map.get(day) ?? []), e]);

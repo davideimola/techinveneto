@@ -17,6 +17,15 @@ or more **Topics**, an **Organizer** and the **Sources** it came from. A recurri
 one Event per occurrence. Each Event is a Markdown file in `content/events/` (ADR-0002).
 _Avoid_: meetup (one kind of Event, not the word for all of them), happening, session.
 
+**Series**:
+The Events of one Organizer that share a title, three or more of them still to come and not
+**Cancelled**: *the Repair Café of Scaligera FabLab*, *CoderDojo Verona*. Whether the Source
+wrote one recurring entry, two, or none does not matter. The agenda and the map show a Series
+once, at its next date, with its rhythm when its dates have one (*ogni 2° e 4° giovedì*); each of
+its Events keeps its own page, which lists the other dates. A Cancelled date leaves the Series and
+is shown on its own. A Calendar still carries every date. The interface never names it.
+_Avoid_: recurring event (an Event is one date), RRULE or rule (the mechanism, not the concept).
+
 **Organizer** (*organizzato da*; listed under *Le community di Verona*):
 The community, association or company that runs an Event, as the visitor knows it: *Scaligera
 FabLab*, *GDG Vicenza*. A file in `organizers/` with its home **City**, a one-line description,

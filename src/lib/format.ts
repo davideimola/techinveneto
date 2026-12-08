@@ -45,6 +45,11 @@ export function formatFullDate(iso: string): string {
   return full.format(new Date(iso));
 }
 
+/** `ogni giovedì` → `Ogni giovedì`, for a line that opens with it. */
+export function capitalize(text: string): string {
+  return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
+}
+
 /** `Oggi`, `Domani`, or the weekday, relative to a Rome day. */
 export function relativeDay(day: string, today: string): string {
   if (day === today) return "Oggi";
