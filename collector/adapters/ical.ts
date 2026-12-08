@@ -7,32 +7,16 @@
 import ICAL from "ical.js";
 import type { RawEvent } from "../model.ts";
 import { htmlToText } from "../text.ts";
+import { fetchText } from "./http.ts";
+import type { Window } from "./window.ts";
 
-export interface Window {
-  from: Date;
-  to: Date;
-}
+export type { Window };
 
-/** Fetches a feed, trying three times: a network blip must not cost a whole run. */
-export async function fetchIcal(url: string, attempts = 3): Promise<string> {
-  let last: unknown;
-  for (let attempt = 1; attempt <= attempts; attempt++) {
-    try {
-      const res = await fetch(url, {
-        headers: { "user-agent": "techinveneto-collector" },
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (!res.ok) throw new Error(`answered ${res.status}`);
-      const text = await res.text();
-      // An empty or broken answer is a failure, not an empty calendar (ADR-0002).
-      if (!text.includes("BEGIN:VCALENDAR")) throw new Error("did not answer with a calendar");
-      return text;
-    } catch (err) {
-      last = err;
-      if (attempt < attempts) await new Promise((r) => setTimeout(r, 2_000 * attempt));
-    }
-  }
-  throw new Error(`${url}: ${last instanceof Error ? last.message : String(last)}`);
+export async function fetchIcal(url: string): Promise<string> {
+  const text = await fetchText(url);
+  // An empty or broken answer is a failure, not an empty calendar (ADR-0002).
+  if (!text.includes("BEGIN:VCALENDAR")) throw new Error(`${url}: did not answer with a calendar`);
+  return text;
 }
 
 export function parseIcal(text: string, window: Window): RawEvent[] {

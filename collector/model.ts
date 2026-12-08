@@ -20,6 +20,8 @@ export interface RawEvent {
   cancelled: boolean;
   /** A City slug, when the platform knows it (ADR-0003, step 1). */
   city?: string;
+  /** Every public link the platform gives for it, to recognise copies elsewhere (ADR-0008). */
+  links?: string[];
 }
 
 /** Where an Event was seen: one entry per Source that carries it. */

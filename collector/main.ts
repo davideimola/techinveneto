@@ -1,9 +1,10 @@
 // `pnpm collect`: read every Source, write the Events that changed (ADR-0002).
 //
-// `pnpm collect -- --only <organizer>` reads one Organizer's Sources, as a pull request that
+// `pnpm collect --only <organizer>` reads one Organizer's Sources, as a pull request that
 // adds or changes it does.
 
-import { fetchIcal, parseIcal, type Window } from "./adapters/ical.ts";
+import { readSource } from "./adapters/index.ts";
+import type { Window } from "./adapters/window.ts";
 import { collect, type SourceResult, sourceName } from "./collect.ts";
 import { loadOrganizers } from "./organizers.ts";
 import { readEvents, writeEvent } from "./store.ts";
@@ -26,7 +27,7 @@ const results: SourceResult[] = await Promise.all(
   selected.flatMap((organizer) =>
     organizer.sources.map(async (source): Promise<SourceResult> => {
       try {
-        const events = parseIcal(await fetchIcal(source.url), window);
+        const events = await readSource(source, window);
         return { organizer, source, events };
       } catch (err) {
         return { organizer, source, error: err instanceof Error ? err.message : String(err) };

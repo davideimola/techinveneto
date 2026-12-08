@@ -27,17 +27,17 @@ function decode(s: string): string {
     .replace(/&amp;/g, "&");
 }
 
-/** `Talk - Intelligenza Artificiale` → `talk-intelligenza-artificiale`. */
+/** `Talk - Intelligenza Artificiale` → `talk-intelligenza-artificiale`, cut on a whole word. */
 export function slugify(s: string): string {
   return (
     s
       .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
-      .slice(0, 60)
-      .replace(/-+$/, "") || "evento"
+      .replace(/^(.{0,60})(-.*)?$/, "$1")
+      .slice(0, 60) || "evento"
   );
 }
 

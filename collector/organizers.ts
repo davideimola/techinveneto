@@ -14,15 +14,17 @@ const Rule = z.strictObject({
   organizer: z.string(),
 });
 
+const common = {
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  /** This Source carries other Organizers' Events too (ADR-0008). */
+  republishes: z.boolean().default(false),
+  rules: z.array(Rule).default([]),
+};
+
 const Source = z.discriminatedUnion("adapter", [
-  z.strictObject({
-    id: z.string().regex(/^[a-z0-9-]+$/),
-    adapter: z.literal("ical"),
-    url: z.url(),
-    /** This Source carries other Organizers' Events too (ADR-0008). */
-    republishes: z.boolean().default(false),
-    rules: z.array(Rule).default([]),
-  }),
+  z.strictObject({ ...common, adapter: z.literal("ical"), url: z.url() }),
+  /** A chapter on gdg.community.dev, by its numeric id. */
+  z.strictObject({ ...common, adapter: z.literal("gdg"), chapter: z.number().int().positive() }),
 ]);
 
 const Organizer = z.strictObject({

@@ -4,7 +4,7 @@
 // Duplicates across Sources (ADR-0008) and corrections.yaml come next; today every Event has
 // exactly one Source.
 
-import type { Window } from "./adapters/ical.ts";
+import type { Window } from "./adapters/window.ts";
 import { cityFromPlace } from "./cities.ts";
 import type { RawEvent, SourceRef, StoredEvent } from "./model.ts";
 import { sourceKey } from "./model.ts";

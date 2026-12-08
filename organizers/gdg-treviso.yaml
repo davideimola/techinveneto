@@ -1,0 +1,9 @@
+name: GDG Treviso
+city: treviso
+description: Google Developer Group di Treviso, con talk e workshop.
+link: https://gdg.community.dev/gdg-treviso/
+topics: [dev]
+sources:
+  - id: community
+    adapter: gdg
+    chapter: 1188
