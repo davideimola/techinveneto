@@ -85,11 +85,17 @@ export function Stage({ events, city, counts, children }: Props) {
         />
         <div className="title">
           <h1>
-            Eventi tech a <CityPicker city={city} counts={counts} />
+            {/* "a Verona", but "in tutto il Veneto": a City takes "a", the region "in". */}
+            Eventi tech {city ? "a" : "in"} <CityPicker city={city} counts={counts} />
           </h1>
           <p className="lede">
             Meetup, serate maker, talk e hackathon, dai calendari delle community. Clicca una
             provincia sulla mappa per vederne gli eventi.
+          </p>
+          {/* Who runs the site, where it is seen without scrolling (ADR-0001). */}
+          <p className="credit">
+            Curato da <a href="https://davideimola.dev">Davide Imola</a>, indipendente dalle
+            community che elenca.
           </p>
           {currentDay && (
             <p className="day-chip">

@@ -329,8 +329,30 @@ export function HeroMap(props: Props) {
         role="img"
         aria-label="Mappa del Veneto: ogni colonna di luce è un evento in programma"
       />
-      <button type="button" className="map-replay" onClick={() => replay.current()}>
-        Rimonta il mosaico
+      <button
+        type="button"
+        className="map-replay"
+        onClick={() => replay.current()}
+        title="Ricomponi il Veneto"
+        aria-label="Ricomponi il Veneto"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M13.2 6.2A5.5 5.5 0 1 0 13.5 9"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+          <path
+            d="M13.6 2.2v4.2H9.4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </button>
     </>
   );

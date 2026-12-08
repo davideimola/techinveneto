@@ -53,6 +53,49 @@ a {
 .bar > * {
   pointer-events: auto;
 }
+.bar-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.label-narrow {
+  display: none;
+}
+.brand span,
+.button {
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .bar {
+    padding: 10px 12px;
+  }
+  .brand {
+    font-size: var(--step-0);
+    gap: 8px;
+  }
+  .brand .mark {
+    width: 28px;
+    height: 28px;
+  }
+  .bar .button {
+    padding: 0.4rem 0.65rem;
+    font-size: var(--step--1);
+  }
+  /* More specific than the rule below, which comes later in the file. */
+  .map .map-replay {
+    top: 58px;
+    right: 12px;
+  }
+  /* On a phone the calendar button is its icon; its name stays for screen readers. */
+  .bar-actions .label-wide {
+    display: none;
+  }
+  .bar-actions .button-icon {
+    margin-right: 0;
+  }
+  .label-narrow.sr-only {
+    display: inline;
+  }
+}
 .bar-page {
   position: static;
   background: var(--bg);
@@ -136,15 +179,29 @@ a {
   position: absolute;
   top: 72px;
   right: 16px;
-  font: inherit;
-  font-size: var(--step--1);
-  font-weight: 600;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   color: var(--notte-text);
   background: var(--notte-deep);
   border: 1px solid var(--notte-soft);
-  border-radius: var(--radius-press);
-  padding: 0.35rem 0.6rem;
+  border-radius: 50%;
   cursor: pointer;
+  transition: transform 0.3s;
+}
+.map-replay svg {
+  width: 18px;
+  height: 18px;
+}
+.map-replay:hover {
+  transform: rotate(-60deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-replay:hover {
+    transform: none;
+  }
 }
 
 .title {
@@ -279,6 +336,16 @@ h1 {
   max-width: 46ch;
   color: var(--notte-soft);
 }
+.credit {
+  margin: 8px 0 0;
+  font-size: var(--step--1);
+  color: var(--notte-soft);
+  pointer-events: auto;
+}
+.credit a {
+  color: var(--notte-text);
+  font-weight: 600;
+}
 .day-chip {
   display: inline-block;
   margin: 14px 0 0;
@@ -367,8 +434,13 @@ h1 {
 }
 .event:hover,
 .event.lit {
-  background: var(--surface);
-  box-shadow: inset 3px 0 0 var(--city-fill);
+  background: color-mix(in srgb, var(--city-fill) 12%, var(--bg));
+  box-shadow: inset 4px 0 0 var(--city-fill);
+}
+.event:hover h4 a,
+.event.lit h4 a {
+  color: var(--city-text);
+  text-decoration: none;
 }
 .time {
   font-weight: 700;
@@ -382,9 +454,8 @@ h1 {
 .event h4 a {
   text-decoration: none;
 }
-.event h4 a:hover {
+.event h4 a:focus-visible {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
 }
 .who {
   margin: 3px 0 0;
@@ -499,13 +570,39 @@ h1 {
 /* ---------- footer ---------- */
 
 .foot {
-  margin-top: 40px;
-  border-top: 1px solid var(--rule);
-  padding-top: 16px;
-  font-size: var(--step--1);
-  color: var(--text-muted);
-  max-width: 62ch;
+  margin-top: var(--space-6);
+  border-top: 2px solid var(--text);
+  padding-top: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
 }
-.foot p {
-  margin: 0 0 8px;
+.foot-credit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.foot-by {
+  margin: 0;
+  font-weight: 600;
+}
+.foot-note {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--text-muted);
+}
+.foot-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-weight: 600;
+}
+
+.button-icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.45em;
+  vertical-align: -0.12em;
 }
