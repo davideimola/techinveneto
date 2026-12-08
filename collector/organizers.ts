@@ -31,6 +31,8 @@ const Source = z.discriminatedUnion("adapter", [
     host: z.enum(GDG_HOSTS).default("gdg.community.dev"),
     chapter: z.number().int().positive(),
   }),
+  /** A group on meetup.com, by the slug in its address. */
+  z.strictObject({ ...common, adapter: z.literal("meetup"), group: z.string().regex(/^[\w-]+$/) }),
 ]);
 
 const Organizer = z.strictObject({

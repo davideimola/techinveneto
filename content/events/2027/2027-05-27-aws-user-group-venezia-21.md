@@ -4,6 +4,7 @@ title: "AWS User Group Venezia #21"
 start: 2027-05-27T19:00:00+02:00
 end: 2027-05-27T21:00:00+02:00
 city: venezia
+place: V. Torino, 135, V. Torino, 135, 30172 Venezia VE, Italy
 url: https://www.meetup.com/aws-user-group-venezia/events/317595050/
 organizer: aws-user-group-venezia
 topics:

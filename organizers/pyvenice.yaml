@@ -5,7 +5,5 @@ link: https://www.meetup.com/pyvenice/
 topics: [dev]
 sources:
   - id: meetup
-    adapter: ical
-    # Meetup's group feed lists only upcoming Events, with no place: a meetup held in another
-    # City needs a Correction.
-    url: https://www.meetup.com/pyvenice/events/ical/
+    adapter: meetup
+    group: pyvenice
