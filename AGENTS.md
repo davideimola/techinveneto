@@ -37,6 +37,8 @@ writes Calendars.
 - A hand decision about an Event: `corrections.yaml` (ADR-0008).
 - Which Sources are failing, and since when: `failing-sources.json`, written by the Collector
   only, never by hand.
+- A community not listed yet, and why: `docs/communities.md`. Read it before searching for new
+  communities or choosing the next Adapter.
 
 ### Where an Adapter goes
 

@@ -43,7 +43,7 @@ export function HeroMap(props: Props) {
     if (!canvas) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const css = getComputedStyle(document.documentElement);
-    const color = (name: string) => new THREE.Color(css.getPropertyValue(name).trim() || "#888");
+    const color = (name: string) => new THREE.Color(css.getPropertyValue(name).trim() || "#888"); // allow-literal: grey until the tokens load
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -390,9 +390,10 @@ function glowTexture(): THREE.CanvasTexture {
   c.width = c.height = 64;
   const x = c.getContext("2d") as CanvasRenderingContext2D;
   const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-  g.addColorStop(0, "rgba(255,255,255,1)");
-  g.addColorStop(0.3, "rgba(255,255,255,.35)");
-  g.addColorStop(1, "rgba(255,255,255,0)");
+  // A white alpha mask, tinted by the material: brightness, not a brand colour.
+  g.addColorStop(0, "rgba(255,255,255,1)"); // allow-literal: alpha mask
+  g.addColorStop(0.3, "rgba(255,255,255,.35)"); // allow-literal: alpha mask
+  g.addColorStop(1, "rgba(255,255,255,0)"); // allow-literal: alpha mask
   x.fillStyle = g;
   x.fillRect(0, 0, 64, 64);
   return new THREE.CanvasTexture(c);
