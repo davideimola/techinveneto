@@ -24,10 +24,22 @@ rather than overriding it silently.
 
 ### Stack
 
-Next.js, TypeScript, Tailwind, shadcn, Biome, Vitest, Drizzle and Postgres: the stack of
-tsundoku, kanpai and dono, copied on purpose (ADR-0001). Read their `README.md` and
-`src/core/README.md` before inventing a convention they already have. `ical.js` reads Sources,
-`ical-generator` writes Calendars.
+A static Next.js site on Vercel, with no server and no database: the repository is the data
+(ADR-0001). TypeScript, Tailwind, Biome, Vitest, three.js for the map. The Collector is
+TypeScript run by a GitHub Action (ADR-0002); `ical.js` reads iCal Sources, `ical-generator`
+writes Calendars.
+
+### Where data goes
+
+- An Organizer and its Sources: `organizers/<slug>.yaml`.
+- An Event: a Markdown file in `content/events/`, written by the Collector or by hand, never
+  renamed once written.
+- A hand decision about an Event: `corrections.yaml` (ADR-0008).
+
+### Where an Adapter goes
+
+One file per kind of Source, never per Organizer. Check the platform's real responses before
+writing one, and keep a recorded response as its test fixture.
 
 ### Language
 
@@ -40,8 +52,8 @@ literal value. Any frontend work goes through the `frontend-design:frontend-desi
 
 ### Where configuration goes
 
-In the environment, documented in `.env.example` with no value. The deployment (domain,
-cluster, secrets, backups) lives in the `cluster` repository, not here.
+In the environment, documented in `.env.example` with no value: Vercel's project settings for
+the site, the repository's Actions secrets for the Collector.
 
 ## Commits
 
