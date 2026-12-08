@@ -6,6 +6,7 @@ import { CITIES, ONLINE } from "../../collector/cities.ts";
 import type { StoredEvent } from "../../collector/model.ts";
 import { loadOrganizers, type Organizer } from "../../collector/organizers.ts";
 import { readEvents } from "../../collector/store.ts";
+import { collapseSeries } from "./series.ts";
 
 const ROOT = process.cwd();
 
@@ -98,12 +99,15 @@ export function toView(e: StoredEvent, organizers: Organizer[]): EventView {
   };
 }
 
-/** Upcoming Events per City, and in all of Veneto under `""`, for the City picker. */
+/**
+ * Upcoming entries per City, and in all of Veneto under `""`, for the City picker: a Series
+ * counts once, as its agenda shows it, worked out after the City is chosen.
+ */
 export async function getCityCounts(): Promise<Record<string, number>> {
-  const counts: Record<string, number> = { "": 0 };
-  for (const e of await getAgenda()) {
-    counts[""]++;
-    counts[e.city] = (counts[e.city] ?? 0) + 1;
+  const agenda = await getAgenda();
+  const counts: Record<string, number> = { "": collapseSeries(agenda).length };
+  for (const city of new Set(agenda.map((e) => e.city))) {
+    counts[city] = collapseSeries(agenda.filter((e) => e.city === city)).length;
   }
   return counts;
 }
