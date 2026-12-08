@@ -1,0 +1,2242 @@
+{
+  "abano-terme": {
+    "name": "Abano Terme",
+    "province": "padova"
+  },
+  "adria": {
+    "name": "Adria",
+    "province": "rovigo"
+  },
+  "affi": {
+    "name": "Affi",
+    "province": "verona"
+  },
+  "agna": {
+    "name": "Agna",
+    "province": "padova"
+  },
+  "agordo": {
+    "name": "Agordo",
+    "province": "belluno"
+  },
+  "agugliaro": {
+    "name": "Agugliaro",
+    "province": "vicenza"
+  },
+  "albaredo-d-adige": {
+    "name": "Albaredo d'Adige",
+    "province": "verona"
+  },
+  "albettone": {
+    "name": "Albettone",
+    "province": "vicenza"
+  },
+  "albignasego": {
+    "name": "Albignasego",
+    "province": "padova"
+  },
+  "alleghe": {
+    "name": "Alleghe",
+    "province": "belluno"
+  },
+  "alonte": {
+    "name": "Alonte",
+    "province": "vicenza"
+  },
+  "alpago": {
+    "name": "Alpago",
+    "province": "belluno"
+  },
+  "altavilla-vicentina": {
+    "name": "Altavilla Vicentina",
+    "province": "vicenza"
+  },
+  "altissimo": {
+    "name": "Altissimo",
+    "province": "vicenza"
+  },
+  "altivole": {
+    "name": "Altivole",
+    "province": "treviso"
+  },
+  "angiari": {
+    "name": "Angiari",
+    "province": "verona"
+  },
+  "anguillara-veneta": {
+    "name": "Anguillara Veneta",
+    "province": "padova"
+  },
+  "annone-veneto": {
+    "name": "Annone Veneto",
+    "province": "venezia"
+  },
+  "arcade": {
+    "name": "Arcade",
+    "province": "treviso"
+  },
+  "arcole": {
+    "name": "Arcole",
+    "province": "verona"
+  },
+  "arcugnano": {
+    "name": "Arcugnano",
+    "province": "vicenza"
+  },
+  "ariano-nel-polesine": {
+    "name": "Ariano nel Polesine",
+    "province": "rovigo"
+  },
+  "arqua-petrarca": {
+    "name": "Arquà Petrarca",
+    "province": "padova"
+  },
+  "arqua-polesine": {
+    "name": "Arquà Polesine",
+    "province": "rovigo"
+  },
+  "arre": {
+    "name": "Arre",
+    "province": "padova"
+  },
+  "arsie": {
+    "name": "Arsiè",
+    "province": "belluno"
+  },
+  "arsiero": {
+    "name": "Arsiero",
+    "province": "vicenza"
+  },
+  "arzergrande": {
+    "name": "Arzergrande",
+    "province": "padova"
+  },
+  "arzignano": {
+    "name": "Arzignano",
+    "province": "vicenza"
+  },
+  "asiago": {
+    "name": "Asiago",
+    "province": "vicenza"
+  },
+  "asigliano-veneto": {
+    "name": "Asigliano Veneto",
+    "province": "vicenza"
+  },
+  "asolo": {
+    "name": "Asolo",
+    "province": "treviso"
+  },
+  "auronzo-di-cadore": {
+    "name": "Auronzo di Cadore",
+    "province": "belluno"
+  },
+  "badia-calavena": {
+    "name": "Badia Calavena",
+    "province": "verona"
+  },
+  "badia-polesine": {
+    "name": "Badia Polesine",
+    "province": "rovigo"
+  },
+  "bagnoli-di-sopra": {
+    "name": "Bagnoli di Sopra",
+    "province": "padova"
+  },
+  "bagnolo-di-po": {
+    "name": "Bagnolo di Po",
+    "province": "rovigo"
+  },
+  "baone": {
+    "name": "Baone",
+    "province": "padova"
+  },
+  "barbarano-mossano": {
+    "name": "Barbarano Mossano",
+    "province": "vicenza"
+  },
+  "barbona": {
+    "name": "Barbona",
+    "province": "padova"
+  },
+  "bardolino": {
+    "name": "Bardolino",
+    "province": "verona"
+  },
+  "bassano-del-grappa": {
+    "name": "Bassano del Grappa",
+    "province": "vicenza"
+  },
+  "battaglia-terme": {
+    "name": "Battaglia Terme",
+    "province": "padova"
+  },
+  "belfiore": {
+    "name": "Belfiore",
+    "province": "verona"
+  },
+  "belluno": {
+    "name": "Belluno",
+    "province": "belluno"
+  },
+  "bergantino": {
+    "name": "Bergantino",
+    "province": "rovigo"
+  },
+  "bevilacqua": {
+    "name": "Bevilacqua",
+    "province": "verona"
+  },
+  "boara-pisani": {
+    "name": "Boara Pisani",
+    "province": "padova"
+  },
+  "bolzano-vicentino": {
+    "name": "Bolzano Vicentino",
+    "province": "vicenza"
+  },
+  "bonavigo": {
+    "name": "Bonavigo",
+    "province": "verona"
+  },
+  "borca-di-cadore": {
+    "name": "Borca di Cadore",
+    "province": "belluno"
+  },
+  "borgo-valbelluna": {
+    "name": "Borgo Valbelluna",
+    "province": "belluno"
+  },
+  "borgo-veneto": {
+    "name": "Borgo Veneto",
+    "province": "padova"
+  },
+  "borgoricco": {
+    "name": "Borgoricco",
+    "province": "padova"
+  },
+  "borso-del-grappa": {
+    "name": "Borso del Grappa",
+    "province": "treviso"
+  },
+  "bosaro": {
+    "name": "Bosaro",
+    "province": "rovigo"
+  },
+  "boschi-sant-anna": {
+    "name": "Boschi Sant'Anna",
+    "province": "verona"
+  },
+  "bosco-chiesanuova": {
+    "name": "Bosco Chiesanuova",
+    "province": "verona"
+  },
+  "bovolenta": {
+    "name": "Bovolenta",
+    "province": "padova"
+  },
+  "bovolone": {
+    "name": "Bovolone",
+    "province": "verona"
+  },
+  "breda-di-piave": {
+    "name": "Breda di Piave",
+    "province": "treviso"
+  },
+  "breganze": {
+    "name": "Breganze",
+    "province": "vicenza"
+  },
+  "brendola": {
+    "name": "Brendola",
+    "province": "vicenza"
+  },
+  "brentino-belluno": {
+    "name": "Brentino Belluno",
+    "province": "verona"
+  },
+  "brenzone-sul-garda": {
+    "name": "Brenzone sul Garda",
+    "province": "verona"
+  },
+  "bressanvido": {
+    "name": "Bressanvido",
+    "province": "vicenza"
+  },
+  "brogliano": {
+    "name": "Brogliano",
+    "province": "vicenza"
+  },
+  "brugine": {
+    "name": "Brugine",
+    "province": "padova"
+  },
+  "bussolengo": {
+    "name": "Bussolengo",
+    "province": "verona"
+  },
+  "buttapietra": {
+    "name": "Buttapietra",
+    "province": "verona"
+  },
+  "cadoneghe": {
+    "name": "Cadoneghe",
+    "province": "padova"
+  },
+  "caerano-di-san-marco": {
+    "name": "Caerano di San Marco",
+    "province": "treviso"
+  },
+  "calalzo-di-cadore": {
+    "name": "Calalzo di Cadore",
+    "province": "belluno"
+  },
+  "caldiero": {
+    "name": "Caldiero",
+    "province": "verona"
+  },
+  "caldogno": {
+    "name": "Caldogno",
+    "province": "vicenza"
+  },
+  "calto": {
+    "name": "Calto",
+    "province": "rovigo"
+  },
+  "caltrano": {
+    "name": "Caltrano",
+    "province": "vicenza"
+  },
+  "calvene": {
+    "name": "Calvene",
+    "province": "vicenza"
+  },
+  "camisano-vicentino": {
+    "name": "Camisano Vicentino",
+    "province": "vicenza"
+  },
+  "campagna-lupia": {
+    "name": "Campagna Lupia",
+    "province": "venezia"
+  },
+  "campiglia-dei-berici": {
+    "name": "Campiglia dei Berici",
+    "province": "vicenza"
+  },
+  "campo-san-martino": {
+    "name": "Campo San Martino",
+    "province": "padova"
+  },
+  "campodarsego": {
+    "name": "Campodarsego",
+    "province": "padova"
+  },
+  "campodoro": {
+    "name": "Campodoro",
+    "province": "padova"
+  },
+  "campolongo-maggiore": {
+    "name": "Campolongo Maggiore",
+    "province": "venezia"
+  },
+  "camponogara": {
+    "name": "Camponogara",
+    "province": "venezia"
+  },
+  "camposampiero": {
+    "name": "Camposampiero",
+    "province": "padova"
+  },
+  "canale-d-agordo": {
+    "name": "Canale d'Agordo",
+    "province": "belluno"
+  },
+  "canaro": {
+    "name": "Canaro",
+    "province": "rovigo"
+  },
+  "canda": {
+    "name": "Canda",
+    "province": "rovigo"
+  },
+  "candiana": {
+    "name": "Candiana",
+    "province": "padova"
+  },
+  "caorle": {
+    "name": "Caorle",
+    "province": "venezia"
+  },
+  "cappella-maggiore": {
+    "name": "Cappella Maggiore",
+    "province": "treviso"
+  },
+  "caprino-veronese": {
+    "name": "Caprino Veronese",
+    "province": "verona"
+  },
+  "carbonera": {
+    "name": "Carbonera",
+    "province": "treviso"
+  },
+  "carmignano-di-brenta": {
+    "name": "Carmignano di Brenta",
+    "province": "padova"
+  },
+  "carre": {
+    "name": "Carrè",
+    "province": "vicenza"
+  },
+  "cartigliano": {
+    "name": "Cartigliano",
+    "province": "vicenza"
+  },
+  "cartura": {
+    "name": "Cartura",
+    "province": "padova"
+  },
+  "casale-di-scodosia": {
+    "name": "Casale di Scodosia",
+    "province": "padova"
+  },
+  "casale-sul-sile": {
+    "name": "Casale sul Sile",
+    "province": "treviso"
+  },
+  "casaleone": {
+    "name": "Casaleone",
+    "province": "verona"
+  },
+  "casalserugo": {
+    "name": "Casalserugo",
+    "province": "padova"
+  },
+  "casier": {
+    "name": "Casier",
+    "province": "treviso"
+  },
+  "cassola": {
+    "name": "Cassola",
+    "province": "vicenza"
+  },
+  "castagnaro": {
+    "name": "Castagnaro",
+    "province": "verona"
+  },
+  "castegnero": {
+    "name": "Castegnero",
+    "province": "vicenza"
+  },
+  "castel-d-azzano": {
+    "name": "Castel d'Azzano",
+    "province": "verona"
+  },
+  "castelbaldo": {
+    "name": "Castelbaldo",
+    "province": "padova"
+  },
+  "castelcucco": {
+    "name": "Castelcucco",
+    "province": "treviso"
+  },
+  "castelfranco-veneto": {
+    "name": "Castelfranco Veneto",
+    "province": "treviso"
+  },
+  "castelgomberto": {
+    "name": "Castelgomberto",
+    "province": "vicenza"
+  },
+  "castelguglielmo": {
+    "name": "Castelguglielmo",
+    "province": "rovigo"
+  },
+  "castello-di-godego": {
+    "name": "Castello di Godego",
+    "province": "treviso"
+  },
+  "castelmassa": {
+    "name": "Castelmassa",
+    "province": "rovigo"
+  },
+  "castelnovo-bariano": {
+    "name": "Castelnovo Bariano",
+    "province": "rovigo"
+  },
+  "castelnuovo-del-garda": {
+    "name": "Castelnuovo del Garda",
+    "province": "verona"
+  },
+  "cavaion-veronese": {
+    "name": "Cavaion Veronese",
+    "province": "verona"
+  },
+  "cavallino-treporti": {
+    "name": "Cavallino-Treporti",
+    "province": "venezia"
+  },
+  "cavarzere": {
+    "name": "Cavarzere",
+    "province": "venezia"
+  },
+  "cavaso-del-tomba": {
+    "name": "Cavaso del Tomba",
+    "province": "treviso"
+  },
+  "cazzano-di-tramigna": {
+    "name": "Cazzano di Tramigna",
+    "province": "verona"
+  },
+  "ceggia": {
+    "name": "Ceggia",
+    "province": "venezia"
+  },
+  "cencenighe-agordino": {
+    "name": "Cencenighe Agordino",
+    "province": "belluno"
+  },
+  "ceneselli": {
+    "name": "Ceneselli",
+    "province": "rovigo"
+  },
+  "cerea": {
+    "name": "Cerea",
+    "province": "verona"
+  },
+  "ceregnano": {
+    "name": "Ceregnano",
+    "province": "rovigo"
+  },
+  "cerro-veronese": {
+    "name": "Cerro Veronese",
+    "province": "verona"
+  },
+  "cervarese-santa-croce": {
+    "name": "Cervarese Santa Croce",
+    "province": "padova"
+  },
+  "cesiomaggiore": {
+    "name": "Cesiomaggiore",
+    "province": "belluno"
+  },
+  "cessalto": {
+    "name": "Cessalto",
+    "province": "treviso"
+  },
+  "chiampo": {
+    "name": "Chiampo",
+    "province": "vicenza"
+  },
+  "chiarano": {
+    "name": "Chiarano",
+    "province": "treviso"
+  },
+  "chies-d-alpago": {
+    "name": "Chies d'Alpago",
+    "province": "belluno"
+  },
+  "chioggia": {
+    "name": "Chioggia",
+    "province": "venezia"
+  },
+  "chiuppano": {
+    "name": "Chiuppano",
+    "province": "vicenza"
+  },
+  "cibiana-di-cadore": {
+    "name": "Cibiana di Cadore",
+    "province": "belluno"
+  },
+  "cimadolmo": {
+    "name": "Cimadolmo",
+    "province": "treviso"
+  },
+  "cinto-caomaggiore": {
+    "name": "Cinto Caomaggiore",
+    "province": "venezia"
+  },
+  "cinto-euganeo": {
+    "name": "Cinto Euganeo",
+    "province": "padova"
+  },
+  "cison-di-valmarino": {
+    "name": "Cison di Valmarino",
+    "province": "treviso"
+  },
+  "cittadella": {
+    "name": "Cittadella",
+    "province": "padova"
+  },
+  "codevigo": {
+    "name": "Codevigo",
+    "province": "padova"
+  },
+  "codogne": {
+    "name": "Codognè",
+    "province": "treviso"
+  },
+  "cogollo-del-cengio": {
+    "name": "Cogollo del Cengio",
+    "province": "vicenza"
+  },
+  "colceresa": {
+    "name": "Colceresa",
+    "province": "vicenza"
+  },
+  "colle-santa-lucia": {
+    "name": "Colle Santa Lucia",
+    "province": "belluno"
+  },
+  "colle-umberto": {
+    "name": "Colle Umberto",
+    "province": "treviso"
+  },
+  "cologna-veneta": {
+    "name": "Cologna Veneta",
+    "province": "verona"
+  },
+  "colognola-ai-colli": {
+    "name": "Colognola ai Colli",
+    "province": "verona"
+  },
+  "comelico-superiore": {
+    "name": "Comelico Superiore",
+    "province": "belluno"
+  },
+  "cona": {
+    "name": "Cona",
+    "province": "venezia"
+  },
+  "concamarise": {
+    "name": "Concamarise",
+    "province": "verona"
+  },
+  "concordia-sagittaria": {
+    "name": "Concordia Sagittaria",
+    "province": "venezia"
+  },
+  "conegliano": {
+    "name": "Conegliano",
+    "province": "treviso"
+  },
+  "conselve": {
+    "name": "Conselve",
+    "province": "padova"
+  },
+  "corbola": {
+    "name": "Corbola",
+    "province": "rovigo"
+  },
+  "cordignano": {
+    "name": "Cordignano",
+    "province": "treviso"
+  },
+  "cornedo-vicentino": {
+    "name": "Cornedo Vicentino",
+    "province": "vicenza"
+  },
+  "cornuda": {
+    "name": "Cornuda",
+    "province": "treviso"
+  },
+  "correzzola": {
+    "name": "Correzzola",
+    "province": "padova"
+  },
+  "cortina-d-ampezzo": {
+    "name": "Cortina d'Ampezzo",
+    "province": "belluno"
+  },
+  "costa-di-rovigo": {
+    "name": "Costa di Rovigo",
+    "province": "rovigo"
+  },
+  "costabissara": {
+    "name": "Costabissara",
+    "province": "vicenza"
+  },
+  "costermano-sul-garda": {
+    "name": "Costermano sul Garda",
+    "province": "verona"
+  },
+  "creazzo": {
+    "name": "Creazzo",
+    "province": "vicenza"
+  },
+  "crespadoro": {
+    "name": "Crespadoro",
+    "province": "vicenza"
+  },
+  "crespino": {
+    "name": "Crespino",
+    "province": "rovigo"
+  },
+  "crocetta-del-montello": {
+    "name": "Crocetta del Montello",
+    "province": "treviso"
+  },
+  "curtarolo": {
+    "name": "Curtarolo",
+    "province": "padova"
+  },
+  "danta-di-cadore": {
+    "name": "Danta di Cadore",
+    "province": "belluno"
+  },
+  "dolce": {
+    "name": "Dolcè",
+    "province": "verona"
+  },
+  "dolo": {
+    "name": "Dolo",
+    "province": "venezia"
+  },
+  "domegge-di-cadore": {
+    "name": "Domegge di Cadore",
+    "province": "belluno"
+  },
+  "due-carrare": {
+    "name": "Due Carrare",
+    "province": "padova"
+  },
+  "dueville": {
+    "name": "Dueville",
+    "province": "vicenza"
+  },
+  "enego": {
+    "name": "Enego",
+    "province": "vicenza"
+  },
+  "eraclea": {
+    "name": "Eraclea",
+    "province": "venezia"
+  },
+  "erbe": {
+    "name": "Erbè",
+    "province": "verona"
+  },
+  "erbezzo": {
+    "name": "Erbezzo",
+    "province": "verona"
+  },
+  "este": {
+    "name": "Este",
+    "province": "padova"
+  },
+  "falcade": {
+    "name": "Falcade",
+    "province": "belluno"
+  },
+  "fara-vicentino": {
+    "name": "Fara Vicentino",
+    "province": "vicenza"
+  },
+  "farra-di-soligo": {
+    "name": "Farra di Soligo",
+    "province": "treviso"
+  },
+  "feltre": {
+    "name": "Feltre",
+    "province": "belluno"
+  },
+  "ferrara-di-monte-baldo": {
+    "name": "Ferrara di Monte Baldo",
+    "province": "verona"
+  },
+  "ficarolo": {
+    "name": "Ficarolo",
+    "province": "rovigo"
+  },
+  "fiesso-d-artico": {
+    "name": "Fiesso d'Artico",
+    "province": "venezia"
+  },
+  "fiesso-umbertiano": {
+    "name": "Fiesso Umbertiano",
+    "province": "rovigo"
+  },
+  "follina": {
+    "name": "Follina",
+    "province": "treviso"
+  },
+  "fontanelle": {
+    "name": "Fontanelle",
+    "province": "treviso"
+  },
+  "fontaniva": {
+    "name": "Fontaniva",
+    "province": "padova"
+  },
+  "fonte": {
+    "name": "Fonte",
+    "province": "treviso"
+  },
+  "fonzaso": {
+    "name": "Fonzaso",
+    "province": "belluno"
+  },
+  "fossalta-di-piave": {
+    "name": "Fossalta di Piave",
+    "province": "venezia"
+  },
+  "fossalta-di-portogruaro": {
+    "name": "Fossalta di Portogruaro",
+    "province": "venezia"
+  },
+  "fosso": {
+    "name": "Fossò",
+    "province": "venezia"
+  },
+  "foza": {
+    "name": "Foza",
+    "province": "vicenza"
+  },
+  "frassinelle-polesine": {
+    "name": "Frassinelle Polesine",
+    "province": "rovigo"
+  },
+  "fratta-polesine": {
+    "name": "Fratta Polesine",
+    "province": "rovigo"
+  },
+  "fregona": {
+    "name": "Fregona",
+    "province": "treviso"
+  },
+  "fumane": {
+    "name": "Fumane",
+    "province": "verona"
+  },
+  "gaiarine": {
+    "name": "Gaiarine",
+    "province": "treviso"
+  },
+  "gaiba": {
+    "name": "Gaiba",
+    "province": "rovigo"
+  },
+  "galliera-veneta": {
+    "name": "Galliera Veneta",
+    "province": "padova"
+  },
+  "gallio": {
+    "name": "Gallio",
+    "province": "vicenza"
+  },
+  "galzignano-terme": {
+    "name": "Galzignano Terme",
+    "province": "padova"
+  },
+  "gambellara": {
+    "name": "Gambellara",
+    "province": "vicenza"
+  },
+  "garda": {
+    "name": "Garda",
+    "province": "verona"
+  },
+  "gavello": {
+    "name": "Gavello",
+    "province": "rovigo"
+  },
+  "gazzo": {
+    "name": "Gazzo",
+    "province": "padova"
+  },
+  "gazzo-veronese": {
+    "name": "Gazzo Veronese",
+    "province": "verona"
+  },
+  "giacciano-con-baruchella": {
+    "name": "Giacciano con Baruchella",
+    "province": "rovigo"
+  },
+  "giavera-del-montello": {
+    "name": "Giavera del Montello",
+    "province": "treviso"
+  },
+  "godega-di-sant-urbano": {
+    "name": "Godega di Sant'Urbano",
+    "province": "treviso"
+  },
+  "gorgo-al-monticano": {
+    "name": "Gorgo al Monticano",
+    "province": "treviso"
+  },
+  "gosaldo": {
+    "name": "Gosaldo",
+    "province": "belluno"
+  },
+  "grantorto": {
+    "name": "Grantorto",
+    "province": "padova"
+  },
+  "granze": {
+    "name": "Granze",
+    "province": "padova"
+  },
+  "grezzana": {
+    "name": "Grezzana",
+    "province": "verona"
+  },
+  "grisignano-di-zocco": {
+    "name": "Grisignano di Zocco",
+    "province": "vicenza"
+  },
+  "gruaro": {
+    "name": "Gruaro",
+    "province": "venezia"
+  },
+  "grumolo-delle-abbadesse": {
+    "name": "Grumolo delle Abbadesse",
+    "province": "vicenza"
+  },
+  "guarda-veneta": {
+    "name": "Guarda Veneta",
+    "province": "rovigo"
+  },
+  "illasi": {
+    "name": "Illasi",
+    "province": "verona"
+  },
+  "isola-della-scala": {
+    "name": "Isola della Scala",
+    "province": "verona"
+  },
+  "isola-rizza": {
+    "name": "Isola Rizza",
+    "province": "verona"
+  },
+  "isola-vicentina": {
+    "name": "Isola Vicentina",
+    "province": "vicenza"
+  },
+  "istrana": {
+    "name": "Istrana",
+    "province": "treviso"
+  },
+  "jesolo": {
+    "name": "Jesolo",
+    "province": "venezia"
+  },
+  "la-valle-agordina": {
+    "name": "La Valle Agordina",
+    "province": "belluno"
+  },
+  "laghi": {
+    "name": "Laghi",
+    "province": "vicenza"
+  },
+  "lamon": {
+    "name": "Lamon",
+    "province": "belluno"
+  },
+  "lastebasse": {
+    "name": "Lastebasse",
+    "province": "vicenza"
+  },
+  "lavagno": {
+    "name": "Lavagno",
+    "province": "verona"
+  },
+  "lazise": {
+    "name": "Lazise",
+    "province": "verona"
+  },
+  "legnago": {
+    "name": "Legnago",
+    "province": "verona"
+  },
+  "legnaro": {
+    "name": "Legnaro",
+    "province": "padova"
+  },
+  "lendinara": {
+    "name": "Lendinara",
+    "province": "rovigo"
+  },
+  "limana": {
+    "name": "Limana",
+    "province": "belluno"
+  },
+  "limena": {
+    "name": "Limena",
+    "province": "padova"
+  },
+  "livinallongo-del-col-di-lana": {
+    "name": "Livinallongo del Col di Lana",
+    "province": "belluno"
+  },
+  "longare": {
+    "name": "Longare",
+    "province": "vicenza"
+  },
+  "longarone": {
+    "name": "Longarone",
+    "province": "belluno"
+  },
+  "lonigo": {
+    "name": "Lonigo",
+    "province": "vicenza"
+  },
+  "loreggia": {
+    "name": "Loreggia",
+    "province": "padova"
+  },
+  "lorenzago-di-cadore": {
+    "name": "Lorenzago di Cadore",
+    "province": "belluno"
+  },
+  "loreo": {
+    "name": "Loreo",
+    "province": "rovigo"
+  },
+  "loria": {
+    "name": "Loria",
+    "province": "treviso"
+  },
+  "lozzo-atestino": {
+    "name": "Lozzo Atestino",
+    "province": "padova"
+  },
+  "lozzo-di-cadore": {
+    "name": "Lozzo di Cadore",
+    "province": "belluno"
+  },
+  "lugo-di-vicenza": {
+    "name": "Lugo di Vicenza",
+    "province": "vicenza"
+  },
+  "lusia": {
+    "name": "Lusia",
+    "province": "rovigo"
+  },
+  "lusiana-conco": {
+    "name": "Lusiana Conco",
+    "province": "vicenza"
+  },
+  "malcesine": {
+    "name": "Malcesine",
+    "province": "verona"
+  },
+  "malo": {
+    "name": "Malo",
+    "province": "vicenza"
+  },
+  "mansue": {
+    "name": "Mansuè",
+    "province": "treviso"
+  },
+  "marano-di-valpolicella": {
+    "name": "Marano di Valpolicella",
+    "province": "verona"
+  },
+  "marano-vicentino": {
+    "name": "Marano Vicentino",
+    "province": "vicenza"
+  },
+  "marcon": {
+    "name": "Marcon",
+    "province": "venezia"
+  },
+  "mareno-di-piave": {
+    "name": "Mareno di Piave",
+    "province": "treviso"
+  },
+  "marostica": {
+    "name": "Marostica",
+    "province": "vicenza"
+  },
+  "martellago": {
+    "name": "Martellago",
+    "province": "venezia"
+  },
+  "maser": {
+    "name": "Maser",
+    "province": "treviso"
+  },
+  "masera-di-padova": {
+    "name": "Maserà di Padova",
+    "province": "padova"
+  },
+  "maserada-sul-piave": {
+    "name": "Maserada sul Piave",
+    "province": "treviso"
+  },
+  "masi": {
+    "name": "Masi",
+    "province": "padova"
+  },
+  "massanzago": {
+    "name": "Massanzago",
+    "province": "padova"
+  },
+  "meduna-di-livenza": {
+    "name": "Meduna di Livenza",
+    "province": "treviso"
+  },
+  "megliadino-san-vitale": {
+    "name": "Megliadino San Vitale",
+    "province": "padova"
+  },
+  "melara": {
+    "name": "Melara",
+    "province": "rovigo"
+  },
+  "meolo": {
+    "name": "Meolo",
+    "province": "venezia"
+  },
+  "merlara": {
+    "name": "Merlara",
+    "province": "padova"
+  },
+  "mestrino": {
+    "name": "Mestrino",
+    "province": "padova"
+  },
+  "mezzane-di-sotto": {
+    "name": "Mezzane di Sotto",
+    "province": "verona"
+  },
+  "miane": {
+    "name": "Miane",
+    "province": "treviso"
+  },
+  "minerbe": {
+    "name": "Minerbe",
+    "province": "verona"
+  },
+  "mira": {
+    "name": "Mira",
+    "province": "venezia"
+  },
+  "mirano": {
+    "name": "Mirano",
+    "province": "venezia"
+  },
+  "mogliano-veneto": {
+    "name": "Mogliano Veneto",
+    "province": "treviso"
+  },
+  "monastier-di-treviso": {
+    "name": "Monastier di Treviso",
+    "province": "treviso"
+  },
+  "monfumo": {
+    "name": "Monfumo",
+    "province": "treviso"
+  },
+  "monselice": {
+    "name": "Monselice",
+    "province": "padova"
+  },
+  "montagnana": {
+    "name": "Montagnana",
+    "province": "padova"
+  },
+  "monte-di-malo": {
+    "name": "Monte di Malo",
+    "province": "vicenza"
+  },
+  "montebello-vicentino": {
+    "name": "Montebello Vicentino",
+    "province": "vicenza"
+  },
+  "montebelluna": {
+    "name": "Montebelluna",
+    "province": "treviso"
+  },
+  "montecchia-di-crosara": {
+    "name": "Montecchia di Crosara",
+    "province": "verona"
+  },
+  "montecchio-maggiore": {
+    "name": "Montecchio Maggiore",
+    "province": "vicenza"
+  },
+  "montecchio-precalcino": {
+    "name": "Montecchio Precalcino",
+    "province": "vicenza"
+  },
+  "monteforte-d-alpone": {
+    "name": "Monteforte d'Alpone",
+    "province": "verona"
+  },
+  "montegalda": {
+    "name": "Montegalda",
+    "province": "vicenza"
+  },
+  "montegaldella": {
+    "name": "Montegaldella",
+    "province": "vicenza"
+  },
+  "montegrotto-terme": {
+    "name": "Montegrotto Terme",
+    "province": "padova"
+  },
+  "monteviale": {
+    "name": "Monteviale",
+    "province": "vicenza"
+  },
+  "monticello-conte-otto": {
+    "name": "Monticello Conte Otto",
+    "province": "vicenza"
+  },
+  "montorso-vicentino": {
+    "name": "Montorso Vicentino",
+    "province": "vicenza"
+  },
+  "morgano": {
+    "name": "Morgano",
+    "province": "treviso"
+  },
+  "moriago-della-battaglia": {
+    "name": "Moriago della Battaglia",
+    "province": "treviso"
+  },
+  "motta-di-livenza": {
+    "name": "Motta di Livenza",
+    "province": "treviso"
+  },
+  "mozzecane": {
+    "name": "Mozzecane",
+    "province": "verona"
+  },
+  "musile-di-piave": {
+    "name": "Musile di Piave",
+    "province": "venezia"
+  },
+  "mussolente": {
+    "name": "Mussolente",
+    "province": "vicenza"
+  },
+  "nanto": {
+    "name": "Nanto",
+    "province": "vicenza"
+  },
+  "negrar-di-valpolicella": {
+    "name": "Negrar di Valpolicella",
+    "province": "verona"
+  },
+  "nervesa-della-battaglia": {
+    "name": "Nervesa della Battaglia",
+    "province": "treviso"
+  },
+  "noale": {
+    "name": "Noale",
+    "province": "venezia"
+  },
+  "nogara": {
+    "name": "Nogara",
+    "province": "verona"
+  },
+  "nogarole-rocca": {
+    "name": "Nogarole Rocca",
+    "province": "verona"
+  },
+  "nogarole-vicentino": {
+    "name": "Nogarole Vicentino",
+    "province": "vicenza"
+  },
+  "nove": {
+    "name": "Nove",
+    "province": "vicenza"
+  },
+  "noventa-di-piave": {
+    "name": "Noventa di Piave",
+    "province": "venezia"
+  },
+  "noventa-padovana": {
+    "name": "Noventa Padovana",
+    "province": "padova"
+  },
+  "noventa-vicentina": {
+    "name": "Noventa Vicentina",
+    "province": "vicenza"
+  },
+  "occhiobello": {
+    "name": "Occhiobello",
+    "province": "rovigo"
+  },
+  "oderzo": {
+    "name": "Oderzo",
+    "province": "treviso"
+  },
+  "oppeano": {
+    "name": "Oppeano",
+    "province": "verona"
+  },
+  "orgiano": {
+    "name": "Orgiano",
+    "province": "vicenza"
+  },
+  "ormelle": {
+    "name": "Ormelle",
+    "province": "treviso"
+  },
+  "orsago": {
+    "name": "Orsago",
+    "province": "treviso"
+  },
+  "ospedaletto-euganeo": {
+    "name": "Ospedaletto Euganeo",
+    "province": "padova"
+  },
+  "ospitale-di-cadore": {
+    "name": "Ospitale di Cadore",
+    "province": "belluno"
+  },
+  "padova": {
+    "name": "Padova",
+    "province": "padova"
+  },
+  "paese": {
+    "name": "Paese",
+    "province": "treviso"
+  },
+  "palu": {
+    "name": "Palù",
+    "province": "verona"
+  },
+  "papozze": {
+    "name": "Papozze",
+    "province": "rovigo"
+  },
+  "pastrengo": {
+    "name": "Pastrengo",
+    "province": "verona"
+  },
+  "pedavena": {
+    "name": "Pedavena",
+    "province": "belluno"
+  },
+  "pedemonte": {
+    "name": "Pedemonte",
+    "province": "vicenza"
+  },
+  "pederobba": {
+    "name": "Pederobba",
+    "province": "treviso"
+  },
+  "perarolo-di-cadore": {
+    "name": "Perarolo di Cadore",
+    "province": "belluno"
+  },
+  "pernumia": {
+    "name": "Pernumia",
+    "province": "padova"
+  },
+  "pescantina": {
+    "name": "Pescantina",
+    "province": "verona"
+  },
+  "peschiera-del-garda": {
+    "name": "Peschiera del Garda",
+    "province": "verona"
+  },
+  "pettorazza-grimani": {
+    "name": "Pettorazza Grimani",
+    "province": "rovigo"
+  },
+  "piacenza-d-adige": {
+    "name": "Piacenza d'Adige",
+    "province": "padova"
+  },
+  "pianezze": {
+    "name": "Pianezze",
+    "province": "vicenza"
+  },
+  "pianiga": {
+    "name": "Pianiga",
+    "province": "venezia"
+  },
+  "piazzola-sul-brenta": {
+    "name": "Piazzola sul Brenta",
+    "province": "padova"
+  },
+  "pieve-del-grappa": {
+    "name": "Pieve del Grappa",
+    "province": "treviso"
+  },
+  "pieve-di-cadore": {
+    "name": "Pieve di Cadore",
+    "province": "belluno"
+  },
+  "pieve-di-soligo": {
+    "name": "Pieve di Soligo",
+    "province": "treviso"
+  },
+  "pincara": {
+    "name": "Pincara",
+    "province": "rovigo"
+  },
+  "piombino-dese": {
+    "name": "Piombino Dese",
+    "province": "padova"
+  },
+  "piove-di-sacco": {
+    "name": "Piove di Sacco",
+    "province": "padova"
+  },
+  "piovene-rocchette": {
+    "name": "Piovene Rocchette",
+    "province": "vicenza"
+  },
+  "pojana-maggiore": {
+    "name": "Pojana Maggiore",
+    "province": "vicenza"
+  },
+  "polesella": {
+    "name": "Polesella",
+    "province": "rovigo"
+  },
+  "polverara": {
+    "name": "Polverara",
+    "province": "padova"
+  },
+  "ponso": {
+    "name": "Ponso",
+    "province": "padova"
+  },
+  "ponte-di-piave": {
+    "name": "Ponte di Piave",
+    "province": "treviso"
+  },
+  "ponte-nelle-alpi": {
+    "name": "Ponte nelle Alpi",
+    "province": "belluno"
+  },
+  "ponte-san-nicolo": {
+    "name": "Ponte San Nicolò",
+    "province": "padova"
+  },
+  "pontecchio-polesine": {
+    "name": "Pontecchio Polesine",
+    "province": "rovigo"
+  },
+  "pontelongo": {
+    "name": "Pontelongo",
+    "province": "padova"
+  },
+  "ponzano-veneto": {
+    "name": "Ponzano Veneto",
+    "province": "treviso"
+  },
+  "porto-tolle": {
+    "name": "Porto Tolle",
+    "province": "rovigo"
+  },
+  "porto-viro": {
+    "name": "Porto Viro",
+    "province": "rovigo"
+  },
+  "portobuffole": {
+    "name": "Portobuffolè",
+    "province": "treviso"
+  },
+  "portogruaro": {
+    "name": "Portogruaro",
+    "province": "venezia"
+  },
+  "posina": {
+    "name": "Posina",
+    "province": "vicenza"
+  },
+  "possagno": {
+    "name": "Possagno",
+    "province": "treviso"
+  },
+  "pove-del-grappa": {
+    "name": "Pove del Grappa",
+    "province": "vicenza"
+  },
+  "povegliano": {
+    "name": "Povegliano",
+    "province": "treviso"
+  },
+  "povegliano-veronese": {
+    "name": "Povegliano Veronese",
+    "province": "verona"
+  },
+  "pozzoleone": {
+    "name": "Pozzoleone",
+    "province": "vicenza"
+  },
+  "pozzonovo": {
+    "name": "Pozzonovo",
+    "province": "padova"
+  },
+  "pramaggiore": {
+    "name": "Pramaggiore",
+    "province": "venezia"
+  },
+  "preganziol": {
+    "name": "Preganziol",
+    "province": "treviso"
+  },
+  "pressana": {
+    "name": "Pressana",
+    "province": "verona"
+  },
+  "quarto-d-altino": {
+    "name": "Quarto d'Altino",
+    "province": "venezia"
+  },
+  "quinto-di-treviso": {
+    "name": "Quinto di Treviso",
+    "province": "treviso"
+  },
+  "quinto-vicentino": {
+    "name": "Quinto Vicentino",
+    "province": "vicenza"
+  },
+  "recoaro-terme": {
+    "name": "Recoaro Terme",
+    "province": "vicenza"
+  },
+  "refrontolo": {
+    "name": "Refrontolo",
+    "province": "treviso"
+  },
+  "resana": {
+    "name": "Resana",
+    "province": "treviso"
+  },
+  "revine-lago": {
+    "name": "Revine Lago",
+    "province": "treviso"
+  },
+  "riese-pio-x": {
+    "name": "Riese Pio X",
+    "province": "treviso"
+  },
+  "rivamonte-agordino": {
+    "name": "Rivamonte Agordino",
+    "province": "belluno"
+  },
+  "rivoli-veronese": {
+    "name": "Rivoli Veronese",
+    "province": "verona"
+  },
+  "roana": {
+    "name": "Roana",
+    "province": "vicenza"
+  },
+  "rocca-pietore": {
+    "name": "Rocca Pietore",
+    "province": "belluno"
+  },
+  "romano-d-ezzelino": {
+    "name": "Romano d'Ezzelino",
+    "province": "vicenza"
+  },
+  "ronca": {
+    "name": "Roncà",
+    "province": "verona"
+  },
+  "roncade": {
+    "name": "Roncade",
+    "province": "treviso"
+  },
+  "ronco-all-adige": {
+    "name": "Ronco all'Adige",
+    "province": "verona"
+  },
+  "rosa": {
+    "name": "Rosà",
+    "province": "vicenza"
+  },
+  "rosolina": {
+    "name": "Rosolina",
+    "province": "rovigo"
+  },
+  "rossano-veneto": {
+    "name": "Rossano Veneto",
+    "province": "vicenza"
+  },
+  "rotzo": {
+    "name": "Rotzo",
+    "province": "vicenza"
+  },
+  "roverchiara": {
+    "name": "Roverchiara",
+    "province": "verona"
+  },
+  "rovere-veronese": {
+    "name": "Roverè Veronese",
+    "province": "verona"
+  },
+  "roveredo-di-gua": {
+    "name": "Roveredo di Guà",
+    "province": "verona"
+  },
+  "rovigo": {
+    "name": "Rovigo",
+    "province": "rovigo"
+  },
+  "rovolon": {
+    "name": "Rovolon",
+    "province": "padova"
+  },
+  "rubano": {
+    "name": "Rubano",
+    "province": "padova"
+  },
+  "saccolongo": {
+    "name": "Saccolongo",
+    "province": "padova"
+  },
+  "salara": {
+    "name": "Salara",
+    "province": "rovigo"
+  },
+  "salcedo": {
+    "name": "Salcedo",
+    "province": "vicenza"
+  },
+  "salgareda": {
+    "name": "Salgareda",
+    "province": "treviso"
+  },
+  "salizzole": {
+    "name": "Salizzole",
+    "province": "verona"
+  },
+  "salzano": {
+    "name": "Salzano",
+    "province": "venezia"
+  },
+  "san-bellino": {
+    "name": "San Bellino",
+    "province": "rovigo"
+  },
+  "san-biagio-di-callalta": {
+    "name": "San Biagio di Callalta",
+    "province": "treviso"
+  },
+  "san-bonifacio": {
+    "name": "San Bonifacio",
+    "province": "verona"
+  },
+  "san-dona-di-piave": {
+    "name": "San Donà di Piave",
+    "province": "venezia"
+  },
+  "san-fior": {
+    "name": "San Fior",
+    "province": "treviso"
+  },
+  "san-giorgio-delle-pertiche": {
+    "name": "San Giorgio delle Pertiche",
+    "province": "padova"
+  },
+  "san-giorgio-in-bosco": {
+    "name": "San Giorgio in Bosco",
+    "province": "padova"
+  },
+  "san-giovanni-ilarione": {
+    "name": "San Giovanni Ilarione",
+    "province": "verona"
+  },
+  "san-giovanni-lupatoto": {
+    "name": "San Giovanni Lupatoto",
+    "province": "verona"
+  },
+  "san-gregorio-nelle-alpi": {
+    "name": "San Gregorio nelle Alpi",
+    "province": "belluno"
+  },
+  "san-martino-buon-albergo": {
+    "name": "San Martino Buon Albergo",
+    "province": "verona"
+  },
+  "san-martino-di-lupari": {
+    "name": "San Martino di Lupari",
+    "province": "padova"
+  },
+  "san-martino-di-venezze": {
+    "name": "San Martino di Venezze",
+    "province": "rovigo"
+  },
+  "san-mauro-di-saline": {
+    "name": "San Mauro di Saline",
+    "province": "verona"
+  },
+  "san-michele-al-tagliamento": {
+    "name": "San Michele al Tagliamento",
+    "province": "venezia"
+  },
+  "san-nicolo-di-comelico": {
+    "name": "San Nicolò di Comelico",
+    "province": "belluno"
+  },
+  "san-pietro-di-cadore": {
+    "name": "San Pietro di Cadore",
+    "province": "belluno"
+  },
+  "san-pietro-di-feletto": {
+    "name": "San Pietro di Feletto",
+    "province": "treviso"
+  },
+  "san-pietro-di-morubio": {
+    "name": "San Pietro di Morubio",
+    "province": "verona"
+  },
+  "san-pietro-in-cariano": {
+    "name": "San Pietro in Cariano",
+    "province": "verona"
+  },
+  "san-pietro-in-gu": {
+    "name": "San Pietro in Gu",
+    "province": "padova"
+  },
+  "san-pietro-mussolino": {
+    "name": "San Pietro Mussolino",
+    "province": "vicenza"
+  },
+  "san-pietro-viminario": {
+    "name": "San Pietro Viminario",
+    "province": "padova"
+  },
+  "san-polo-di-piave": {
+    "name": "San Polo di Piave",
+    "province": "treviso"
+  },
+  "san-stino-di-livenza": {
+    "name": "San Stino di Livenza",
+    "province": "venezia"
+  },
+  "san-tomaso-agordino": {
+    "name": "San Tomaso Agordino",
+    "province": "belluno"
+  },
+  "san-vendemiano": {
+    "name": "San Vendemiano",
+    "province": "treviso"
+  },
+  "san-vito-di-cadore": {
+    "name": "San Vito di Cadore",
+    "province": "belluno"
+  },
+  "san-vito-di-leguzzano": {
+    "name": "San Vito di Leguzzano",
+    "province": "vicenza"
+  },
+  "san-zeno-di-montagna": {
+    "name": "San Zeno di Montagna",
+    "province": "verona"
+  },
+  "san-zenone-degli-ezzelini": {
+    "name": "San Zenone degli Ezzelini",
+    "province": "treviso"
+  },
+  "sandrigo": {
+    "name": "Sandrigo",
+    "province": "vicenza"
+  },
+  "sanguinetto": {
+    "name": "Sanguinetto",
+    "province": "verona"
+  },
+  "sant-ambrogio-di-valpolicella": {
+    "name": "Sant'Ambrogio di Valpolicella",
+    "province": "verona"
+  },
+  "sant-angelo-di-piove-di-sacco": {
+    "name": "Sant'Angelo di Piove di Sacco",
+    "province": "padova"
+  },
+  "sant-anna-d-alfaedo": {
+    "name": "Sant'Anna d'Alfaedo",
+    "province": "verona"
+  },
+  "sant-elena": {
+    "name": "Sant'Elena",
+    "province": "padova"
+  },
+  "sant-urbano": {
+    "name": "Sant'Urbano",
+    "province": "padova"
+  },
+  "santa-caterina-d-este": {
+    "name": "Santa Caterina d'Este",
+    "province": "padova"
+  },
+  "santa-giustina": {
+    "name": "Santa Giustina",
+    "province": "belluno"
+  },
+  "santa-giustina-in-colle": {
+    "name": "Santa Giustina in Colle",
+    "province": "padova"
+  },
+  "santa-lucia-di-piave": {
+    "name": "Santa Lucia di Piave",
+    "province": "treviso"
+  },
+  "santa-maria-di-sala": {
+    "name": "Santa Maria di Sala",
+    "province": "venezia"
+  },
+  "santo-stefano-di-cadore": {
+    "name": "Santo Stefano di Cadore",
+    "province": "belluno"
+  },
+  "santorso": {
+    "name": "Santorso",
+    "province": "vicenza"
+  },
+  "saonara": {
+    "name": "Saonara",
+    "province": "padova"
+  },
+  "sarcedo": {
+    "name": "Sarcedo",
+    "province": "vicenza"
+  },
+  "sarego": {
+    "name": "Sarego",
+    "province": "vicenza"
+  },
+  "sarmede": {
+    "name": "Sarmede",
+    "province": "treviso"
+  },
+  "schiavon": {
+    "name": "Schiavon",
+    "province": "vicenza"
+  },
+  "schio": {
+    "name": "Schio",
+    "province": "vicenza"
+  },
+  "scorze": {
+    "name": "Scorzè",
+    "province": "venezia"
+  },
+  "sedico": {
+    "name": "Sedico",
+    "province": "belluno"
+  },
+  "segusino": {
+    "name": "Segusino",
+    "province": "treviso"
+  },
+  "selva-di-cadore": {
+    "name": "Selva di Cadore",
+    "province": "belluno"
+  },
+  "selva-di-progno": {
+    "name": "Selva di Progno",
+    "province": "verona"
+  },
+  "selvazzano-dentro": {
+    "name": "Selvazzano Dentro",
+    "province": "padova"
+  },
+  "seren-del-grappa": {
+    "name": "Seren del Grappa",
+    "province": "belluno"
+  },
+  "sernaglia-della-battaglia": {
+    "name": "Sernaglia della Battaglia",
+    "province": "treviso"
+  },
+  "setteville": {
+    "name": "Setteville",
+    "province": "belluno"
+  },
+  "silea": {
+    "name": "Silea",
+    "province": "treviso"
+  },
+  "soave": {
+    "name": "Soave",
+    "province": "verona"
+  },
+  "solagna": {
+    "name": "Solagna",
+    "province": "vicenza"
+  },
+  "solesino": {
+    "name": "Solesino",
+    "province": "padova"
+  },
+  "sommacampagna": {
+    "name": "Sommacampagna",
+    "province": "verona"
+  },
+  "sona": {
+    "name": "Sona",
+    "province": "verona"
+  },
+  "sorga": {
+    "name": "Sorgà",
+    "province": "verona"
+  },
+  "sospirolo": {
+    "name": "Sospirolo",
+    "province": "belluno"
+  },
+  "sossano": {
+    "name": "Sossano",
+    "province": "vicenza"
+  },
+  "soverzene": {
+    "name": "Soverzene",
+    "province": "belluno"
+  },
+  "sovizzo": {
+    "name": "Sovizzo",
+    "province": "vicenza"
+  },
+  "sovramonte": {
+    "name": "Sovramonte",
+    "province": "belluno"
+  },
+  "spinea": {
+    "name": "Spinea",
+    "province": "venezia"
+  },
+  "spresiano": {
+    "name": "Spresiano",
+    "province": "treviso"
+  },
+  "stanghella": {
+    "name": "Stanghella",
+    "province": "padova"
+  },
+  "stienta": {
+    "name": "Stienta",
+    "province": "rovigo"
+  },
+  "stra": {
+    "name": "Stra",
+    "province": "venezia"
+  },
+  "susegana": {
+    "name": "Susegana",
+    "province": "treviso"
+  },
+  "taglio-di-po": {
+    "name": "Taglio di Po",
+    "province": "rovigo"
+  },
+  "taibon-agordino": {
+    "name": "Taibon Agordino",
+    "province": "belluno"
+  },
+  "tambre": {
+    "name": "Tambre",
+    "province": "belluno"
+  },
+  "tarzo": {
+    "name": "Tarzo",
+    "province": "treviso"
+  },
+  "teglio-veneto": {
+    "name": "Teglio Veneto",
+    "province": "venezia"
+  },
+  "teolo": {
+    "name": "Teolo",
+    "province": "padova"
+  },
+  "terrassa-padovana": {
+    "name": "Terrassa Padovana",
+    "province": "padova"
+  },
+  "terrazzo": {
+    "name": "Terrazzo",
+    "province": "verona"
+  },
+  "tezze-sul-brenta": {
+    "name": "Tezze sul Brenta",
+    "province": "vicenza"
+  },
+  "thiene": {
+    "name": "Thiene",
+    "province": "vicenza"
+  },
+  "tombolo": {
+    "name": "Tombolo",
+    "province": "padova"
+  },
+  "tonezza-del-cimone": {
+    "name": "Tonezza del Cimone",
+    "province": "vicenza"
+  },
+  "torre-di-mosto": {
+    "name": "Torre di Mosto",
+    "province": "venezia"
+  },
+  "torrebelvicino": {
+    "name": "Torrebelvicino",
+    "province": "vicenza"
+  },
+  "torreglia": {
+    "name": "Torreglia",
+    "province": "padova"
+  },
+  "torri-del-benaco": {
+    "name": "Torri del Benaco",
+    "province": "verona"
+  },
+  "torri-di-quartesolo": {
+    "name": "Torri di Quartesolo",
+    "province": "vicenza"
+  },
+  "trebaseleghe": {
+    "name": "Trebaseleghe",
+    "province": "padova"
+  },
+  "trecenta": {
+    "name": "Trecenta",
+    "province": "rovigo"
+  },
+  "tregnago": {
+    "name": "Tregnago",
+    "province": "verona"
+  },
+  "trevenzuolo": {
+    "name": "Trevenzuolo",
+    "province": "verona"
+  },
+  "trevignano": {
+    "name": "Trevignano",
+    "province": "treviso"
+  },
+  "treviso": {
+    "name": "Treviso",
+    "province": "treviso"
+  },
+  "tribano": {
+    "name": "Tribano",
+    "province": "padova"
+  },
+  "trissino": {
+    "name": "Trissino",
+    "province": "vicenza"
+  },
+  "urbana": {
+    "name": "Urbana",
+    "province": "padova"
+  },
+  "val-di-zoldo": {
+    "name": "Val di Zoldo",
+    "province": "belluno"
+  },
+  "val-liona": {
+    "name": "Val Liona",
+    "province": "vicenza"
+  },
+  "valbrenta": {
+    "name": "Valbrenta",
+    "province": "vicenza"
+  },
+  "valdagno": {
+    "name": "Valdagno",
+    "province": "vicenza"
+  },
+  "valdastico": {
+    "name": "Valdastico",
+    "province": "vicenza"
+  },
+  "valdobbiadene": {
+    "name": "Valdobbiadene",
+    "province": "treviso"
+  },
+  "valeggio-sul-mincio": {
+    "name": "Valeggio sul Mincio",
+    "province": "verona"
+  },
+  "vallada-agordina": {
+    "name": "Vallada Agordina",
+    "province": "belluno"
+  },
+  "valle-di-cadore": {
+    "name": "Valle di Cadore",
+    "province": "belluno"
+  },
+  "valli-del-pasubio": {
+    "name": "Valli del Pasubio",
+    "province": "vicenza"
+  },
+  "vazzola": {
+    "name": "Vazzola",
+    "province": "treviso"
+  },
+  "vedelago": {
+    "name": "Vedelago",
+    "province": "treviso"
+  },
+  "veggiano": {
+    "name": "Veggiano",
+    "province": "padova"
+  },
+  "velo-d-astico": {
+    "name": "Velo d'Astico",
+    "province": "vicenza"
+  },
+  "velo-veronese": {
+    "name": "Velo Veronese",
+    "province": "verona"
+  },
+  "venezia": {
+    "name": "Venezia",
+    "province": "venezia"
+  },
+  "verona": {
+    "name": "Verona",
+    "province": "verona"
+  },
+  "veronella": {
+    "name": "Veronella",
+    "province": "verona"
+  },
+  "vescovana": {
+    "name": "Vescovana",
+    "province": "padova"
+  },
+  "vestenanova": {
+    "name": "Vestenanova",
+    "province": "verona"
+  },
+  "vicenza": {
+    "name": "Vicenza",
+    "province": "vicenza"
+  },
+  "vidor": {
+    "name": "Vidor",
+    "province": "treviso"
+  },
+  "vigasio": {
+    "name": "Vigasio",
+    "province": "verona"
+  },
+  "vigo-di-cadore": {
+    "name": "Vigo di Cadore",
+    "province": "belluno"
+  },
+  "vigodarzere": {
+    "name": "Vigodarzere",
+    "province": "padova"
+  },
+  "vigonovo": {
+    "name": "Vigonovo",
+    "province": "venezia"
+  },
+  "vigonza": {
+    "name": "Vigonza",
+    "province": "padova"
+  },
+  "villa-bartolomea": {
+    "name": "Villa Bartolomea",
+    "province": "verona"
+  },
+  "villa-del-conte": {
+    "name": "Villa del Conte",
+    "province": "padova"
+  },
+  "villa-estense": {
+    "name": "Villa Estense",
+    "province": "padova"
+  },
+  "villadose": {
+    "name": "Villadose",
+    "province": "rovigo"
+  },
+  "villafranca-di-verona": {
+    "name": "Villafranca di Verona",
+    "province": "verona"
+  },
+  "villafranca-padovana": {
+    "name": "Villafranca Padovana",
+    "province": "padova"
+  },
+  "villaga": {
+    "name": "Villaga",
+    "province": "vicenza"
+  },
+  "villamarzana": {
+    "name": "Villamarzana",
+    "province": "rovigo"
+  },
+  "villanova-del-ghebbo": {
+    "name": "Villanova del Ghebbo",
+    "province": "rovigo"
+  },
+  "villanova-di-camposampiero": {
+    "name": "Villanova di Camposampiero",
+    "province": "padova"
+  },
+  "villanova-marchesana": {
+    "name": "Villanova Marchesana",
+    "province": "rovigo"
+  },
+  "villaverla": {
+    "name": "Villaverla",
+    "province": "vicenza"
+  },
+  "villorba": {
+    "name": "Villorba",
+    "province": "treviso"
+  },
+  "vittorio-veneto": {
+    "name": "Vittorio Veneto",
+    "province": "treviso"
+  },
+  "vo": {
+    "name": "Vo'",
+    "province": "padova"
+  },
+  "vodo-cadore": {
+    "name": "Vodo Cadore",
+    "province": "belluno"
+  },
+  "volpago-del-montello": {
+    "name": "Volpago del Montello",
+    "province": "treviso"
+  },
+  "voltago-agordino": {
+    "name": "Voltago Agordino",
+    "province": "belluno"
+  },
+  "zane": {
+    "name": "Zanè",
+    "province": "vicenza"
+  },
+  "zenson-di-piave": {
+    "name": "Zenson di Piave",
+    "province": "treviso"
+  },
+  "zermeghedo": {
+    "name": "Zermeghedo",
+    "province": "vicenza"
+  },
+  "zero-branco": {
+    "name": "Zero Branco",
+    "province": "treviso"
+  },
+  "zevio": {
+    "name": "Zevio",
+    "province": "verona"
+  },
+  "zimella": {
+    "name": "Zimella",
+    "province": "verona"
+  },
+  "zoppe-di-cadore": {
+    "name": "Zoppè di Cadore",
+    "province": "belluno"
+  },
+  "zovencedo": {
+    "name": "Zovencedo",
+    "province": "vicenza"
+  },
+  "zugliano": {
+    "name": "Zugliano",
+    "province": "vicenza"
+  }
+}

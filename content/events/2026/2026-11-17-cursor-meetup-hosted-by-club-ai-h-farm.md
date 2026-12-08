@@ -4,6 +4,7 @@ title: Cursor Meetup hosted by CLUB AI @ H-FARM
 start: 2026-11-17T18:00:00+01:00
 end: 2026-11-17T21:00:00+01:00
 city: treviso
+town: Roncade
 place: Via Adriano Olivetti, 1, 31056 Roncade TV, Italy
 organizer: spacexsi-padova
 topics:

@@ -4,7 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { isCity } from "./cities.ts";
+import { isCity, resolveCity } from "./cities.ts";
 import { TOPICS } from "./model.ts";
 
 const Rule = z.strictObject({
@@ -37,14 +37,19 @@ const Organizer = z.strictObject({
 });
 
 export type SourceConfig = z.infer<typeof Source>;
-export type Organizer = z.infer<typeof Organizer> & { slug: string };
+/**
+ * An Organizer as the Collector uses it: its home written as a City or any town of Veneto
+ * (`thiene`), resolved to the City whose page lists it and the town.
+ */
+export type Organizer = z.infer<typeof Organizer> & { slug: string; town?: string };
 
 export function parseOrganizer(slug: string, text: string): Organizer {
   const result = Organizer.safeParse(parse(text));
   if (!result.success) {
     throw new Error(`organizers/${slug}.yaml: ${z.prettifyError(result.error)}`);
   }
-  return { ...result.data, slug };
+  const home = resolveCity(result.data.city) ?? { city: result.data.city };
+  return { ...result.data, city: home.city, town: home.town, slug };
 }
 
 export async function loadOrganizers(dir: string): Promise<Organizer[]> {

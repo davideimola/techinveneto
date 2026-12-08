@@ -147,15 +147,44 @@ describe("the Collector", () => {
   it("takes the City from the Place before the Organizer's", () => {
     const { stored } = run([], ok([raw({ place: "Spiller, Via Rossini 2, Vicenza" })]));
     expect(stored[0].city).toBe("vicenza");
+    expect(stored[0].town).toBeUndefined();
+  });
+
+  it("keeps the town of a Place outside the capital", () => {
+    const { stored } = run([], ok([raw({ place: "Via Roma 1, San Giovanni Lupatoto" })]));
+    expect(stored[0]).toMatchObject({ city: "verona", town: "San Giovanni Lupatoto" });
   });
 });
 
 describe("a Place", () => {
-  it("names a City by its whole name, and an online link means Online", () => {
-    expect(cityFromPlace("311 Verona, Lungadige Galtarossa, 21, 37133 Verona VR")).toBe("verona");
-    expect(cityFromPlace("https://meet.google.com/abc-defg-hij")).toBe("online");
+  it("names a City, and an online link means Online", () => {
+    expect(cityFromPlace("311 Verona, Lungadige Galtarossa, 21, 37133 Verona VR")).toEqual({
+      city: "verona",
+    });
+    expect(cityFromPlace("https://meet.google.com/abc-defg-hij")).toEqual({ city: "online" });
     expect(cityFromPlace("Aula Magna")).toBeUndefined();
     expect(cityFromPlace(undefined)).toBeUndefined();
+  });
+
+  it("files a town under its province and keeps its name", () => {
+    expect(cityFromPlace("Megahub, Via Murialdo 6, 36016 Thiene VI")).toEqual({
+      city: "vicenza",
+      town: "Thiene",
+    });
+    expect(cityFromPlace("H-FARM Campus, Roncade")).toEqual({ city: "treviso", town: "Roncade" });
+  });
+
+  it("takes the town an address ends with, not one in a street name", () => {
+    expect(cityFromPlace("Via Verona 3, Thiene")).toEqual({ city: "vicenza", town: "Thiene" });
+    expect(cityFromPlace("Via Padova 10, 37136 Verona")).toEqual({ city: "verona" });
+  });
+
+  it("counts a name that is also a word only where the address ends", () => {
+    expect(cityFromPlace("Sala Nove, Via Roma 1, Padova")).toEqual({ city: "padova" });
+    expect(cityFromPlace("Biblioteca civica, Via Roma 1, Nove")).toEqual({
+      city: "vicenza",
+      town: "Nove",
+    });
   });
 });
 

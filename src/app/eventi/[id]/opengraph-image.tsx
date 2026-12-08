@@ -20,7 +20,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const lit = e && CAPITALS.includes(e.city) ? e.city : undefined;
   const title = e?.title ?? "Evento";
   const when = e
-    ? `${capitalize(formatFullDate(e.start))}, ${formatTime(e.start)}, ${cityName(e.city)}`
+    ? `${capitalize(formatFullDate(e.start))}, ${formatTime(e.start)}, ${e.town ?? cityName(e.city)}`
     : "";
   return socialImage((c) => ({
     top: <OgBrand c={c} city={lit} />,

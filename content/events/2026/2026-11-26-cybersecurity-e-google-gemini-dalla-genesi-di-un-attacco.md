@@ -4,6 +4,7 @@ title: "Cybersecurity e Google Gemini: dalla genesi di un attacco informatico al
 start: 2026-11-26T19:30:00+01:00
 end: 2026-11-26T21:00:00+01:00
 city: treviso
+town: Spresiano
 place: Nubeee Srl, Via Luigi Galvani 6/A, Spresiano (TV)
 url: https://gdg.community.dev/events/details/google-gdg-treviso-presents-cybersecurity-e-google-gemini-dalla-genesi-di-un-attacco-informatico-allanalisi-dei-log-e-alle-strategie-di-difesa/
 organizer: gdg-treviso

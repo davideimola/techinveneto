@@ -1,0 +1,10 @@
+name: ILS San Donà di Piave
+city: san-dona-di-piave
+description: Sezione locale di Italian Linux Society e CrunchLab, con il Linux Day e workshop.
+link: https://ils.org/sezionilocali/sandonadipiave/
+topics: [dev, maker]
+sources:
+  - id: pretix
+    adapter: ical
+    # pretix's public feed; empty between Linux Days.
+    url: https://pretix.eu/crunchlab/events/ical/

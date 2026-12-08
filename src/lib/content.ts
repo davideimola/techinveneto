@@ -86,7 +86,8 @@ export function toView(e: StoredEvent, organizers: Organizer[]): EventView {
     start: e.start,
     end: e.end,
     city: e.city,
-    cityName: cityName(e.city),
+    // The town where it is not the capital: "Thiene", filed under Vicenza.
+    cityName: e.town ?? cityName(e.city),
     place: e.place,
     organizer: e.organizer,
     organizerName: e.organizerName ?? name(e.organizer),

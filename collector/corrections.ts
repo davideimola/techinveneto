@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 import { parse } from "yaml";
 import { z } from "zod";
-import { isCity } from "./cities.ts";
+import { isCity, resolveCity } from "./cities.ts";
 import { type StoredEvent, TOPICS } from "./model.ts";
 
 const Pair = z.tuple([z.string(), z.string()]);
@@ -51,8 +51,15 @@ export async function loadCorrections(path: string): Promise<Corrections> {
 export function applyCorrection(e: StoredEvent, c: Corrections): StoredEvent {
   const fix = c.events[e.id];
   if (!fix) return e;
-  const { hidden, ...fields } = fix;
-  return { ...e, ...fields, status: hidden ? "hidden" : e.status };
+  const { hidden, city, ...fields } = fix;
+  // A City or any town: `roncade` files the Event under Treviso, as Roncade.
+  const where = city ? resolveCity(city) : undefined;
+  return {
+    ...e,
+    ...fields,
+    ...(where ? { city: where.city, town: where.town } : {}),
+    status: hidden ? "hidden" : e.status,
+  };
 }
 
 /** Whether a pair of ids appears in a list of pairs, in either order. */

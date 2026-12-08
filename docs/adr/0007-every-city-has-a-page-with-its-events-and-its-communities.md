@@ -17,5 +17,6 @@ The City is chosen in two ways that lead to the same page:
 - **With a select** next to the headline, styled to the brand, which is the way in from a
   keyboard, a screen reader and a phone.
 
-Municipalities that are not provincial capitals are filtered on the City page they belong to
-until they have enough Events for a page of their own.
+Towns that are not provincial capitals are listed on their province's City page, Events and
+communities alike, showing their own name: Megahub is one of *Le community di Vicenza*, in
+Thiene. A Town gets a page of its own only if it ever has enough Events to need one.

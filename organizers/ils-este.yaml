@@ -1,0 +1,7 @@
+name: ILS Este
+city: este
+description: Gruppo Linux di Este, con install party e incontri sul software libero.
+link: https://estelinux.serviziliberi.it/
+topics: [dev]
+# No Source: its events are on its website, and on ILS's national Mobilizon only mixed with
+# every other section's.

@@ -16,6 +16,7 @@ export function serializeEvent(e: StoredEvent): string {
     start: e.start,
     end: e.end,
     city: e.city,
+    town: e.town,
     place: e.place,
     url: e.url,
     organizer: e.organizer,

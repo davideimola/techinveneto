@@ -60,7 +60,7 @@ function addEvent(cal: ICalCalendar, e: StoredEvent, organizers: Organizer[]): v
     end: new Date(e.end),
     timezone: "Europe/Rome",
     summary: e.title,
-    location: e.place ?? cityName(e.city),
+    location: e.place ?? e.town ?? cityName(e.city),
     description: `${organizer}\n${e.url ?? page}\n\n${e.description}`.trim(),
     url: page,
     status: e.status === "cancelled" ? ICalEventStatus.CANCELLED : ICalEventStatus.CONFIRMED,

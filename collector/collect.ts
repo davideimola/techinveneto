@@ -6,7 +6,7 @@
 // and applies corrections last.
 
 import type { Window } from "./adapters/window.ts";
-import { cityFromPlace } from "./cities.ts";
+import { cityFromPlace, type Location } from "./cities.ts";
 import { applyCorrection, type Corrections, listed, NO_CORRECTIONS } from "./corrections.ts";
 import { type Comparable, compare, linksIn } from "./duplicates.ts";
 import type { RawEvent, SourceRef, StoredEvent } from "./model.ts";
@@ -44,6 +44,8 @@ interface Entry {
   /** The Organizer the Source belongs to. */
   owner: Organizer;
   republishes: boolean;
+  /** City and Town: the platform's, else the Place's, else the Organizer's home (ADR-0003). */
+  location: Location;
   comparable: Comparable;
 }
 
@@ -272,7 +274,8 @@ function describe(
     title: raw.title,
     start: romeIso(raw.start),
     end: romeIso(raw.end),
-    city: winner.comparable.city,
+    city: winner.location.city,
+    town: winner.location.town,
     place: raw.place,
     url: raw.url,
     organizer: winner.organizer.slug,
@@ -320,6 +323,9 @@ function toEntry(
   };
   const organizer = organizerOf(raw, owner, source, bySlug);
   const start = romeIso(raw.start);
+  const location: Location = raw.city
+    ? { city: raw.city, town: raw.town }
+    : (cityFromPlace(raw.place) ?? { city: organizer.city, town: organizer.town });
   return {
     ref,
     key: sourceKey(ref),
@@ -327,10 +333,11 @@ function toEntry(
     organizer,
     owner,
     republishes: source.republishes,
+    location,
     comparable: {
       title: raw.title,
       start,
-      city: raw.city ?? cityFromPlace(raw.place) ?? organizer.city,
+      city: location.city,
       links: [...(raw.links ?? []), ...(raw.url ? [raw.url] : []), ...linksIn(raw.description)],
     },
   };

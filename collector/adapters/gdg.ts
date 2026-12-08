@@ -75,7 +75,7 @@ export function gdgToRaw(e: GdgEvent): RawEvent {
     url: e.url,
     description: e.description ? htmlToText(e.description) : undefined,
     cancelled: /cancel/i.test(e.status),
-    city: e.is_virtual_event ? ONLINE : cityFromPlace(e.venue_city ?? undefined),
+    ...(e.is_virtual_event ? { city: ONLINE } : cityFromPlace(e.venue_city ?? undefined)),
     links: [e.url, e.static_url, e.meetup_url, e.eventbrite_url].filter((l): l is string => !!l),
   };
 }

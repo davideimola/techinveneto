@@ -4,7 +4,7 @@
 // The shape is GitHub's issue-form output: `### Label` then the value, `_No response_` when
 // empty, checkboxes as `- [X] Label`.
 
-import { CAPITALS_BY_NAME, cityFromPlace, ONLINE } from "./cities.ts";
+import { CAPITALS_BY_NAME, cityFromPlace, type Location, ONLINE } from "./cities.ts";
 import { newId } from "./collect.ts";
 import { type StoredEvent, TOPICS, type Topic } from "./model.ts";
 import type { Organizer } from "./organizers.ts";
@@ -53,6 +53,7 @@ export interface Submission {
   end: Date;
   place: string;
   city: string;
+  town?: string;
   organizer: string;
   url: string;
   topics: Topic[];
@@ -118,10 +119,16 @@ export function parseBody(body: string): Parsed {
 
   const place = get(FIELDS.place);
   const cityLabel = get(FIELDS.city);
-  let city: string | undefined =
-    CAPITALS_BY_NAME[cityLabel] ?? (cityLabel === "Online" ? ONLINE : undefined);
-  if (!city && cityLabel === "Altro comune del Veneto") city = cityFromPlace(place);
-  if (!city) {
+  let where: Location | undefined = CAPITALS_BY_NAME[cityLabel]
+    ? { city: CAPITALS_BY_NAME[cityLabel] }
+    : cityLabel === "Online"
+      ? { city: ONLINE }
+      : undefined;
+  // "Altro comune del Veneto", or a capital whose Place names a town of its province.
+  const named = cityFromPlace(place);
+  if (!where && cityLabel === "Altro comune del Veneto") where = named;
+  else if (where && named?.town && named.city === where.city) where = named;
+  if (!where) {
     problems.push(
       `non riconosco la città "${cityLabel}": scegli un capoluogo, oppure scrivi il comune nel luogo`
     );
@@ -138,7 +145,7 @@ export function parseBody(body: string): Parsed {
     new RegExp(`^- \\[[xX]\\] ${TOPIC_LABELS[t]}$`, "m").test(topicLines)
   );
 
-  if (problems.length > 0 || !start || !end || !city) return { ok: false, problems };
+  if (problems.length > 0 || !start || !end || !where) return { ok: false, problems };
   const calendar = get(FIELDS.calendar);
   return {
     ok: true,
@@ -147,7 +154,8 @@ export function parseBody(body: string): Parsed {
       start,
       end,
       place,
-      city,
+      city: where.city,
+      town: where.town,
       organizer,
       url,
       topics: topics.length > 0 ? topics : ["dev"],
@@ -174,6 +182,7 @@ export function toEvent(
     start,
     end: romeIso(s.end),
     city: s.city,
+    town: s.town,
     place: s.place || undefined,
     url: s.url,
     organizer: known?.slug ?? slugify(s.organizer),

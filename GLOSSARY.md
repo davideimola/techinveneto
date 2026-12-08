@@ -42,10 +42,17 @@ commits the Events that changed (ADR-0002).
 _Avoid_: sync (it only reads), crawler, job.
 
 **City** (*città*):
-The municipality an Event takes place in, from a closed list of Veneto municipalities. The
-primary filter of the site. An online Event has the City **Online** (ADR-0003). Each provincial
-capital has its own colour, and on the site a colour always means a City (`docs/brand/`).
-_Avoid_: location (that is the place, which is free text), province, area.
+One of the seven provincial capitals, or **Online**: the primary filter of the site. Each has a
+page, a colour and a Calendar; an Event elsewhere in the province is filed under it, with its
+**Town** (ADR-0003, ADR-0007). On the site a colour always means a City (`docs/brand/`).
+_Avoid_: location (that is the place, which is free text), province (the word the site uses is
+the capital's name), area.
+
+**Town** (*comune*):
+Any of Veneto's 560 municipalities, when it is not the capital: *Thiene*, *San Giovanni
+Lupatoto*. The Event shows it in place of the City's name and is listed on its province's City
+page. An Organizer's home can be a Town too.
+_Avoid_: village, locality, comune in code.
 
 **Place** (*luogo*):
 Where in the City an Event happens, as the Source wrote it: *311 Verona, Lungadige Galtarossa

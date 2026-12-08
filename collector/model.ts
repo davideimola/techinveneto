@@ -20,6 +20,8 @@ export interface RawEvent {
   cancelled: boolean;
   /** A City slug, when the platform knows it (ADR-0003, step 1). */
   city?: string;
+  /** The town, when the platform knows it and it is not the City itself. */
+  town?: string;
   /** Every public link the platform gives for it, to recognise copies elsewhere (ADR-0008). */
   links?: string[];
 }
@@ -39,7 +41,10 @@ export interface StoredEvent {
   /** ISO with the Europe/Rome offset. */
   start: string;
   end: string;
+  /** The provincial capital whose page lists it, or `online`. */
   city: string;
+  /** The municipality, when it is not the capital: *Thiene* for an Event filed under Vicenza. */
+  town?: string;
   place?: string;
   url?: string;
   organizer: string;

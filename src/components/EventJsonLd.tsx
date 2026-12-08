@@ -24,11 +24,11 @@ export function EventJsonLd({ e, organizer }: { e: StoredEvent; organizer?: Orga
       ? { "@type": "VirtualLocation", url: e.url ?? `${SITE}/eventi/${e.id}` }
       : {
           "@type": "Place",
-          name: e.place ?? cityName(e.city),
+          name: e.place ?? e.town ?? cityName(e.city),
           address: {
             "@type": "PostalAddress",
             streetAddress: e.place,
-            addressLocality: cityName(e.city),
+            addressLocality: e.town ?? cityName(e.city),
             addressRegion: "Veneto",
             addressCountry: "IT",
           },
