@@ -4,6 +4,7 @@ title: "PyDataVE #29 - #DataEngineering & #MLEngineering"
 start: 2026-12-17T19:00:00+01:00
 end: 2026-12-17T21:00:00+01:00
 city: venezia
+place: Anda Venice Hostel, Via Ortigara, 10, 30171 Mestre VE
 url: https://www.meetup.com/pydata-venice/events/312820146/
 organizer: pydata-venice
 topics:

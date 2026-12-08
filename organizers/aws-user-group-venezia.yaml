@@ -5,6 +5,5 @@ link: https://www.meetup.com/aws-user-group-venezia/
 topics: [dev]
 sources:
   - id: meetup
-    adapter: ical
-    # Meetup's group feed lists only upcoming Events, with no place.
-    url: https://www.meetup.com/aws-user-group-venezia/events/ical/
+    adapter: meetup
+    group: aws-user-group-venezia

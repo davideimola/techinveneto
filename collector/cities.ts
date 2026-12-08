@@ -27,6 +27,17 @@ export const CAPITALS_BY_NAME: Record<string, string> = Object.fromEntries(
     .map(([slug, name]) => [name, slug])
 );
 
+/** A province's code, as an address writes it (`VE`), → its City. */
+export const CITY_BY_PROVINCE_CODE: Record<string, string> = {
+  VR: "verona",
+  VI: "vicenza",
+  PD: "padova",
+  VE: "venezia",
+  TV: "treviso",
+  BL: "belluno",
+  RO: "rovigo",
+};
+
 /** Where an Event is: its City (the province's capital, or Online), and its Town if another. */
 export interface Location {
   city: string;

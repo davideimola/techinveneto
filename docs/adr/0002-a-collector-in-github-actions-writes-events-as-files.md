@@ -7,8 +7,13 @@ the code that knows how to read that kind of place:
 - `ical`: a public iCal feed (*Scaligera FabLab's Google Calendar*).
 - `gdg`: the public API of gdg.community.dev, by chapter id (*GDG Vicenza* is 1560). It gives the
   venue with its city and coordinates, the event's public link, and its Meetup or Eventbrite
-  links when it has them.
-- More when an Organizer needs one (Eventbrite, Luma, Meetup), each checked before it is written.
+  links when it has them. The same platform runs Startup Grind on www.startupgrind.com, so a
+  Source may name that host instead.
+- `meetup`: a group on meetup.com, by the slug in its address. Its iCal feed lists the Events
+  but gives no place, so each Event's public page is read for its schema.org JSON-LD, which says
+  whether it is online and where its venue is. No API: Meetup's needs OAuth.
+- More when an Organizer needs one (Eventbrite), each checked before it is written. Luma's
+  calendars are read by `ical`.
 
 A scheduled **GitHub Action runs the collector every 30 minutes**, and on demand. For each
 Source it reads the Events, expands recurrences up to **six months ahead** (an exception replaces
