@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Footer, Header } from "@/components/Chrome";
 import { ProposeForm } from "@/components/ProposeForm";
+import { REPO } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Segnala un evento",
   description: "Proponi un evento tech in Veneto: lo pubblichiamo dopo un controllo.",
 };
-
-const REPO = "https://github.com/davideimola/techinveneto";
 
 export default function ProposePage() {
   return (

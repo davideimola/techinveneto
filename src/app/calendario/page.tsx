@@ -23,7 +23,8 @@ export default function CalendarsPage() {
         <h2>Tutto il Veneto</h2>
         <CalendarLink href={`${SITE}/calendario.ics`} label="Tutto il Veneto" />
         {CAPITALS.map((city) => (
-          <div key={city} data-city={city}>
+          // An empty City page links here, to its own Calendar.
+          <div key={city} id={city} data-city={city}>
             <h2>{CAPITAL_NAMES[city]}</h2>
             <CalendarLink href={`${SITE}/calendario/${city}.ics`} label={CAPITAL_NAMES[city]} />
           </div>

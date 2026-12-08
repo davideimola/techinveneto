@@ -14,6 +14,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { CAPITAL_NAMES } from "@/lib/cities";
 import type { EventView } from "@/lib/content";
+import { elsewhere } from "@/lib/elsewhere";
 import {
   capitalize,
   formatDayNumber,
@@ -24,6 +25,7 @@ import {
   romeDay,
 } from "@/lib/format";
 import { collapseSeries, type SeriesEntry, type SeriesInfo } from "@/lib/series";
+import { REPO } from "@/lib/site";
 import { CityPicker } from "./CityPicker";
 import { StaticMap } from "./StaticMap";
 
@@ -36,11 +38,28 @@ interface Props {
   city?: string;
   /** Upcoming Events per City, for the City picker. */
   counts: Record<string, number>;
-  /** What goes under the agenda: a City page's communities. */
+  /**
+   * A City page's communities: under its agenda, or, when the City has nothing coming, between
+   * the invitation and the Events elsewhere.
+   */
+  communities?: ReactNode;
+  /** How many communities the City has: without any, an empty page asks for one instead. */
+  communityCount?: number;
+  /** The upcoming Events of the other Cities, which an empty City page offers instead. */
+  others?: EventView[];
+  /** What goes at the bottom of the agenda. */
   children?: ReactNode;
 }
 
-export function Stage({ events, city, counts, children }: Props) {
+export function Stage({
+  events,
+  city,
+  counts,
+  communities,
+  communityCount = 0,
+  others = [],
+  children,
+}: Props) {
   const router = useRouter();
   // The server renders every Event it was built with; the browser drops the ones already over.
   const [now, setNow] = useState<number | undefined>(undefined);
@@ -59,6 +78,12 @@ export function Stage({ events, city, counts, children }: Props) {
           (topics.length === 0 || e.topics.some((t) => topics.includes(t)))
       ),
     [events, now, topics]
+  );
+  // A City with nothing coming, whatever the Topics: its last Event may have ended since the
+  // build, so this is worked out here and not on the server.
+  const cityEmpty = useMemo(
+    () => !!city && !events.some((e) => !now || Date.parse(e.end) >= now),
+    [city, events, now]
   );
   // A Series is one entry, at its next date: the agenda and the map show it once.
   const entries = useMemo(() => collapseSeries(upcoming), [upcoming]);
@@ -172,7 +197,7 @@ export function Stage({ events, city, counts, children }: Props) {
           <span className="agenda-city">
             <CityPicker city={city} counts={counts} />
           </span>
-          {offered.length > 1 && (
+          {offered.length > 1 && !cityEmpty && (
             <fieldset className="topic-filter">
               <legend className="sr-only">Filtra per tema</legend>
               {offered.map(([t, label]) => {
@@ -196,10 +221,32 @@ export function Stage({ events, city, counts, children }: Props) {
             </fieldset>
           )}
         </div>
+        {city && cityEmpty && (
+          <EmptyCity
+            city={city}
+            communityCount={communityCount}
+            communities={communities}
+            others={others}
+            // Until the browser knows the time, as the server did: nothing is over yet.
+            now={now ?? 0}
+          />
+        )}
         <div ref={daysRef}>
-          {days.length === 0 && (
+          {!cityEmpty && days.length === 0 && (
             <p className="empty">
-              Nessun evento in programma qui per ora. <Link href="/segnala">Segnalane uno</Link>.
+              {topics.length > 0 ? (
+                <>
+                  Nessun evento per questi temi.{" "}
+                  <button type="button" className="link" onClick={() => setTopics([])}>
+                    Tutti i temi
+                  </button>
+                </>
+              ) : (
+                <>
+                  Nessun evento in programma qui per ora. <Link href="/segnala">Segnalane uno</Link>
+                  .
+                </>
+              )}
             </p>
           )}
           {months.map(({ month, days: monthDays }) => (
@@ -248,9 +295,84 @@ export function Stage({ events, city, counts, children }: Props) {
             </section>
           ))}
         </div>
+        {!cityEmpty && communities}
         {children}
       </main>
     </div>
+  );
+}
+
+/**
+ * A City with nothing coming: an invitation first, then its communities when it has some, then
+ * a few Events elsewhere, so the visitor leaves with somewhere to go.
+ */
+function EmptyCity({
+  city,
+  communityCount,
+  communities,
+  others,
+  now,
+}: {
+  city: string;
+  communityCount: number;
+  communities: ReactNode;
+  others: EventView[];
+  now: number;
+}) {
+  const name = CAPITAL_NAMES[city];
+  const entries = useMemo(() => elsewhere(others, now), [others, now]);
+  const calendar = <Link href={`/calendario#${city}`}>aggiungi il calendario di {name}</Link>;
+
+  return (
+    <>
+      <section className="empty-city" aria-labelledby="empty-city">
+        <h2 id="empty-city">Nessun evento in programma a {name} per ora</h2>
+        {communityCount > 0 ? (
+          <p>
+            Le community qui sotto non hanno date annunciate: {calendar} e il prossimo evento ti
+            arriva da solo. Organizzi qualcosa? <Link href="/segnala">Segnalalo</Link>.
+          </p>
+        ) : (
+          <p>
+            Non conosciamo ancora nessuna community qui.{" "}
+            <a href={`${REPO}#add-your-community`}>Aggiungi la tua</a>,{" "}
+            <Link href="/segnala">segnala un evento</Link>, oppure {calendar} e il prossimo ti
+            arriva da solo.
+          </p>
+        )}
+      </section>
+      {communityCount > 0 && communities}
+      {entries.length > 0 && (
+        <section className="elsewhere" aria-labelledby="elsewhere">
+          <h2 id="elsewhere">Intanto, altrove</h2>
+          <ul className="events">
+            {entries.map((e) => (
+              <li key={e.id} className="event" data-city={e.city}>
+                <p className="when">
+                  <span className="day-month">
+                    {formatDayNumber(e.start)} {formatMonth(e.start)}
+                  </span>
+                  <span className="time">{formatTime(e.start)}</span>
+                </p>
+                <div>
+                  <h3>
+                    <Link href={`/eventi/${e.id}`}>{e.title}</Link>
+                  </h3>
+                  {e.series && <p className="rhythm">{seriesLine(e.series)}</p>}
+                  <p className="who">
+                    <strong>{e.organizerName}</strong>, <span className="pin" aria-hidden="true" />
+                    {e.cityName}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="all">
+            <Link href="/">Tutti gli eventi del Veneto →</Link>
+          </p>
+        </section>
+      )}
+    </>
   );
 }
 

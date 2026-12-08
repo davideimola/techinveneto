@@ -4,3 +4,6 @@
  * Calendars use it; techinveneto.vercel.app redirects here too (next.config.ts).
  */
 export const SITE = "https://www.techinveneto.it";
+
+/** The repository, where a community adds itself with a pull request. */
+export const REPO = "https://github.com/davideimola/techinveneto";

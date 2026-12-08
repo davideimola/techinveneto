@@ -6,6 +6,7 @@ import { CITIES, ONLINE } from "../../collector/cities.ts";
 import type { StoredEvent } from "../../collector/model.ts";
 import { loadOrganizers, type Organizer } from "../../collector/organizers.ts";
 import { readEvents } from "../../collector/store.ts";
+import { lastEvent } from "./communities.ts";
 import { collapseSeries } from "./series.ts";
 
 const ROOT = process.cwd();
@@ -112,13 +113,26 @@ export async function getCityCounts(): Promise<Record<string, number>> {
   return counts;
 }
 
-/** The communities of a City page: every Organizer whose home it is, with its next Event. */
+/**
+ * The communities of a City page: every Organizer whose home it is, with its next Event and its
+ * last one, since the next may be over by the time the page is read.
+ */
 export async function getCommunities(city: CitySlug) {
   const organizers = (await getOrganizers()).filter((o) => o.city === city);
+  const { events } = await load();
   const agenda = await getAgenda();
   return organizers
-    .map((o) => ({ organizer: o, next: agenda.find((e) => e.organizer === o.slug) }))
+    .map((o) => ({
+      organizer: o,
+      next: agenda.find((e) => e.organizer === o.slug),
+      last: lastEvent(o.slug, events, Date.now()),
+    }))
     .sort((a, b) => a.organizer.name.localeCompare(b.organizer.name, "it"));
+}
+
+/** The upcoming Events of every City but this one, Online included: for an empty City page. */
+export async function getElsewhere(city: CitySlug): Promise<EventView[]> {
+  return (await getAgenda()).filter((e) => e.city !== city);
 }
 
 export { ONLINE };
