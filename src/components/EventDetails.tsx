@@ -36,10 +36,16 @@ export async function EventDetails({ id, headingId }: { id: string; headingId?: 
         </dd>
       </dl>
       <p className="event-actions">
-        {e.url && (
+        {e.url ? (
           <a className="button" href={e.url}>
-            Vai alla pagina dell'evento
+            {actionFor(e.url)}
           </a>
+        ) : (
+          organizer?.link && (
+            <a className="button" href={organizer.link}>
+              Vai al sito di {e.organizerName}
+            </a>
+          )
         )}
         {/* A plain link, not next/link: it downloads a file, it does not navigate. */}
         <a className="button quiet" href={`/eventi/${e.id}/evento.ics`} download>
@@ -50,4 +56,20 @@ export async function EventDetails({ id, headingId }: { id: string; headingId?: 
       <Description text={stored.description} />
     </article>
   );
+}
+
+/**
+ * What the button says is what happens next: platforms where one registers say so, Eventbrite
+ * says tickets (free ones too), and anything else only promises the Event's page.
+ */
+export function actionFor(url: string): string {
+  let host: string;
+  try {
+    host = new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "Vai alla pagina dell'evento";
+  }
+  if (/(^|\.)eventbrite\./.test(host)) return "Prendi il biglietto";
+  if (/^(gdg\.community\.dev|meetup\.com|lu\.ma|luma\.com)$/.test(host)) return "Iscriviti";
+  return "Vai alla pagina dell'evento";
 }
