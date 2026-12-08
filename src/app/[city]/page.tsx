@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
 import { Stage } from "@/components/Stage";
 import { CAPITAL_NAMES, CAPITALS } from "@/lib/cities";
-import { getAgenda, getCommunities } from "@/lib/content";
+import { getAgenda, getCityCounts, getCommunities } from "@/lib/content";
 import { formatDayNumber, formatMonth } from "@/lib/format";
 
 // One page per provincial capital, and nothing else under `/` (ADR-0007).
@@ -30,13 +30,17 @@ export async function generateMetadata({
 export default async function CityPage({ params }: { params: Promise<{ city: string }> }) {
   const { city } = await params;
   if (!CAPITALS.includes(city)) notFound();
-  const [events, communities] = await Promise.all([getAgenda(city), getCommunities(city)]);
+  const [events, communities, counts] = await Promise.all([
+    getAgenda(city),
+    getCommunities(city),
+    getCityCounts(),
+  ]);
   const name = CAPITAL_NAMES[city];
 
   return (
     <div data-city={city}>
       <Header city={city} />
-      <Stage events={events} city={city}>
+      <Stage events={events} city={city} counts={counts}>
         <section className="communities" aria-labelledby="communities">
           <h2 id="communities">Le community di {name}</h2>
           {communities.length === 0 ? (

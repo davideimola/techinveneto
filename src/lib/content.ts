@@ -94,6 +94,16 @@ export function toView(e: StoredEvent, organizers: Organizer[]): EventView {
   };
 }
 
+/** Upcoming Events per City, and in all of Veneto under `""`, for the City picker. */
+export async function getCityCounts(): Promise<Record<string, number>> {
+  const counts: Record<string, number> = { "": 0 };
+  for (const e of await getAgenda()) {
+    counts[""]++;
+    counts[e.city] = (counts[e.city] ?? 0) + 1;
+  }
+  return counts;
+}
+
 /** The communities of a City page: every Organizer whose home it is, with its next Event. */
 export async function getCommunities(city: CitySlug) {
   const organizers = (await getOrganizers()).filter((o) => o.city === city);

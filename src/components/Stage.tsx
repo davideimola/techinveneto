@@ -7,7 +7,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { CAPITAL_NAMES, CAPITALS } from "@/lib/cities";
 import type { EventView } from "@/lib/content";
 import {
   formatDayNumber,
@@ -17,16 +16,19 @@ import {
   relativeDay,
   romeDay,
 } from "@/lib/format";
+import { CityPicker } from "./CityPicker";
 import { HeroMap } from "./HeroMap";
 
 interface Props {
   events: EventView[];
   city?: string;
+  /** Upcoming Events per City, for the City picker. */
+  counts: Record<string, number>;
   /** What goes under the agenda: a City page's communities. */
   children?: ReactNode;
 }
 
-export function Stage({ events, city, children }: Props) {
+export function Stage({ events, city, counts, children }: Props) {
   const router = useRouter();
   // The server renders every Event it was built with; the browser drops the ones already over.
   const [now, setNow] = useState<number | undefined>(undefined);
@@ -36,6 +38,7 @@ export function Stage({ events, city, children }: Props) {
     [events, now]
   );
   const days = useMemo(() => groupByDay(upcoming), [upcoming]);
+  const months = useMemo(() => groupByMonth(days), [days]);
   const today = romeDay(new Date(now ?? Date.now()));
 
   const [currentDay, setCurrentDay] = useState<string | undefined>(days[0]?.day);
@@ -82,25 +85,7 @@ export function Stage({ events, city, children }: Props) {
         />
         <div className="title">
           <h1>
-            Eventi tech a{" "}
-            <span className="city-pick">
-              <label htmlFor="city" className="sr-only">
-                Città
-              </label>
-              <select
-                id="city"
-                className="city-select"
-                value={city ?? ""}
-                onChange={(e) => go(e.target.value || undefined)}
-              >
-                <option value="">tutto il Veneto</option>
-                {CAPITALS.map((slug) => (
-                  <option key={slug} value={slug}>
-                    {CAPITAL_NAMES[slug]}
-                  </option>
-                ))}
-              </select>
-            </span>
+            Eventi tech a <CityPicker city={city} counts={counts} />
           </h1>
           <p className="lede">
             Meetup, serate maker, talk e hackathon, dai calendari delle community. Clicca una
@@ -123,47 +108,48 @@ export function Stage({ events, city, children }: Props) {
               Nessun evento in programma qui per ora. <Link href="/segnala">Segnalane uno</Link>.
             </p>
           )}
-          {days.map(({ day, events: dayEvents }, i) => (
-            <section
-              key={day}
-              className={`day${day === currentDay ? " current" : ""}`}
-              data-day={day}
-              aria-label={`${formatWeekday(`${day}T12:00:00Z`)} ${formatDayNumber(`${day}T12:00:00Z`)} ${formatMonth(`${day}T12:00:00Z`)}`}
-            >
-              <h2 className="date">
-                <span className="num">{formatDayNumber(`${day}T12:00:00Z`)}</span>
-                <span className="when">{relativeDay(day, today)}</span>
-                {(i === 0 || day.slice(0, 7) !== days[i - 1].day.slice(0, 7)) && (
-                  <span className="month">{formatMonth(`${day}T12:00:00Z`)}</span>
-                )}
+          {months.map(({ month, days: monthDays }) => (
+            <section key={month} className="month" aria-labelledby={`m-${month}`}>
+              <h2 className="month-title" id={`m-${month}`}>
+                {monthTitle(month)}
               </h2>
-              <ul className="events">
-                {dayEvents.map((e) => (
-                  <li
-                    key={e.id}
-                    className={`event${e.cancelled ? " cancelled" : ""}${e.id === hoverId ? " lit" : ""}`}
-                    data-city={e.city}
-                    onMouseEnter={() => setHoverId(e.id)}
-                    onMouseLeave={() => setHoverId(undefined)}
-                  >
-                    <span className="time">{formatTime(e.start)}</span>
-                    <div>
-                      <h3>
-                        <Link href={`/eventi/${e.id}`}>{e.title}</Link>
-                        {e.cancelled && <span className="flag">Annullato</span>}
-                      </h3>
-                      <p className="who">
-                        <strong>{e.organizerName}</strong>,{" "}
-                        <span className="pin" aria-hidden="true" />
-                        {e.cityName}
-                        {e.alsoFrom.length > 0 && (
-                          <span className="also">, segnalato anche da {e.alsoFrom.join(", ")}</span>
-                        )}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              {monthDays.map(({ day, events: dayEvents }) => (
+                <section key={day} className="day" data-day={day} aria-labelledby={`d-${day}`}>
+                  <h3 className="date" id={`d-${day}`}>
+                    <span className="num">{formatDayNumber(`${day}T12:00:00Z`)}</span>
+                    <span className="when">{relativeDay(day, today)}</span>
+                  </h3>
+                  <ul className="events">
+                    {dayEvents.map((e) => (
+                      <li
+                        key={e.id}
+                        className={`event${e.cancelled ? " cancelled" : ""}${e.id === hoverId ? " lit" : ""}`}
+                        data-city={e.city}
+                        onMouseEnter={() => setHoverId(e.id)}
+                        onMouseLeave={() => setHoverId(undefined)}
+                      >
+                        <span className="time">{formatTime(e.start)}</span>
+                        <div>
+                          <h4>
+                            <Link href={`/eventi/${e.id}`}>{e.title}</Link>
+                            {e.cancelled && <span className="flag">Annullato</span>}
+                          </h4>
+                          <p className="who">
+                            <strong>{e.organizerName}</strong>,{" "}
+                            <span className="pin" aria-hidden="true" />
+                            {e.cityName}
+                            {e.alsoFrom.length > 0 && (
+                              <span className="also">
+                                , segnalato anche da {e.alsoFrom.join(", ")}
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
             </section>
           ))}
         </div>
@@ -171,6 +157,21 @@ export function Stage({ events, city, children }: Props) {
       </main>
     </div>
   );
+}
+
+function groupByMonth(days: { day: string; events: EventView[] }[]) {
+  const map = new Map<string, typeof days>();
+  for (const d of days) {
+    const month = d.day.slice(0, 7);
+    map.set(month, [...(map.get(month) ?? []), d]);
+  }
+  return [...map.entries()].map(([month, list]) => ({ month, days: list }));
+}
+
+/** `2026-12` → `Dicembre 2026`. */
+function monthTitle(month: string): string {
+  const name = formatMonth(`${month}-15T12:00:00Z`);
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${month.slice(0, 4)}`;
 }
 
 function groupByDay(events: EventView[]) {
