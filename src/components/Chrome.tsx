@@ -56,7 +56,7 @@ export function Footer() {
   );
 }
 
-function CalendarIcon() {
+export function CalendarIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className="button-icon">
       <rect

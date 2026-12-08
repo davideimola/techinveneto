@@ -16,10 +16,20 @@ export const viewport: Viewport = {
   themeColor: "#141e24",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+  drawer,
+}: {
+  children: ReactNode;
+  /** An Event opened from the agenda (`@drawer/(.)eventi`). */
+  drawer: ReactNode;
+}) {
   return (
     <html lang="it">
-      <body>{children}</body>
+      <body>
+        {children}
+        {drawer}
+      </body>
     </html>
   );
 }

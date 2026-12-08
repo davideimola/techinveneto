@@ -5,7 +5,7 @@
 // page (ADR-0007, docs/brand/README.md).
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { EventView } from "@/lib/content";
 import {
@@ -63,6 +63,13 @@ export function Stage({ events, city, counts, children }: Props) {
     return () => removeEventListener("scroll", onScroll);
   }, []);
 
+  // An Event open in the drawer: its column pulses and the camera goes to its City.
+  const pathname = usePathname();
+  const openId = pathname.startsWith("/eventi/")
+    ? decodeURIComponent(pathname.slice(8))
+    : undefined;
+  const openEvent = openId ? upcoming.find((e) => e.id === openId) : undefined;
+
   const go = (slug: string | undefined) => router.push(slug ? `/${slug}` : "/", { scroll: false });
   // The map shows the next month; further out, a column a week would wind into a spiral.
   const mapEvents = useMemo(() => {
@@ -78,9 +85,9 @@ export function Stage({ events, city, counts, children }: Props) {
       <section className="map" aria-label="Mappa degli eventi">
         <HeroMap
           events={mapEvents}
-          city={city}
+          city={openEvent && openEvent.city !== "online" ? openEvent.city : city}
           currentDay={currentDay}
-          hoverId={hoverId}
+          hoverId={openId ?? hoverId}
           onPickCity={go}
         />
         <div className="title">
@@ -129,7 +136,7 @@ export function Stage({ events, city, counts, children }: Props) {
                     {dayEvents.map((e) => (
                       <li
                         key={e.id}
-                        className={`event${e.cancelled ? " cancelled" : ""}${e.id === hoverId ? " lit" : ""}`}
+                        className={`event${e.cancelled ? " cancelled" : ""}${e.id === (openId ?? hoverId) ? " lit" : ""}`}
                         data-city={e.city}
                         onMouseEnter={() => setHoverId(e.id)}
                         onMouseLeave={() => setHoverId(undefined)}
