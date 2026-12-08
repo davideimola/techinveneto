@@ -17,6 +17,13 @@ export const CITIES: Record<string, string> = {
   [ONLINE]: "Online",
 };
 
+/** `Verona` → `verona`, for the seven provincial capitals. */
+export const CAPITALS_BY_NAME: Record<string, string> = Object.fromEntries(
+  Object.entries(CITIES)
+    .filter(([slug]) => slug !== ONLINE)
+    .map(([slug, name]) => [name, slug])
+);
+
 const ONLINE_HINT = /https?:\/\/|meet\.google|zoom\.us|teams\.microsoft|\bonline\b/i;
 
 // Longest name first, so a longer municipality wins over a shorter one inside a street name.

@@ -13,6 +13,11 @@ in the same place: a Markdown file in `content/events/`, under the *Segnalazioni
 4. **Later, Pearà**: a `/evento` command in the Verona Devs bot that opens the same issue as the
    form.
 
+The form and the issue template write the same body, GitHub's issue-form shape
+(`collector/submission.ts`), so one Action (`.github/workflows/approve.yml`) reads both. When a
+body cannot be read (a date that is not a date, a City it cannot place), the Action says what to
+fix in a comment and takes the label off, instead of guessing.
+
 A Submission is never shown before it is approved. The issue is public, so the form asks for
 **no contact address**: nothing personal is collected, and what would need a reply goes in the
 issue's comments.

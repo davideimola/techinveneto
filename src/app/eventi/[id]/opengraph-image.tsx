@@ -15,7 +15,8 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const { id } = await params;
   const e = await getEvent(id);
   const organizers = await getOrganizers();
-  const organizer = organizers.find((o) => o.slug === e?.organizer)?.name ?? e?.organizer ?? "";
+  const organizer =
+    organizers.find((o) => o.slug === e?.organizer)?.name ?? e?.organizerName ?? e?.organizer ?? "";
   const lit = e && CAPITALS.includes(e.city) ? e.city : undefined;
   const title = e?.title ?? "Evento";
   const when = e

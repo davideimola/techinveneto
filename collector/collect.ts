@@ -166,18 +166,47 @@ export function collect(
   }
 }
 
-/** Compares two groups by the entries read this run; entries from one Source never match. */
+/**
+ * Compares two groups by what they say this run: the entries read from their Sources, or for a
+ * Submission, which no Source reads, its stored facts (ADR-0004). Two descriptions from one
+ * Source never match.
+ */
 function groupVerdict(a: Group, b: Group): "same" | "doubt" | "different" {
   let doubt = false;
-  for (const x of a.entries) {
-    for (const y of b.entries) {
-      if (x.ref.source === y.ref.source) continue;
+  for (const x of facts(a)) {
+    for (const y of facts(b)) {
+      if (x.source === y.source) continue;
       const v = compare(x.comparable, y.comparable);
       if (v === "same") return "same";
       if (v === "doubt") doubt = true;
     }
   }
   return doubt ? "doubt" : "different";
+}
+
+function facts(g: Group): { source: string; comparable: Comparable }[] {
+  if (g.entries.length > 0) {
+    return g.entries.map((e) => ({ source: e.ref.source, comparable: e.comparable }));
+  }
+  const e = g.existing;
+  if (
+    !e ||
+    e.status === "hidden" ||
+    !e.sources.every((r) => r.source.startsWith("segnalazioni/"))
+  ) {
+    return [];
+  }
+  return [
+    {
+      source: e.sources[0].source,
+      comparable: {
+        title: e.title,
+        start: e.start,
+        city: e.city,
+        links: [...(e.url ? [e.url] : []), ...linksIn(e.description)],
+      },
+    },
+  ];
 }
 
 /**
@@ -319,7 +348,7 @@ function organizerOf(
 }
 
 /** `2026-12-17-talk-intelligenza-artificiale`, with `-2`, `-3` when the day already has it. */
-function newId(start: string, title: string, taken: Set<string>): string {
+export function newId(start: string, title: string, taken: Set<string>): string {
   const base = `${start.slice(0, 10)}-${slugify(title)}`;
   let id = base;
   for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;

@@ -43,6 +43,8 @@ export interface StoredEvent {
   place?: string;
   url?: string;
   organizer: string;
+  /** The Organizer's name, when it has no file in `organizers/` (a Submission's). */
+  organizerName?: string;
   topics: Topic[];
   status: EventStatus;
   sources: SourceRef[];

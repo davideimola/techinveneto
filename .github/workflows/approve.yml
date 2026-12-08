@@ -1,0 +1,63 @@
+# A Submission the Moderator approves (the `approvato` label) becomes an Event file (ADR-0004).
+# The issue body is read from the event payload by node, never interpolated into the shell.
+name: Publish an approved submission
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+# Shares the Collector's group, so the two never push at once.
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  approve:
+    if: github.event.label.name == 'approvato'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Write the Event
+        id: write
+        run: |
+          jq '.issue' "$GITHUB_EVENT_PATH" > issue.json
+          if id=$(node collector/approve.ts issue.json); then
+            echo "id=$id" >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo "Non riesco a pubblicare questa segnalazione:"
+              echo
+              cat approve-problems.md
+              echo
+              echo "Correggi l'issue e rimetti l'etichetta \`approvato\`."
+            } > comment.md
+            gh issue comment "$ISSUE" --body-file comment.md
+            gh issue edit "$ISSUE" --remove-label approvato
+            exit 1
+          fi
+      - name: Commit and close
+        env:
+          EVENT_ID: ${{ steps.write.outputs.id }}
+        run: |
+          git add content/events
+          if ! git diff --cached --quiet; then
+            git config user.name "techinveneto-collector"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "chore: publish the event submitted in #$ISSUE" -m "content/events: $EVENT_ID"
+            git pull -q --rebase
+            git push
+          fi
+          gh issue close "$ISSUE" --comment "Pubblicato: https://techinveneto.it/eventi/$EVENT_ID (online tra un paio di minuti). Grazie!"

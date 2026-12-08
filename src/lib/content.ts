@@ -75,8 +75,9 @@ export async function getAgenda(city?: CitySlug): Promise<EventView[]> {
 
 export function toView(e: StoredEvent, organizers: Organizer[]): EventView {
   const name = (slug: string) => organizers.find((o) => o.slug === slug)?.name ?? slug;
+  // Who else listed it; a Submission is not an Organizer, so it is not named.
   const others = [...new Set(e.sources.map((s) => s.source.split("/")[0]))].filter(
-    (slug) => slug !== e.organizer
+    (slug) => slug !== e.organizer && slug !== "segnalazioni"
   );
   return {
     id: e.id,
@@ -87,7 +88,7 @@ export function toView(e: StoredEvent, organizers: Organizer[]): EventView {
     cityName: cityName(e.city),
     place: e.place,
     organizer: e.organizer,
-    organizerName: name(e.organizer),
+    organizerName: e.organizerName ?? name(e.organizer),
     alsoFrom: others.map(name),
     cancelled: e.status === "cancelled",
     url: e.url,

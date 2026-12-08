@@ -19,6 +19,7 @@ export function serializeEvent(e: StoredEvent): string {
     place: e.place,
     url: e.url,
     organizer: e.organizer,
+    organizerName: e.organizerName,
     topics: e.topics,
     status: e.status,
     sources: e.sources.map((s) => ({

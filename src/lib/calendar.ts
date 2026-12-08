@@ -52,7 +52,8 @@ export async function calendarFor(city?: string): Promise<Response> {
 
 function addEvent(cal: ICalCalendar, e: StoredEvent, organizers: Organizer[]): void {
   const page = `${SITE}/eventi/${e.id}`;
-  const organizer = organizers.find((o) => o.slug === e.organizer)?.name ?? e.organizer;
+  const organizer =
+    organizers.find((o) => o.slug === e.organizer)?.name ?? e.organizerName ?? e.organizer;
   cal.createEvent({
     id: `${e.id}@techinveneto.it`,
     start: new Date(e.start),

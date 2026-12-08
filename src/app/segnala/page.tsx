@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer, Header } from "@/components/Chrome";
+import { ProposeForm } from "@/components/ProposeForm";
 
 export const metadata: Metadata = {
   title: "Segnala un evento",
@@ -18,20 +19,13 @@ export default function ProposePage() {
           Organizzi un evento tech in Veneto, o ne conosci uno che qui manca? Segnalalo: lo
           pubblichiamo dopo un controllo.
         </p>
-        <p>
-          <a className="button" href={`${REPO}/issues/new?template=evento.yml`}>
-            Segnala su GitHub
-          </a>
-        </p>
-        <p>
-          Per ora le segnalazioni passano da GitHub; presto ci sarà un modulo qui, senza bisogno di
-          un account.
-        </p>
+        <ProposeForm />
         <h2>La tua community ha un calendario pubblico?</h2>
         <p>
-          Allora i tuoi prossimi eventi possono arrivare da soli. Aggiungi la community con una{" "}
-          <a href={`${REPO}#add-your-community`}>pull request</a>, oppure scrivi il link del
-          calendario nella segnalazione.
+          Allora i tuoi prossimi eventi possono arrivare da soli. Scrivi il link nel modulo, oppure
+          aggiungi la community con una <a href={`${REPO}#add-your-community`}>pull request</a>.
+          Preferisci GitHub? C'è anche il{" "}
+          <a href={`${REPO}/issues/new?template=evento.yml`}>modulo come issue</a>.
         </p>
         <Footer />
       </main>
