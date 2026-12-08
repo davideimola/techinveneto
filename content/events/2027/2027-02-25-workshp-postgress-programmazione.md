@@ -1,6 +1,6 @@
 ---
 id: 2027-02-25-workshp-postgress-programmazione
-title: Workshp - Postgress - Programmazione
+title: Workshop - Postgres - Programmazione
 start: 2027-02-25T20:30:00+01:00
 end: 2027-02-25T23:00:00+01:00
 city: verona

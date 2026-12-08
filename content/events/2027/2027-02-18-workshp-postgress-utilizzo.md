@@ -1,6 +1,6 @@
 ---
 id: 2027-02-18-workshp-postgress-utilizzo
-title: Workshp - Postgress - Utilizzo
+title: Workshop - Postgres - Utilizzo
 start: 2027-02-18T20:30:00+01:00
 end: 2027-02-18T22:30:00+01:00
 city: verona

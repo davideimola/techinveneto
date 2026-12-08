@@ -1,6 +1,6 @@
 ---
 id: 2027-03-18-workshp-patente-per-drone
-title: Workshp - Patente per Drone
+title: Workshop - Patente per Drone
 start: 2027-03-18T20:30:00+01:00
 end: 2027-03-18T23:00:00+01:00
 city: verona

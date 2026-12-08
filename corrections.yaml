@@ -12,6 +12,17 @@
 # different:   # pairs that are not, however alike they look
 #   - [2026-12-11-christmas-party, 2026-12-11-party-di-natale]
 
-events: {}
+events:
+  # Typos in Scaligera FabLab's calendar.
+  2027-02-04-talk-postgress-introduzione:
+    title: Talk - Postgres - Introduzione
+  2027-02-11-workshp-postgress-installazione:
+    title: Workshop - Postgres - Installazione
+  2027-02-18-workshp-postgress-utilizzo:
+    title: Workshop - Postgres - Utilizzo
+  2027-02-25-workshp-postgress-programmazione:
+    title: Workshop - Postgres - Programmazione
+  2027-03-18-workshp-patente-per-drone:
+    title: Workshop - Patente per Drone
 same: []
 different: []

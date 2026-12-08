@@ -1,6 +1,6 @@
 ---
 id: 2027-02-11-workshp-postgress-installazione
-title: Workshp - Postgress - Installazione
+title: Workshop - Postgres - Installazione
 start: 2027-02-11T20:30:00+01:00
 end: 2027-02-11T23:00:00+01:00
 city: verona

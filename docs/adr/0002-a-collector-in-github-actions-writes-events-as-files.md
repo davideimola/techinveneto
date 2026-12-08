@@ -32,5 +32,7 @@ feed is seen before it is merged.
 
 ## Later
 
-Announcing new Events on Telegram, for Verona's Events only, from an Action that reads the
-commits, as pisa.dev does for its job offers.
+- Announcing new Events on Telegram, for Verona's Events only, from an Action that reads the
+  commits, as pisa.dev does for its job offers.
+- Telling the Moderator on Telegram too when something needs a decision (the *Possibili
+  doppioni* issue, a Source failing for a day), so an issue is not missed.
