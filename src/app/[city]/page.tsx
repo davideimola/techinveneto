@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
 import { Stage } from "@/components/Stage";
 import { CAPITAL_NAMES, CAPITALS } from "@/lib/cities";
-import { getAgenda, getCityCounts, getCommunities } from "@/lib/content";
+import { getAgenda, getCityCounts, getCommunities, getElsewhere } from "@/lib/content";
 import { formatDayNumber, formatMonth } from "@/lib/format";
+import { REPO } from "@/lib/site";
 
 // One page per provincial capital, and nothing else under `/` (ADR-0007).
 export const dynamicParams = false;
@@ -30,52 +31,66 @@ export async function generateMetadata({
 export default async function CityPage({ params }: { params: Promise<{ city: string }> }) {
   const { city } = await params;
   if (!CAPITALS.includes(city)) notFound();
-  const [events, communities, counts] = await Promise.all([
+  const [events, communities, counts, others] = await Promise.all([
     getAgenda(city),
     getCommunities(city),
     getCityCounts(),
+    getElsewhere(city),
   ]);
   const name = CAPITAL_NAMES[city];
 
   return (
     <div data-city={city}>
       <Header city={city} />
-      <Stage events={events} city={city} counts={counts}>
-        <section className="communities" aria-labelledby="communities">
-          <h2 id="communities">Le community di {name}</h2>
-          {communities.length === 0 ? (
-            <p>
-              Non conosciamo ancora nessuna community di {name}.{" "}
-              <a href="https://github.com/davideimola/techinveneto#add-your-community">
-                Aggiungi la tua
-              </a>
-              .
-            </p>
-          ) : (
-            <ul>
-              {communities.map(({ organizer, next }) => (
-                <li key={organizer.slug}>
-                  <h3>
-                    {organizer.link ? (
-                      <a href={organizer.link}>{organizer.name}</a>
-                    ) : (
-                      organizer.name
+      <Stage
+        events={events}
+        city={city}
+        counts={counts}
+        communityCount={communities.length}
+        others={others}
+        communities={
+          <section className="communities" aria-labelledby="communities">
+            <h2 id="communities">Le community di {name}</h2>
+            {communities.length === 0 ? (
+              <p>
+                Non conosciamo ancora nessuna community di {name}.{" "}
+                <a href={`${REPO}#add-your-community`}>Aggiungi la tua</a>.
+              </p>
+            ) : (
+              <ul>
+                {communities.map(({ organizer, next, last }) => (
+                  <li key={organizer.slug}>
+                    <h3>
+                      {organizer.link ? (
+                        <a href={organizer.link}>{organizer.name}</a>
+                      ) : (
+                        organizer.name
+                      )}
+                    </h3>
+                    <p>{organizer.description}</p>
+                    {next && (
+                      <p>
+                        Prossimo evento:{" "}
+                        <Link href={`/eventi/${next.id}`}>
+                          {next.title}, {formatDayNumber(next.start)} {formatMonth(next.start)}
+                        </Link>
+                      </p>
                     )}
-                  </h3>
-                  <p>{organizer.description}</p>
-                  {next && (
-                    <p>
-                      Prossimo evento:{" "}
-                      <Link href={`/eventi/${next.id}`}>
-                        {next.title}, {formatDayNumber(next.start)} {formatMonth(next.start)}
-                      </Link>
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+                    {last && (
+                      <p>
+                        Ultimo evento:{" "}
+                        <Link href={`/eventi/${last.id}`}>
+                          {last.title}, {formatDayNumber(last.start)} {formatMonth(last.start)}
+                        </Link>
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        }
+      >
         <Footer />
       </Stage>
     </div>

@@ -80,3 +80,5 @@
 [data-city="treviso"] { --city-fill: var(--treviso-fill); --city-text: var(--treviso-text); }
 [data-city="belluno"] { --city-fill: var(--belluno-fill); --city-text: var(--belluno-text); }
 [data-city="rovigo"]  { --city-fill: var(--rovigo-fill);  --city-text: var(--rovigo-text); }
+/* Online is not a place: it takes the ink, as all of Veneto does, never a City's colour. */
+[data-city="online"]  { --city-fill: var(--inchiostro);   --city-text: var(--inchiostro); }
