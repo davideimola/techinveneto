@@ -2,12 +2,23 @@
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "includes": ["collector/**", "*.ts", "*.json", "!node_modules", "!collector/fixtures"]
+    "includes": [
+      "collector/**",
+      "src/**",
+      "*.ts",
+      "*.json",
+      "!node_modules",
+      "!.next",
+      "!collector/fixtures",
+      "!src/lib/veneto.json",
+      "!**/*.svg"
+    ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "linter": { "enabled": true, "rules": { "recommended": true } },
   "javascript": {
     "formatter": { "quoteStyle": "double", "trailingCommas": "es5", "semicolons": "always" }
   },
+  "css": { "parser": { "cssModules": false } },
   "assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } }
 }

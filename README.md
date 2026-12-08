@@ -31,3 +31,13 @@ pnpm typecheck && pnpm lint
 ```
 
 Node 22 runs the Collector's TypeScript directly; there is no build step.
+
+## The site
+
+A static Next.js site built from `content/events/` and `organizers/` (ADR-0001), deployed on
+Vercel at every push to `main`.
+
+```
+pnpm dev     # http://localhost:3000
+pnpm build   # every page, City and Calendar, generated
+```

@@ -1,0 +1,106 @@
+// What the site reads at build time: the Event files and the Organizer files the Collector and
+// the Moderator keep in the repository (ADR-0001). Nothing here runs in the browser.
+
+import { join } from "node:path";
+import { CITIES, ONLINE } from "../../collector/cities.ts";
+import type { StoredEvent } from "../../collector/model.ts";
+import { loadOrganizers, type Organizer } from "../../collector/organizers.ts";
+import { readEvents } from "../../collector/store.ts";
+
+const ROOT = process.cwd();
+
+export { CAPITALS } from "./cities";
+
+export type CitySlug = string;
+
+export function cityName(slug: CitySlug): string {
+  return CITIES[slug] ?? slug;
+}
+
+/** The facts a page or the map needs about one Event, small enough to send to the browser. */
+export interface EventView {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+  city: CitySlug;
+  cityName: string;
+  place?: string;
+  organizer: string;
+  organizerName: string;
+  /** Other Organizers whose Sources also listed it: *segnalato anche da*. */
+  alsoFrom: string[];
+  cancelled: boolean;
+  url?: string;
+}
+
+let cache: Promise<{ events: StoredEvent[]; organizers: Organizer[] }> | undefined;
+
+function load() {
+  cache ??= Promise.all([
+    readEvents(join(ROOT, "content/events")),
+    loadOrganizers(join(ROOT, "organizers")),
+  ]).then(([events, organizers]) => ({ events, organizers }));
+  return cache;
+}
+
+export async function getOrganizers(): Promise<Organizer[]> {
+  return (await load()).organizers;
+}
+
+/** Every Event that is shown (Listed or Cancelled), oldest first. */
+export async function getShownEvents(): Promise<StoredEvent[]> {
+  const { events } = await load();
+  return events
+    .filter((e) => e.status !== "hidden")
+    .sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+}
+
+export async function getEvent(id: string): Promise<StoredEvent | undefined> {
+  return (await load()).events.find((e) => e.id === id && e.status !== "hidden");
+}
+
+/**
+ * The agenda: Events that have not ended a day before the build. The browser drops the ones
+ * that end before the visitor's now, so a page built yesterday still opens on today.
+ */
+export async function getAgenda(city?: CitySlug): Promise<EventView[]> {
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const organizers = await getOrganizers();
+  return (await getShownEvents())
+    .filter((e) => new Date(e.end).toISOString() >= since)
+    .filter((e) => !city || e.city === city)
+    .map((e) => toView(e, organizers));
+}
+
+export function toView(e: StoredEvent, organizers: Organizer[]): EventView {
+  const name = (slug: string) => organizers.find((o) => o.slug === slug)?.name ?? slug;
+  const others = [...new Set(e.sources.map((s) => s.source.split("/")[0]))].filter(
+    (slug) => slug !== e.organizer
+  );
+  return {
+    id: e.id,
+    title: e.title,
+    start: e.start,
+    end: e.end,
+    city: e.city,
+    cityName: cityName(e.city),
+    place: e.place,
+    organizer: e.organizer,
+    organizerName: name(e.organizer),
+    alsoFrom: others.map(name),
+    cancelled: e.status === "cancelled",
+    url: e.url,
+  };
+}
+
+/** The communities of a City page: every Organizer whose home it is, with its next Event. */
+export async function getCommunities(city: CitySlug) {
+  const organizers = (await getOrganizers()).filter((o) => o.city === city);
+  const agenda = await getAgenda();
+  return organizers
+    .map((o) => ({ organizer: o, next: agenda.find((e) => e.organizer === o.slug) }))
+    .sort((a, b) => a.organizer.name.localeCompare(b.organizer.name, "it"));
+}
+
+export { ONLINE };

@@ -17,7 +17,9 @@ are files, Events are Markdown files, corrections are a file (ADR-0002, ADR-0008
 Actions collect, GitHub issues carry Submissions (ADR-0004), and Vercel builds a static site on
 every commit to `main`, as it already does for davideimola.dev.
 
-The stack is Next.js with static generation, TypeScript, Tailwind, Biome and Vitest. The
+The stack is Next.js with static generation, TypeScript, plain CSS that spends the brand's
+tokens (the prototype was already CSS, and Tailwind would restate the tokens a second time),
+Biome and Vitest. The
 collector is TypeScript in the same repository, run by an Action. `ical.js` reads iCal Sources,
 because it expands recurrences and their exceptions correctly, and `ical-generator` writes the
 Calendars. The map is three.js on the client.

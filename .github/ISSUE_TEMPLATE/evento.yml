@@ -1,0 +1,76 @@
+# The Submission form on GitHub (ADR-0004). The Moderator adds the `approvato` label to publish.
+name: Segnala un evento
+description: Proponi un evento tech in Veneto. Lo pubblichiamo dopo un controllo.
+title: "Evento: "
+labels: [segnalazione]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questa issue è pubblica: non scrivere dati personali come email o telefono.
+  - type: input
+    id: title
+    attributes:
+      label: Titolo
+      placeholder: Serata aperta, stampa 3D e taglio laser
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: Inizio
+      description: Data e ora, per esempio 2027-01-21 20:30
+    validations:
+      required: true
+  - type: input
+    id: end
+    attributes:
+      label: Fine
+      description: Data e ora, per esempio 2027-01-21 22:30
+  - type: input
+    id: place
+    attributes:
+      label: Luogo
+      placeholder: 311 Verona, Lungadige Galtarossa 21, Verona
+    validations:
+      required: true
+  - type: dropdown
+    id: city
+    attributes:
+      label: Città
+      options: [Verona, Vicenza, Padova, Venezia, Treviso, Belluno, Rovigo, Online, Altro comune del Veneto]
+    validations:
+      required: true
+  - type: input
+    id: organizer
+    attributes:
+      label: Chi lo organizza
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link all'evento
+      placeholder: https://
+    validations:
+      required: true
+  - type: checkboxes
+    id: topics
+    attributes:
+      label: Temi
+      options:
+        - label: Dev
+        - label: Maker
+        - label: Design
+        - label: Dati e AI
+        - label: Startup
+        - label: Sicurezza
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrizione
+  - type: input
+    id: calendar
+    attributes:
+      label: Calendario pubblico della community, se c'è
+      description: Un link iCal o Google Calendar. Con questo i prossimi eventi arrivano da soli.

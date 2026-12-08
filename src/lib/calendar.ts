@@ -1,0 +1,47 @@
+// The Calendars visitors subscribe to (ADR-0005): Listed and Cancelled Events from 30 days ago
+// to six months ahead, each with a UID of the site's own.
+
+import ical, { ICalEventStatus } from "ical-generator";
+import { cityName, getOrganizers, getShownEvents } from "./content";
+
+const SITE = "https://techinveneto.it";
+const DAY = 24 * 60 * 60 * 1000;
+
+export async function calendarFor(city?: string): Promise<Response> {
+  const from = Date.now() - 30 * DAY;
+  const to = Date.now() + 183 * DAY;
+  const organizers = await getOrganizers();
+  const name = city ? `Tech in Veneto: ${cityName(city)}` : "Tech in Veneto";
+  const cal = ical({
+    name,
+    description: city
+      ? `Gli eventi tech di ${cityName(city)} e provincia, da techinveneto.it`
+      : "Gli eventi tech del Veneto, da techinveneto.it",
+    timezone: "Europe/Rome",
+    ttl: 60 * 60,
+    url: city ? `${SITE}/${city}` : SITE,
+  });
+
+  for (const e of await getShownEvents()) {
+    const start = Date.parse(e.start);
+    if (start < from || start > to) continue;
+    if (city && e.city !== city) continue;
+    const page = `${SITE}/eventi/${e.id}`;
+    const organizer = organizers.find((o) => o.slug === e.organizer)?.name ?? e.organizer;
+    cal.createEvent({
+      id: `${e.id}@techinveneto.it`,
+      start: new Date(e.start),
+      end: new Date(e.end),
+      timezone: "Europe/Rome",
+      summary: e.title,
+      location: e.place ?? cityName(e.city),
+      description: `${organizer}\n${e.url ?? page}\n\n${e.description}`.trim(),
+      url: page,
+      status: e.status === "cancelled" ? ICalEventStatus.CANCELLED : ICalEventStatus.CONFIRMED,
+    });
+  }
+
+  return new Response(cal.toString(), {
+    headers: { "content-type": "text/calendar; charset=utf-8" },
+  });
+}

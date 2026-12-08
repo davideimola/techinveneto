@@ -25,7 +25,7 @@ rather than overriding it silently.
 ### Stack
 
 A static Next.js site on Vercel, with no server and no database: the repository is the data
-(ADR-0001). TypeScript, Tailwind, Biome, Vitest, three.js for the map. The Collector is
+(ADR-0001). TypeScript, plain CSS over the brand tokens, Biome, Vitest, three.js for the map. The Collector is
 TypeScript run by a GitHub Action (ADR-0002); `ical.js` reads iCal Sources, `ical-generator`
 writes Calendars.
 
@@ -47,8 +47,16 @@ The interface is in Italian; code, docs, comments and commits are in English (AD
 
 ### Where a colour or a font goes
 
-In the brand's token file and nowhere else (`docs/brand/`). A page spends tokens and names no
-literal value. Any frontend work goes through the `frontend-design:frontend-design` skill.
+In the brand's token file and nowhere else (`docs/brand/tokens.css`, imported by
+`src/app/globals.css`). A page spends tokens and names no literal value; the 3D map reads the
+same variables from the document at run time. The only literals elsewhere are the ones outside
+the cascade: the favicon (`src/app/icon.svg`) and the theme colour in `src/app/layout.tsx`.
+
+### Where a page goes
+
+`src/app/`, generated at build from `content/events/` and `organizers/` through `src/lib/content.ts`.
+Every page is static: a new one with a dynamic segment lists its params in
+`generateStaticParams` and sets `dynamicParams = false`. Any frontend work goes through the `frontend-design:frontend-design` skill.
 
 ### Where configuration goes
 

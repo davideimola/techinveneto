@@ -1,0 +1,430 @@
+/* Every value comes from the brand's tokens (docs/brand/); nothing here names a colour. */
+@import "../../docs/brand/tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-variation-settings: "wdth" var(--normal);
+  font-size: var(--step-0);
+  line-height: var(--leading);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- header ---------- */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px 20px;
+  pointer-events: none;
+}
+.bar > * {
+  pointer-events: auto;
+}
+.bar-page {
+  position: static;
+  background: var(--bg);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wide);
+  font-size: var(--step-1);
+  letter-spacing: -0.01em;
+}
+.bar-map .brand {
+  color: var(--notte-text);
+}
+.button {
+  display: inline-block;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-press);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  background: var(--action);
+  color: var(--action-text);
+}
+.button.quiet {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--text);
+}
+@media (max-width: 959px) {
+  .bar-map .button.quiet {
+    background: transparent;
+    color: var(--notte-text);
+    box-shadow: inset 0 0 0 2px var(--notte-text);
+  }
+}
+
+/* ---------- stage: the map beside the agenda ---------- */
+
+.stage {
+  display: grid;
+}
+@media (min-width: 960px) {
+  .stage {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+.map {
+  position: sticky;
+  top: 0;
+  height: 62vh;
+  background: radial-gradient(120% 90% at 50% 30%, var(--notte-deep) 0%, var(--notte) 70%);
+  color: var(--notte-text);
+  overflow: hidden;
+  z-index: 1;
+}
+@media (min-width: 960px) {
+  .map {
+    height: 100vh;
+  }
+}
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.map-canvas:active {
+  cursor: grabbing;
+}
+.map-replay {
+  position: absolute;
+  top: 72px;
+  right: 16px;
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--notte-text);
+  background: var(--notte-deep);
+  border: 1px solid var(--notte-soft);
+  border-radius: var(--radius-press);
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+
+.title {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 22px;
+  pointer-events: none;
+}
+@media (min-width: 960px) {
+  .title {
+    left: 40px;
+    bottom: 44px;
+  }
+}
+h1 {
+  margin: 0;
+  font-size: var(--step-4);
+  line-height: var(--leading-tight);
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wide);
+  letter-spacing: -0.02em;
+}
+.city-pick {
+  pointer-events: auto;
+}
+.city-select {
+  font: inherit;
+  font-variation-settings: "wdth" var(--wide);
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 0.7em 0 0;
+  cursor: pointer;
+  field-sizing: content;
+  max-width: 100%;
+  appearance: none;
+  border-bottom: 0.07em solid var(--city-fill);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right 0.22em top 0.52em,
+    right 0.06em top 0.52em;
+  background-size: 0.16em 0.16em;
+  background-repeat: no-repeat;
+}
+[data-city=""] .city-select,
+.stage:not([data-city]) .city-select {
+  border-bottom-color: var(--notte-text);
+}
+.city-select option {
+  color: var(--inchiostro);
+  font-size: var(--step-0);
+}
+.lede {
+  margin: 12px 0 0;
+  max-width: 46ch;
+  color: var(--notte-soft);
+}
+.day-chip {
+  display: inline-block;
+  margin: 14px 0 0;
+  font-weight: 700;
+  font-size: var(--step--1);
+  background: var(--notte-deep);
+  border-radius: var(--radius-press);
+  padding: 0.3rem 0.6rem;
+}
+
+/* ---------- agenda ---------- */
+
+.agenda {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  padding: 28px 20px 30vh;
+}
+@media (min-width: 960px) {
+  .agenda {
+    padding: 96px 40px 40vh;
+  }
+}
+.empty {
+  color: var(--text-muted);
+}
+.day {
+  border-top: 2px solid var(--text);
+  padding: 14px 0 26px;
+  display: grid;
+  gap: 10px;
+  transition: opacity 0.4s;
+}
+@media (min-width: 640px) {
+  .day {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+}
+.day:not(.current) {
+  opacity: 0.62;
+}
+.date {
+  margin: 0;
+  line-height: 1;
+}
+.date .num {
+  display: block;
+  font-size: var(--step-3);
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wide);
+  font-variant-numeric: tabular-nums;
+}
+.date .when {
+  display: block;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 4px;
+}
+.date .month {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+.events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.event {
+  display: grid;
+  grid-template-columns: 3.3rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-press);
+}
+.event + .event {
+  border-top: 1px solid var(--rule);
+}
+.event:hover,
+.event.lit {
+  background: var(--surface);
+}
+.time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.event h3 {
+  margin: 0;
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+.event h3 a {
+  text-decoration: none;
+}
+.event h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.who {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+}
+.who strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.pin {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 2px;
+  margin-right: 0.35em;
+  background: var(--city-fill);
+}
+.event.cancelled h3 a {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  color: var(--text-muted);
+}
+.flag {
+  margin-left: var(--space-2);
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--vicenza-text);
+  vertical-align: 0.2em;
+}
+
+/* ---------- communities on a City page ---------- */
+
+.communities {
+  margin-top: var(--space-5);
+  border-top: 2px solid var(--text);
+  padding-top: var(--space-3);
+}
+.communities h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-2);
+  font-variation-settings: "wdth" var(--wide);
+}
+.communities ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.communities li + li {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
+.communities h3 {
+  margin: 0;
+  font-size: var(--step-1);
+}
+.communities p {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+}
+
+/* ---------- plain pages: an Event, the Calendars, proposing ---------- */
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-4) 20px var(--space-6);
+}
+.page h1 {
+  font-size: var(--step-3);
+  margin: var(--space-4) 0 var(--space-3);
+}
+.page h2 {
+  font-size: var(--step-1);
+  margin: var(--space-5) 0 var(--space-2);
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+.facts dt {
+  color: var(--text-muted);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.description p {
+  margin: 0 0 var(--space-3);
+  white-space: pre-line;
+}
+.copy {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-3);
+}
+.copy input {
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  font-size: var(--step--1);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-press);
+  padding: 0.5rem;
+}
+
+/* ---------- footer ---------- */
+
+.foot {
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+.foot p {
+  margin: 0 0 8px;
+}
