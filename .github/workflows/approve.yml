@@ -60,4 +60,4 @@ jobs:
             git pull -q --rebase
             git push
           fi
-          gh issue close "$ISSUE" --comment "Pubblicato: https://techinveneto.it/eventi/$EVENT_ID (online tra un paio di minuti). Grazie!"
+          gh issue close "$ISSUE" --comment "Pubblicato: https://www.techinveneto.it/eventi/$EVENT_ID (online tra un paio di minuti). Grazie!"

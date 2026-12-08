@@ -5,8 +5,8 @@ import ical, { type ICalCalendar, ICalEventStatus } from "ical-generator";
 import type { StoredEvent } from "../../collector/model.ts";
 import type { Organizer } from "../../collector/organizers.ts";
 import { cityName, getOrganizers, getShownEvents } from "./content";
+import { SITE } from "./site";
 
-const SITE = "https://techinveneto.it";
 const DAY = 24 * 60 * 60 * 1000;
 
 /** One Event, as a file to save, with the same UID as in the Calendars. */

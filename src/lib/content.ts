@@ -28,6 +28,7 @@ export interface EventView {
   place?: string;
   organizer: string;
   organizerName: string;
+  topics: string[];
   /** Other Organizers whose Sources also listed it: *segnalato anche da*. */
   alsoFrom: string[];
   cancelled: boolean;
@@ -90,6 +91,7 @@ export function toView(e: StoredEvent, organizers: Organizer[]): EventView {
     organizer: e.organizer,
     organizerName: e.organizerName ?? name(e.organizer),
     alsoFrom: others.map(name),
+    topics: e.topics,
     cancelled: e.status === "cancelled",
     url: e.url,
   };

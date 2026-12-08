@@ -1,9 +1,11 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://techinveneto.it"),
+  metadataBase: new URL(SITE),
   title: {
     default: "Tech in Veneto: gli eventi tech del Veneto",
     template: "%s | Tech in Veneto",
@@ -31,6 +33,8 @@ export default function RootLayout({
       <body>
         {children}
         {drawer}
+        {/* Page views, with no cookies and nothing that identifies a visitor. */}
+        <Analytics />
       </body>
     </html>
   );

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
 import { EventDetails } from "@/components/EventDetails";
+import { EventJsonLd } from "@/components/EventJsonLd";
 import { CAPITALS } from "@/lib/cities";
-import { cityName, getEvent, getShownEvents } from "@/lib/content";
+import { cityName, getEvent, getOrganizers, getShownEvents } from "@/lib/content";
 import { formatFullDate, formatTime } from "@/lib/format";
 
 // The Event's own page, for a link opened directly: from a chat, a search, a calendar. Opened
@@ -34,6 +35,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
   const e = await getEvent(id);
   if (!e) notFound();
   const hasPage = CAPITALS.includes(e.city);
+  const organizer = (await getOrganizers()).find((o) => o.slug === e.organizer);
 
   return (
     <div data-city={e.city}>
@@ -45,6 +47,7 @@ export default async function EventPage({ params }: { params: Promise<{ id: stri
           </Link>
         </p>
         <EventDetails id={id} />
+        <EventJsonLd e={e} organizer={organizer} />
         <Footer />
       </main>
     </div>

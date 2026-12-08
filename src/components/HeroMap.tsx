@@ -23,6 +23,10 @@ interface Props {
   currentDay?: string;
   hoverId?: string;
   onPickCity: (city: string | undefined) => void;
+  /** The first frame is on screen: the 2D map underneath can go. */
+  onReady: () => void;
+  /** No WebGL, or the context was lost: the 2D map stays. */
+  onFail: () => void;
 }
 
 const DEPTH = 1.6;
@@ -41,7 +45,17 @@ export function HeroMap(props: Props) {
     const css = getComputedStyle(document.documentElement);
     const color = (name: string) => new THREE.Color(css.getPropertyValue(name).trim() || "#888");
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    } catch {
+      // A browser without WebGL, or with it turned off: three.js throws, and the page keeps
+      // the 2D map (StaticMap) instead of losing the agenda with it.
+      live.current.onFail();
+      return;
+    }
+    const onLost = () => live.current.onFail();
+    canvas.addEventListener("webglcontextlost", onLost);
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     const scene = new THREE.Scene();
     const night = color("--notte");
@@ -240,6 +254,7 @@ export function HeroMap(props: Props) {
     const landed = 0.14 * (CAPITALS.length - 1) + 1.3;
 
     let frame = 0;
+    let shown = false;
     const tick = (now: number) => {
       const { events, city, currentDay, hoverId } = live.current;
       const key = events.map((e) => e.id).join("|");
@@ -307,6 +322,10 @@ export function HeroMap(props: Props) {
       );
       camera.lookAt(cam.tx, 0, cam.tz);
       renderer.render(scene, camera);
+      if (!shown) {
+        shown = true;
+        live.current.onReady();
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -317,6 +336,7 @@ export function HeroMap(props: Props) {
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
+      canvas.removeEventListener("webglcontextlost", onLost);
       renderer.dispose();
     };
   }, []);

@@ -4,6 +4,7 @@
 // read on the map, hovering an Event pulses its column, and choosing a City on either opens its
 // page (ADR-0007, docs/brand/README.md).
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -17,7 +18,11 @@ import {
   romeDay,
 } from "@/lib/format";
 import { CityPicker } from "./CityPicker";
-import { HeroMap } from "./HeroMap";
+import { StaticMap } from "./StaticMap";
+
+// three.js is the heaviest thing on the page: it loads after the agenda, and until it has drawn
+// its first frame (or for good, without WebGL) the 2D map stands in.
+const HeroMap = dynamic(() => import("./HeroMap").then((m) => m.HeroMap), { ssr: false });
 
 interface Props {
   events: EventView[];
@@ -33,9 +38,20 @@ export function Stage({ events, city, counts, children }: Props) {
   // The server renders every Event it was built with; the browser drops the ones already over.
   const [now, setNow] = useState<number | undefined>(undefined);
   useEffect(() => setNow(Date.now()), []);
+  // Topics the visitor chose; none chosen is all of them.
+  const [topics, setTopics] = useState<string[]>([]);
+  const offered = useMemo(
+    () => TOPICS.filter(([t]) => events.some((e) => e.topics.includes(t))),
+    [events]
+  );
   const upcoming = useMemo(
-    () => (now ? events.filter((e) => Date.parse(e.end) >= now) : events),
-    [events, now]
+    () =>
+      events.filter(
+        (e) =>
+          (!now || Date.parse(e.end) >= now) &&
+          (topics.length === 0 || e.topics.some((t) => topics.includes(t)))
+      ),
+    [events, now, topics]
   );
   const days = useMemo(() => groupByDay(upcoming), [upcoming]);
   const months = useMemo(() => groupByMonth(days), [days]);
@@ -79,17 +95,29 @@ export function Stage({ events, city, counts, children }: Props) {
       .map((e) => ({ id: e.id, city: e.city, day: romeDay(e.start) }));
   }, [upcoming, now]);
   const lit = upcoming.filter((e) => romeDay(e.start) === currentDay).length;
+  const monthCounts = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const e of mapEvents) out[e.city] = (out[e.city] ?? 0) + 1;
+    return out;
+  }, [mapEvents]);
+  const [map3d, setMap3d] = useState<"loading" | "ready" | "failed">("loading");
+  const mapCity = openEvent && openEvent.city !== "online" ? openEvent.city : city;
 
   return (
     <div className="stage">
       <section className="map" aria-label="Mappa degli eventi">
-        <HeroMap
-          events={mapEvents}
-          city={openEvent && openEvent.city !== "online" ? openEvent.city : city}
-          currentDay={currentDay}
-          hoverId={openId ?? hoverId}
-          onPickCity={go}
-        />
+        {map3d !== "ready" && <StaticMap city={mapCity} counts={monthCounts} />}
+        {map3d !== "failed" && (
+          <HeroMap
+            events={mapEvents}
+            city={mapCity}
+            currentDay={currentDay}
+            hoverId={openId ?? hoverId}
+            onPickCity={go}
+            onReady={() => setMap3d("ready")}
+            onFail={() => setMap3d("failed")}
+          />
+        )}
         <div className="title">
           <h1>
             {/* "a Verona", but "in tutto il Veneto": a City takes "a", the region "in". */}
@@ -115,6 +143,29 @@ export function Stage({ events, city, counts, children }: Props) {
       </section>
 
       <main className="agenda">
+        {offered.length > 1 && (
+          <fieldset className="topic-filter">
+            <legend className="sr-only">Filtra per tema</legend>
+            {offered.map(([t, label]) => {
+              const on = topics.includes(t);
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setTopics(on ? topics.filter((x) => x !== t) : [...topics, t])}
+                >
+                  {label}
+                </button>
+              );
+            })}
+            {topics.length > 0 && (
+              <button type="button" className="topic-clear" onClick={() => setTopics([])}>
+                Tutti i temi
+              </button>
+            )}
+          </fieldset>
+        )}
         <div ref={daysRef}>
           {days.length === 0 && (
             <p className="empty">
@@ -171,6 +222,16 @@ export function Stage({ events, city, counts, children }: Props) {
     </div>
   );
 }
+
+/** The closed list of Topics (GLOSSARY), with the words the interface shows. */
+const TOPICS: [string, string][] = [
+  ["dev", "Dev"],
+  ["maker", "Maker"],
+  ["design", "Design"],
+  ["dati", "Dati e AI"],
+  ["startup", "Startup"],
+  ["sicurezza", "Sicurezza"],
+];
 
 function groupByMonth(days: { day: string; events: EventView[] }[]) {
   const map = new Map<string, typeof days>();

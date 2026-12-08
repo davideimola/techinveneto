@@ -175,6 +175,43 @@ a {
 .map-canvas:active {
   cursor: grabbing;
 }
+.static-map {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(70%, 62vh);
+  transform: translate(-50%, -50%);
+}
+@media (min-width: 960px) {
+  .static-map {
+    top: 40%;
+  }
+}
+.static-map .province {
+  stroke: var(--notte);
+  stroke-width: 0.5;
+  stroke-linejoin: round;
+  transition: filter 0.15s;
+}
+.static-map a:hover .province,
+.static-map a:focus-visible .province {
+  filter: brightness(1.2);
+}
+.static-map a:focus-visible {
+  outline: none;
+}
+.static-map .capital {
+  pointer-events: none;
+}
+.static-map .capital circle {
+  fill: var(--notte-text);
+}
+.static-map .capital text {
+  fill: var(--notte);
+  font-size: 1.6px;
+  font-weight: 800;
+  text-anchor: middle;
+}
 .map-replay {
   position: absolute;
   top: 72px;
@@ -368,6 +405,36 @@ h1 {
   .agenda {
     padding: 96px 40px 40vh;
   }
+}
+.topic-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+}
+.topic-filter button {
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  cursor: pointer;
+}
+.topic-filter button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: none;
+}
+.topic-filter .topic-clear {
+  box-shadow: none;
+  text-decoration: underline;
+  color: var(--text-muted);
 }
 .empty {
   color: var(--text-muted);

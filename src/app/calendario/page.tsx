@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { Footer, Header } from "@/components/Chrome";
 import { CAPITAL_NAMES, CAPITALS } from "@/lib/cities";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Aggiungi al tuo calendario",
   description: "Gli eventi tech del Veneto, o di una sola città, nella tua app del calendario.",
 };
-
-const SITE = "https://techinveneto.it";
 
 export default function CalendarsPage() {
   return (
