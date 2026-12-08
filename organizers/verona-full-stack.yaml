@@ -1,0 +1,10 @@
+name: Verona Full Stack
+city: verona
+description: Meetup mensile di sviluppatori web e full stack, con un talk e una birra.
+link: https://www.meetup.com/verona-full-stack/
+topics: [dev]
+sources:
+  - id: meetup
+    adapter: ical
+    # Meetup's group feed lists only upcoming Events, with no place.
+    url: https://www.meetup.com/verona-full-stack/events/ical/

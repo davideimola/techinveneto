@@ -1,0 +1,10 @@
+name: Padova WordPress Meetup
+city: padova
+description: Incontri mensili della comunità WordPress di Padova.
+link: https://www.meetup.com/padova-wordpress-meetup/
+topics: [dev]
+sources:
+  - id: meetup
+    adapter: ical
+    # Meetup's group feed lists only upcoming Events, with no place.
+    url: https://www.meetup.com/padova-wordpress-meetup/events/ical/

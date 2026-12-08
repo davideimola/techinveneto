@@ -1,0 +1,11 @@
+name: Azure Meetup Veneto
+city: vicenza
+description: Community su Microsoft Azure e il cloud, con incontri in Veneto e sessioni online.
+link: https://www.meetup.com/azure-meetup-veneto/
+topics: [dev]
+sources:
+  - id: meetup
+    adapter: ical
+    # Meetup's group feed lists only upcoming Events, with no place: an online session needs a
+    # Correction to leave Vicenza.
+    url: https://www.meetup.com/azure-meetup-veneto/events/ical/
