@@ -1,37 +1,35 @@
 ---
 id: 2026-12-17-pydatave-29-dataengineering-mlengineering
-title: "PyDataVE #29 - #DataEngineering & #MLEngineering"
-start: 2026-12-17T19:00:00+01:00
-end: 2026-12-17T21:00:00+01:00
+title: "AWS User Group Venezia #19"
+start: 2027-01-28T19:00:00+01:00
+end: 2027-01-28T21:00:00+01:00
 city: venezia
-place: Anda Venice Hostel, Via Ortigara, 10, 30171 Mestre VE
-url: https://www.meetup.com/pydata-venice/events/312820146/
-organizer: pydata-venice
+place: Via Torino, 135, V. Torino, 135, 30172 Venezia VE, Italy
+url: https://www.meetup.com/aws-user-group-venezia/events/317594997/
+organizer: aws-user-group-venezia
 topics:
-  - dati
   - dev
 status: listed
 sources:
-  - source: pydata-venice/meetup
-    externalId: event_312820146@meetup.com
   - source: aws-user-group-venezia/meetup
     externalId: event_317594997@meetup.com
+  - source: pydata-venice/meetup
+    externalId: event_312820146@meetup.com
   - source: aws-user-group-venezia/meetup
     externalId: event_317595033@meetup.com
   - source: aws-user-group-venezia/meetup
     externalId: event_317595050@meetup.com
 ---
 
-PyData Venice
-Dear all, we’re back with the PyData meetups, focused as always on sharing best practice, methodologies, analysis, machine learning systems, .., with the open-source projects of the [NumFOCUS](https://numfocus.org/sponsored-projects) program — but not only!
+AWS User Group Venezia
+Carissimi, proseguiamo il nostro viaggio per parlare di **#AWS** !
 
-We’ll meet **#InPresence on Thursday, December 17 at 7:00 PM**.
-We’ll be hosted by [Anda Venice Hostel](https://www.andavenice.com/) in the Medusa Room and, for those who cannot join us, it will also be on [YouTube](https://www.youtube.com/watch?v=VAAqKBNLzzs) in **#streaming**.
+Ci troviamo in **#presenza giovedì 28 gennaio alle ore 19:00**.
 
-👥 We’ll have two interesting sessions, in English 🇬🇧:
-🗣 [Varun Joshi](https://www.linkedin.com/in/varun-joshi-1b165685/) will explain why **#duckDB** is fast: columnar storage, vectorized execution, and a query planner that differs from a row-oriented **#database**. Through benchmarks against pandas and PySpark up to 1B rows, we’ll see where each tool belongs in a modern **#DataAnalytics** stack.
-🗣 [Alessandra Bilardi](https://www.linkedin.com/in/bilardi/) will present a personal project born from a simple question: how far can a **#SLM** go at **#coding** ? From building the **#FineTuning** **#dataset** to putting the model to work, we'll see what it takes to teach a small model a real coding task, and where its limits are.
+L'incontro si terrà presso il[ Coworking Mestre](https://www.google.com/maps/search/?api=1&query=45.480717%2C%2012.250518), in via Torino 135, di fronte al NH Laguna Palace Hotel. E per chi non potesse raggiungerci, si terrà anche in **#streaming** su [YouTube](https://www.youtube.com/watch?v=bpki08U7XjM).
 
-And afterwards\, for those who want\, we’ll stay there for \( 🍸 \| 🍺 \) & \( 🍕 \| 🍔 \) and **#networking** until late ‼️
+La scaletta sarà condivisa prossimamente.
 
-📽 And if you’d like to share ideas, projects, topics, or propose yourself as the next speaker, here’s the usual [Google form](https://forms.gle/rVMWxFnodHaNb9ab9) or [Sessionize](https://sessionize.com/pydata-venice-2025-12-18) !
+👥 Poi ci sposteremo per \( 🍸 \| 🍺 \) & \( 🍕 \| 🍔 \) e **#networking** !
+
+Se volete partecipare attivamete, proponete[vi per] argomenti e/o location con il [Form Google](https://forms.gle/1JdE6YWPbo6phuLe8) o direttamente nel canale Telegram !
