@@ -9,10 +9,11 @@ url: https://www.meetup.com/aws-user-group-venezia/events/317595050/
 organizer: aws-user-group-venezia
 topics:
   - dev
-status: listed
+status: hidden
 sources:
   - source: aws-user-group-venezia/meetup
     externalId: event_317595050@meetup.com
+duplicateOf: 2026-12-17-pydatave-29-dataengineering-mlengineering
 ---
 
 AWS User Group Venezia

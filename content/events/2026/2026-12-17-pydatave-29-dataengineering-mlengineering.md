@@ -14,13 +14,19 @@ status: listed
 sources:
   - source: pydata-venice/meetup
     externalId: event_312820146@meetup.com
+  - source: aws-user-group-venezia/meetup
+    externalId: event_317594997@meetup.com
+  - source: aws-user-group-venezia/meetup
+    externalId: event_317595033@meetup.com
+  - source: aws-user-group-venezia/meetup
+    externalId: event_317595050@meetup.com
 ---
 
 PyData Venice
 Dear all, we’re back with the PyData meetups, focused as always on sharing best practice, methodologies, analysis, machine learning systems, .., with the open-source projects of the [NumFOCUS](https://numfocus.org/sponsored-projects) program — but not only!
 
 We’ll meet **#InPresence on Thursday, December 17 at 7:00 PM**.
-We’ll be hosted by [Anda Venice Hostel](https://www.andavenice.com/) in the Medusa Room and, for those who cannot join us, it will also be on YouTube in **#streaming**.
+We’ll be hosted by [Anda Venice Hostel](https://www.andavenice.com/) in the Medusa Room and, for those who cannot join us, it will also be on [YouTube](https://www.youtube.com/watch?v=VAAqKBNLzzs) in **#streaming**.
 
 👥 We’ll have two interesting sessions, in English 🇬🇧:
 🗣 [Varun Joshi](https://www.linkedin.com/in/varun-joshi-1b165685/) will explain why **#duckDB** is fast: columnar storage, vectorized execution, and a query planner that differs from a row-oriented **#database**. Through benchmarks against pandas and PySpark up to 1B rows, we’ll see where each tool belongs in a modern **#DataAnalytics** stack.
