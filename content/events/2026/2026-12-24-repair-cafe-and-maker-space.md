@@ -8,7 +8,7 @@ place: 311 Verona, Lungadige Galtarossa, 21, 37133 Verona VR, Italia
 organizer: scaligera-fablab
 topics:
   - maker
-status: listed
+status: hidden
 sources:
   - source: scaligera-fablab/calendario
     externalId: f8gc8evo4h2fo8me1ups39ahgp@google.com
